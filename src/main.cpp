@@ -278,26 +278,45 @@ static void load()
 	}
 }
 
-unsigned int la_version(unsigned int)
+typedef void*(*CreateInterface_t)(const char*, int*);
+CreateInterface_t CreateInterfaceFn = nullptr;
+
+void* hkCreateInterface(const char* name, int* result)
 {
-	return LAV_CURRENT;
+	void* res = CreateInterfaceFn(name, result);
+
+	//Do not load() from inside la_* because some libraries do not interact nicely with it
+	static bool loaded = false;
+	if (!loaded && strstr(name, "CLIENTENGINE_INTERFACE_VERSION"))
+	{
+		load();
+		loaded = true;
+	}
+
+	LOG_DEBUG("CreateInterface(%s) -> %p (%i)\n", name, res, (result ? *result : -1));
+
+	return res;
 }
 
-char* la_objsearch(const char* name, __attribute__((unused)) uintptr_t* cookie, __attribute__((unused)) unsigned int flag)
+uintptr_t la_symbind64
+(
+	Elf64_Sym *sym,
+	__attribute__((unused)) unsigned int ndx,
+	__attribute__((unused)) uintptr_t *refcook,
+	__attribute__((unused)) uintptr_t *defcook,
+	__attribute__((unused)) unsigned int *flags,
+	const char *symname
+)
 {
-	if (!setupSuccess)
+	LOG_DEBUG("la_symbind(%s) -> 0x%lx\n", symname, sym->st_value);
+
+	if (strcmp(symname, "CreateInterface") == 0)
 	{
-		return const_cast<char*>(name);
+		CreateInterfaceFn = reinterpret_cast<CreateInterface_t>(sym->st_value);
+		return reinterpret_cast<uintptr_t>(hkCreateInterface);
 	}
 
-	const auto nameStr = std::string(name);
-	if (nameStr.ends_with("/crashhandler.so"))
-	{
-		LOG_ONCE("Prevented crashhandler from loading\n");
-		return nullptr;
-	}
-
-	return const_cast<char*>(name);
+	return sym->st_value;
 }
 
 unsigned int la_objopen(struct link_map *map, __attribute__((unused)) Lmid_t lmid, __attribute__((unused)) uintptr_t *cookie)
@@ -322,9 +341,9 @@ unsigned int la_objopen(struct link_map *map, __attribute__((unused)) Lmid_t lmi
 			vft.second.analyze();
 		}
 
-		load();
+		return LA_FLG_BINDTO;
 	}
-	if (name.ends_with("/steamui.so"))
+	else if (name.ends_with("/steamui.so"))
 	{
 		//Analyse modules before any relocations get applied
 		g_modSteamUI = MemHlp::getModule("steamui.so");
@@ -336,20 +355,38 @@ unsigned int la_objopen(struct link_map *map, __attribute__((unused)) Lmid_t lmi
 		{
 			vft.second.analyze();
 		}
-
-		load();
 	}
-	if (name.ends_with("/libtier0_s.so"))
+	else if (name.ends_with("/libtier0_s.so"))
 	{
 		g_modTier0 = MemHlp::getModule("libtier0_s.so");
-
-		load();
 	}
 
 	return 0;
 }
 
+char* la_objsearch(const char* name, __attribute__((unused)) uintptr_t* cookie, __attribute__((unused)) unsigned int flag)
+{
+	if (!setupSuccess)
+	{
+		return const_cast<char*>(name);
+	}
+
+	const auto nameStr = std::string(name);
+	if (nameStr.ends_with("/crashhandler.so"))
+	{
+		LOG_ONCE("Prevented crashhandler from loading\n");
+		return nullptr;
+	}
+
+	return const_cast<char*>(name);
+}
+
 void la_preinit(__attribute__((unused)) uintptr_t *cookie)
 {
 	setup();
+}
+
+unsigned int la_version(unsigned int)
+{
+	return LAV_CURRENT;
 }
