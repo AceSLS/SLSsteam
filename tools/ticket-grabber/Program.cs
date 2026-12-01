@@ -346,7 +346,7 @@ namespace TicketGrabber
 					tc.eresult = (int)encryptedTicket.Result;
 					tc.encrypted_app_ticket = encryptedTicket.Ticket;
 
-					Serializer.Serialize(ms, tc);
+					Serializer.Serialize(ms, tc.encrypted_app_ticket);
 					storeTicket("encryptedTicket", ms.ToArray());
 				}
 			}

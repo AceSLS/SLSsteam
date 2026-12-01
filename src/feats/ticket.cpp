@@ -213,10 +213,11 @@ void Ticket::recvAppTicket(const CNetPacket* pkt)
 void Ticket::recvEncryptedAppTicket(CNetPacket* pkt)
 {
 	auto msg = pkt->deserializeBody<CMsgClientRequestEncryptedAppTicketResponse>();
+	const auto encryptedTicket = msg.mutable_encrypted_app_ticket();
 
 	if (msg.eresult() == k_EResultOK)
 	{
-		saveTicketToCache(msg.app_id(), msg.SerializeAsString(), g_currentSteamId, ETicketType::EncryptedAppOwnershipTicket);
+		saveTicketToCache(msg.app_id(), encryptedTicket->SerializeAsString(), g_currentSteamId, ETicketType::EncryptedAppOwnershipTicket);
 		return;
 	}
 
@@ -226,7 +227,8 @@ void Ticket::recvEncryptedAppTicket(CNetPacket* pkt)
 		return;
 	}
 
-	msg.ParseFromString(ticket->ticket);
+	encryptedTicket->ParseFromString(ticket->ticket);
+	msg.set_eresult(k_EResultOK);
 	pkt->serialize(msg);
 
 	LOG_DEBUG("Using encryptedTicket_%u from disk\n", msg.app_id());
