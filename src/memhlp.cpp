@@ -206,7 +206,7 @@ std::string MemHlp::hexdump(const void* address, const size_t size)
 
 	for (uintptr_t i = 0; i < size; i += ROWS)
 	{
-		const unsigned int byteStart = reinterpret_cast<uintptr_t>(address) + i;
+		const unsigned long byteStart = reinterpret_cast<uintptr_t>(address) + i;
 		const unsigned int num = ROWS > size - i ? size - i : ROWS;
 
 		ss << "\n0x" << byteStart;
