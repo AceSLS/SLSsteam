@@ -80,7 +80,7 @@ namespace TicketGrabber
 			File.WriteAllText(guardDataFile, guardData);
 		}
 
-		protected void storeTicket(string prefix, byte[] ticket, uint appId = 0)
+		protected void storeTicket(string prefix, byte[] ticket, uint appId = 0, uint version = 1)
 		{
 			if (!Directory.Exists(TicketDir))
 			{
@@ -95,11 +95,19 @@ namespace TicketGrabber
 			var b64Ticket = System.Convert.ToBase64String(ticket);
 
 			var filePath = Path.Combine(TicketDir, $"{prefix}_{appId}.yaml");
-			File.WriteAllLines(filePath,
-			[
+
+			var lines = new List<string>{
 				$"steamId: {User.SteamID.ConvertToUInt64()}",
-				$"{prefix}: {b64Ticket}"
-			]);
+				$"{prefix}: {b64Ticket}",
+			};
+
+			if (version > 1)
+			{
+				lines.Add($"version: {version}");
+			}
+
+			File.WriteAllLines(filePath, lines.ToArray());
+
 			Console.WriteLine($"Saved {filePath}");
 		}
 
@@ -327,7 +335,7 @@ namespace TicketGrabber
 				}
 				Console.WriteLine("AppOwnershipTicket received!");
 				//Current ticket sizes in SLSsteam
-				storeTicket("ticket", ticket.Ticket);
+				storeTicket("ticket", ticket.Ticket, TargetAppId);
 
 
 				var encryptedTicket = await RequestEncryptedAppTicket(appId);
@@ -347,7 +355,7 @@ namespace TicketGrabber
 					tc.encrypted_app_ticket = encryptedTicket.Ticket;
 
 					Serializer.Serialize(ms, tc.encrypted_app_ticket);
-					storeTicket("encryptedTicket", ms.ToArray());
+					storeTicket("encryptedTicket", ms.ToArray(), TargetAppId, 2);
 				}
 			}
 			catch (Exception exc)

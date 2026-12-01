@@ -28,6 +28,7 @@ namespace Ticket
 public:
 		CSteamId steamId;
 		std::string ticket;
+		uint32_t version = 1;
 
 		constexpr bool isValid() const
 		{

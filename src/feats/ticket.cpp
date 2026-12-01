@@ -134,6 +134,11 @@ std::shared_ptr<Ticket::SavedTicket> Ticket::getCachedTicket(const AppId_t appId
 		base64::from_base64(node[ticketField].as<std::string>())
 	);
 
+	if (node["version"])
+	{
+		ticket->version = node["version"].as<uint32_t>();
+	}
+
 	cached[appId] = ticket;
 
 	return ticket;
@@ -147,10 +152,19 @@ bool Ticket::saveTicketToCache(const AppId_t appId, const std::string& bytes, co
 
 	YAML::Emitter node;
 	node << YAML::BeginMap;
+
 	node << YAML::Key << "steamId";
 	node << YAML::Value << owner.steamId64;
 	node << YAML::Key << ticketField;
 	node << YAML::Value << base64::to_base64(bytes);
+
+	//Mark new ticket format
+	if (type == ETicketType::EncryptedAppOwnershipTicket)
+	{
+		node << YAML::Key << "version";
+		node << YAML::Value << 2;
+	}
+
 	node << YAML::EndMap;
 
 	const auto guard = std::lock_guard(ticketMapMutex);
@@ -227,11 +241,21 @@ void Ticket::recvEncryptedAppTicket(CNetPacket* pkt)
 		return;
 	}
 
-	encryptedTicket->ParseFromString(ticket->ticket);
-	msg.set_eresult(k_EResultOK);
+	switch (ticket->version)
+	{
+		case 1:
+			msg.ParseFromString(ticket->ticket);
+			break;
+
+		case 2:
+			encryptedTicket->ParseFromString(ticket->ticket);
+			msg.set_eresult(k_EResultOK);
+			break;
+	}
+
 	pkt->serialize(msg);
 
-	LOG_DEBUG("Using encryptedTicket_%u from disk\n", msg.app_id());
+	LOG_DEBUG("Using encryptedTicket_%u, version %u from disk\n", msg.app_id(), ticket->version);
 }
 
 void Ticket::recvMsg(CNetPacket* pkt)
