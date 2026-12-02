@@ -1212,6 +1212,26 @@ static uint8_t hkClientUser_IsUserSubscribedAppInTicket(IClientUser* pClientUser
 	return ticketState;
 }
 
+static void hkClientUser_RequestLegacyCDKey(IClientUser* pClientUser, AppId_t appId)
+{
+	LOG_DEBUG
+	(
+		"%s(%p, %u)\n",
+		Hooks::IClientUser_RequestLegacyCDKey->name.c_str(),
+		reinterpret_cast<void*>(pClientUser),
+		appId
+	);
+
+	Apps::getLegacyCDKey(appId);
+
+	//Only request for legit apps, otherwise steam
+	//is never gonna receive a response
+	if (g_pSteamEngine->getUser()->isSubscribed(appId))
+	{
+		Hooks::IClientUser_RequestLegacyCDKey->originalFn.fn(pClientUser, appId);
+	}
+}
+
 static AppId_t hkClientUtils_GetAppId(IClientUtils* pClientUtils)
 {
 	LOG_TRACE("Calling original\n");
@@ -1343,6 +1363,7 @@ namespace Hooks
 	VFTHook<IClientUser_GetLegacyCDKey_t>* IClientUser_GetLegacyCDKey = nullptr;
 	VFTHook<IClientUser_GetSteamId_t>* IClientUser_GetSteamId = nullptr;
 	VFTHook<IClientUser_IsUserSubscribedAppInTicket_t>* IClientUser_IsUserSubscribedAppInTicket = nullptr;
+	VFTHook<IClientUser_RequestLegacyCDKey_t>* IClientUser_RequestLegacyCDKey;
 
 	VFTHook<IClientUtils_GetAppId_t>* IClientUtils_GetAppId = nullptr;
 	VFTHook<IClientUtils_GetOfflineMode_t>* IClientUtils_GetOfflineMode = nullptr;
@@ -1535,6 +1556,7 @@ void Hooks::placeVFTHooks()
 		Hooks::IClientUser_GetLegacyCDKey = new VFTHook(vft, VFTIndexes::IClientUser::GetLegacyCDKey, hkClientUser_GetLegacyCDKey);
 		Hooks::IClientUser_GetSteamId = new VFTHook(vft, VFTIndexes::IClientUser::GetSteamID, hkClientUser_GetSteamId);
 		Hooks::IClientUser_IsUserSubscribedAppInTicket = new VFTHook(vft, VFTIndexes::IClientUser::IsUserSubscribedAppInTicket, hkClientUser_IsUserSubscribedAppInTicket);
+		Hooks::IClientUser_RequestLegacyCDKey = new VFTHook(vft, VFTIndexes::IClientUser::RequestLegacyCDKey, hkClientUser_RequestLegacyCDKey);
 
 		LOG_DEBUG("IClientUser->vft at %p\n", reinterpret_cast<void*>(vft.get()));
 	}

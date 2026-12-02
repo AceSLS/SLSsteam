@@ -349,6 +349,11 @@ namespace VFTIndexes
 			"14IClientUserMap",
 			"IsUserSubscribedAppInTicket"
 		};
+		VFTableInfo_t RequestLegacyCDKey
+		{
+			"14IClientUserMap",
+			"RequestLegacyCDKey"
+		};
 		VFTableInfo_t SetLegacyCDKey
 		{
 			"14IClientUserMap",

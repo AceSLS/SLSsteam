@@ -124,6 +124,7 @@ namespace VFTIndexes
 		extern VFTableInfo_t GetLegacyCDKey;
 		extern VFTableInfo_t GetSteamID;
 		extern VFTableInfo_t IsUserSubscribedAppInTicket;
+		extern VFTableInfo_t RequestLegacyCDKey;
 		extern VFTableInfo_t SetLegacyCDKey;
 	}
 

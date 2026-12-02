@@ -240,6 +240,7 @@ namespace Hooks
 	typedef bool(*IClientUser_GetLegacyCDKey_t)(IClientUser*, AppId_t, char*, steamsize_t);
 	typedef CSteamId(*IClientUser_GetSteamId_t)(IClientUser*);
 	typedef uint8_t(*IClientUser_IsUserSubscribedAppInTicket_t)(IClientUser*, uint64_t, AppId_t);
+	typedef void(*IClientUser_RequestLegacyCDKey_t)(IClientUser*, AppId_t);
 
 	typedef AppId_t(*IClientUtils_GetAppId_t)(IClientUtils*);
 	typedef bool(*IClientUtils_GetOfflineMode_t)(IClientUtils*);
@@ -260,6 +261,7 @@ namespace Hooks
 	extern VFTHook<IClientUser_GetLegacyCDKey_t>* IClientUser_GetLegacyCDKey;
 	extern VFTHook<IClientUser_GetSteamId_t>* IClientUser_GetSteamId;
 	extern VFTHook<IClientUser_IsUserSubscribedAppInTicket_t>* IClientUser_IsUserSubscribedAppInTicket;
+	extern VFTHook<IClientUser_RequestLegacyCDKey_t>* IClientUser_RequestLegacyCDKey;
 
 	extern VFTHook<IClientUtils_GetAppId_t>* IClientUtils_GetAppId;
 	extern VFTHook<IClientUtils_GetOfflineMode_t>* IClientUtils_GetOfflineMode;
