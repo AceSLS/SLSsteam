@@ -1107,9 +1107,24 @@ static uint32_t hkClientUser_GetAppOwnershipTicketExtendedData
 
 static bool hkClientUser_GetLegacyCDKey(IClientUser* pClientUser, AppId_t appId, char* pChKey, steamsize_t keySize)
 {
-	Apps::getLegacyCDKey(appId);
+	const bool success = Hooks::IClientUser_GetLegacyCDKey->originalFn.fn(pClientUser, appId, pChKey, keySize);
 
-	return Hooks::IClientUser_GetLegacyCDKey->originalFn.fn(pClientUser, appId, pChKey, keySize);
+	LOG_DEBUG
+	(
+		"%s(%p, %u, %u) -> %u\n",
+		Hooks::IClientUser_GetLegacyCDKey->name.c_str(),
+		reinterpret_cast<void*>(pClientUser),
+		appId,
+		keySize,
+		success
+	);
+
+	if (!success)
+	{
+		Apps::getLegacyCDKey(appId);
+	}
+
+	return success;
 }
 
 static CSteamId hkClientUser_GetSteamId(IClientUser* pClientUser)
