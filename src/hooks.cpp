@@ -526,7 +526,7 @@ static bool hkSendPacket(void* pThis, const RouteInfo_t& route, void* pData, ste
 	if (!packet.body)
 	{
 		LOG_ERROR("Failed to allocate body for modifying outgoing CNetPacket!\n");
-		return false;
+		goto send;
 	}
 
 	memcpy(packet.body, pData, size);
@@ -544,7 +544,7 @@ static bool hkSendPacket(void* pThis, const RouteInfo_t& route, void* pData, ste
 
 	if (!packet.isValid() || !packet.isProtoBuf())
 	{
-		return false;
+		goto send;
 	}
 
 	Lua::fireCallback(Lua::Callbacks::Network_SendPkt, &packet);
@@ -553,6 +553,7 @@ static bool hkSendPacket(void* pThis, const RouteInfo_t& route, void* pData, ste
 	Apps::sendMsg(&packet);
 	FakeAppIds::sendMsg(&packet);
 
+send:
 	bool success = true;
 
 	LOG_TRACE("Calling tramp\n");
@@ -562,8 +563,8 @@ static bool hkSendPacket(void* pThis, const RouteInfo_t& route, void* pData, ste
 			success = Hooks::CUDPConnection_BAsyncSend->tramp.fn
 			(
 				reinterpret_cast<CUDPConnection*>(pThis),
-				packet.body,
-				packet.size,
+				packet.body ? packet.body : pData,
+				packet.body ? packet.size : size,
 				route.useDataGram
 			);
 			break;
@@ -573,13 +574,17 @@ static bool hkSendPacket(void* pThis, const RouteInfo_t& route, void* pData, ste
 			(
 				reinterpret_cast<CWebSocketConnection*>(pThis),
 				route.websocketSendType,
-				packet.body,
-				packet.size
+				packet.body ? packet.body : pData,
+				packet.body ? packet.size : size
 			);
 			break;
 	}
 
-	packet.free();
+	if (packet.body)
+	{
+		packet.free();
+	}
+
 	return success;
 }
 
