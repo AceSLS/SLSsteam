@@ -1124,10 +1124,7 @@ static bool hkClientUser_GetLegacyCDKey(IClientUser* pClientUser, AppId_t appId,
 		success
 	);
 
-	if (!success)
-	{
-		Apps::getLegacyCDKey(appId);
-	}
+	Apps::getLegacyCDKey(appId, pChKey);
 
 	return success;
 }

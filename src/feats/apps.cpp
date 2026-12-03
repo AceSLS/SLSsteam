@@ -171,7 +171,7 @@ void Apps::getAppStateInfo(const AppId_t appId, AppStateInfo_t* info)
 	LOG_ONCE("Spoof ownership from %u\n", appId);
 }
 
-void Apps::getLegacyCDKey(const AppId_t appId)
+void Apps::getLegacyCDKey(const AppId_t appId, const char* currentKey)
 {
 	const auto user = g_pSteamEngine->getUser();
 	if (user->isSubscribed(appId))
@@ -219,6 +219,12 @@ void Apps::getLegacyCDKey(const AppId_t appId)
 		}
 
 		LOG_DEBUG("Generated random key %s for %u\n", newKey.c_str(), appId);
+	}
+
+	//Recursion prevention for GetLegacyCDKey
+	if (currentKey && newKey == currentKey)
+	{
+		return;
 	}
 
 	const auto clientUser = user->getClientUser();
