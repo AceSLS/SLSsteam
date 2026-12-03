@@ -1124,7 +1124,7 @@ static bool hkClientUser_GetLegacyCDKey(IClientUser* pClientUser, AppId_t appId,
 		success
 	);
 
-	Apps::getLegacyCDKey(appId, pChKey);
+	Apps::setLegacyCDKey(appId, pChKey);
 
 	return success;
 }
@@ -1224,7 +1224,7 @@ static void hkClientUser_RequestLegacyCDKey(IClientUser* pClientUser, AppId_t ap
 		appId
 	);
 
-	Apps::getLegacyCDKey(appId);
+	Apps::setLegacyCDKey(appId);
 
 	//Only request for legit apps, otherwise steam
 	//is never gonna receive a response

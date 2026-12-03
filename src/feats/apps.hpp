@@ -21,11 +21,11 @@ namespace Apps
 	void buildDepotDependency(CUtlVector<DepotInfo_t>* depots, CUtlVector<DepotInfo_t>* sharedDepots);
 	bool checkAppOwnership(const AppId_t appId, AppOwnershipInfo_t* info);
 	void getAppStateInfo(const AppId_t appId, AppStateInfo_t* info);
-	void getLegacyCDKey(const AppId_t appId, const char* currentKey = nullptr);
 	void getSubscribedApps(AppId_t* appList, const uint32_t size, uint32_t& count);
 	void parseProductInfoFromResponse(CMsgClientPICSProductInfoResponse* msg);
 	void runIPCFrame();
 	void spawnGame(const GameId_t* gameId, std::string& cmd, std::string& cmdline);
+	void setLegacyCDKey(const AppId_t appId, const char* currentKey = nullptr);
 
 	void postAppLicensesChanged(const std::unordered_set<AppId_t>& apps);
 
