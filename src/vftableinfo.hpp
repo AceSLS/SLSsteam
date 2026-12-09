@@ -1,5 +1,7 @@
 #pragma once
 
+#include "globals.hpp"
+
 #include "libmem/libmem.h"
 
 #include <map>
@@ -14,16 +16,18 @@ struct VFTableInfo_t
 
 	std::string typeName;
 	std::string functionName;
-	lm_address_t address;
+	lm_address_t address = LM_ADDRESS_BAD;
 	unsigned int index;
 	unsigned int subClassIndex;
+	ESLSsteamSetupType setupType;
 
 	VFTableInfo_t
 	(
 		const char* typeName,
 		const char* functionName,
 		const unsigned int index = NO_INDEX,
-		const unsigned int subClassIndex = NO_INDEX
+		const unsigned int subClassIndex = NO_INDEX,
+		const ESLSsteamSetupType setupType = k_ESLSsteamSetupTypeNoUI
 	);
 
 	bool init();

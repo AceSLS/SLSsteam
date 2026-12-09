@@ -13,13 +13,15 @@ VFTableInfo_t::VFTableInfo_t
 	const char* typeName,
 	const char* functionName,
 	const unsigned int index,
-	const unsigned int subClassIndex
+	const unsigned int subClassIndex,
+	const ESLSsteamSetupType setupType
 )
 	:
 	typeName(typeName),
 	functionName(functionName),
 	index(index),
-	subClassIndex(subClassIndex)
+	subClassIndex(subClassIndex),
+	setupType(setupType)
 {
 	VFTIndexes::functions.emplace_back(this);
 
@@ -28,6 +30,11 @@ VFTableInfo_t::VFTableInfo_t
 
 bool VFTableInfo_t::init()
 {
+	if (setupType > g_SLSsteamSetupType)
+	{
+		return true;
+	}
+
 	if (!Decompiler::vftables.contains(typeName))
 	{
 		LOG_ERROR("%s not found in Decompiler::vftables!\n", typeName.c_str());
@@ -113,7 +120,9 @@ namespace VFTIndexes
 		{
 			"15CGameInfoDialog",
 			"ServerResponded",
-			5
+			5,
+			VFTableInfo_t::NO_INDEX,
+			k_ESLSsteamSetupTypeFull
 		};
 	}
 

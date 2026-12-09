@@ -118,7 +118,6 @@ static void unload()
 }
 
 //TODO: Remove when unload() works properly since it should not be needed anymore after that
-static bool setupSuccess = false;
 static lm_process_t proc { };
 
 static void setup()
@@ -142,7 +141,15 @@ static void setup()
 	}
 
 	//Do not do anything in other processes
-	if (strcmp(proc.name, "steam") != 0)
+	if (strcmp(proc.name, "SLSsteamclient") == 0)
+	{
+		g_SLSsteamSetupType = k_ESLSsteamSetupTypeNoUI;
+	}
+	else if (strcmp(proc.name, "steam") == 0)
+	{
+		g_SLSsteamSetupType = k_ESLSsteamSetupTypeFull;
+	}
+	else
 	{
 		unload();
 		return;
@@ -154,18 +161,21 @@ static void setup()
 	//auto ldLibPath = std::string(getenv("LD_LIBRARY_PATH"));
 	//ldLibPath.append("/usr/lib:/usr/lib");
 	//setenv("LD_LIBRARY_PATH", ldLibPath.c_str(), true);
-
-	setupSuccess = true;
 }
 
 static void load()
 {
-	if (!setupSuccess)
+	if (g_SLSsteamSetupType == k_ESLSsteamSetupTypeNone)
 	{
 		return;
 	}
 
-	if (!g_modSteamClient || !g_modSteamUI || !g_modTier0)
+	if (!g_modSteamClient || !g_modTier0)
+	{
+		return;
+	}
+
+	if (g_SLSsteamSetupType == k_ESLSsteamSetupTypeFull && !g_modSteamUI)
 	{
 		return;
 	}
@@ -179,7 +189,14 @@ static void load()
 		return;
 	}
 
-	LOG_INFO("SLSsteam %s loading in %s (%u)\n", getReleaseType().c_str(), proc.name, proc.pid);
+	LOG_INFO
+	(
+		"SLSsteam %s loading in %s (%u), setting up %s\n",
+		getReleaseType().c_str(),
+		proc.name,
+		proc.pid,
+		g_SLSsteamSetupType == k_ESLSsteamSetupTypeFull ? "full" : "no ui"
+	);
 
 	CFileWatcher::installSigHandler();
 
@@ -205,12 +222,16 @@ static void load()
 		g_modSteamClient->base,
 		g_modSteamClient->end
 	);
-	LOG_INFO
-	(
-		"steamui.so loaded at 0x%lx to 0x%lx\n",
-		g_modSteamUI->base,
-		g_modSteamUI->end
-	);
+
+	if (g_modSteamUI)
+	{
+		LOG_INFO
+		(
+			"steamui.so loaded at 0x%lx to 0x%lx\n",
+			g_modSteamUI->base,
+			g_modSteamUI->end
+		);
+	}
 
 	if (!Updater::verifySafeModeHash())
 	{
@@ -321,7 +342,7 @@ uintptr_t la_symbind64
 
 unsigned int la_objopen(struct link_map *map, __attribute__((unused)) Lmid_t lmid, __attribute__((unused)) uintptr_t *cookie)
 {
-	if (!setupSuccess)
+	if (g_SLSsteamSetupType == k_ESLSsteamSetupTypeNone)
 	{
 		return 0;
 	}
@@ -366,7 +387,7 @@ unsigned int la_objopen(struct link_map *map, __attribute__((unused)) Lmid_t lmi
 
 char* la_objsearch(const char* name, __attribute__((unused)) uintptr_t* cookie, __attribute__((unused)) unsigned int flag)
 {
-	if (!setupSuccess)
+	if (g_SLSsteamSetupType == k_ESLSsteamSetupTypeNone)
 	{
 		return const_cast<char*>(name);
 	}
