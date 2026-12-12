@@ -47,26 +47,26 @@ SDK_Struct AppOwnershipInfo_t {
     uint32_t trialTime;
     uint32_t numLicenses;
     char region[4]; //Client copies this like a DWORD, so even though CountryCodes are only 2 bytes 4 seems to be correct
-    uint32_t purchaseTime;
-    uint32_t realOwner;
-    bool ownsLicense;
-    bool licenseExpired;
-    bool field12_0x26;
+    timestamp_t purchaseTime;
+    timestamp_t expireTime;
+    bool owns;
+    bool expired;
+    bool permanent;
     bool lowViolence;
     bool freeLicense;
     bool regionRestricted;
-    bool fromFreeWeekend;
-    bool licenseLocked;
-    bool licensePending;
-    bool retailLicense;
+    bool freeWeekend;
+    bool recurring;
+    bool canceled;
+    bool retail;
     bool autoGrant;
-    bool licensePermanent;
+    bool pendingGift;
     bool field21_0x30;
     bool field22_0x31;
     bool siteLicense;
     bool field24_0x33;
-    bool field25_0x34;
-    bool familyShared;
+    bool locked;
+    bool borrowed;
     bool field27_0x36;
     bool field28_0x37;
 }; //0x38

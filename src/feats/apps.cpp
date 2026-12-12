@@ -23,35 +23,33 @@ std::unordered_set<AppId_t> Apps::pendingLicenseChanges = std::unordered_set<App
 
 bool Apps::unlockApp(const AppId_t appId, AppOwnershipInfo_t* info, const CSteamId& ownerId)
 {
-	if (!info->familyShared)
+	if (!info->borrowed)
 	{
 		//Changing the purchased field is enough, but just for nicety in the Steamclient UI we change the owner too
 		info->owner = ownerId.accountId();
-		info->realOwner = 0;
-		info->familyShared = false;
+		info->borrowed = false;
 	}
 	else
 	{
 		LOG_ONCE("Not taking ownership of %u since it's a family shared title\n", appId);
 	}
 
-	info->licensePermanent = !info->familyShared;
-	info->retailLicense = false;
-	info->licenseExpired = false;
-	info->licensePending = false;
-	info->licenseLocked = false;
+	info->permanent = !info->borrowed;
+	info->expireTime = 0;
+	info->expired = false;
+	info->recurring = false;
+	info->canceled = false;
 
 	info->releaseState = EAppReleaseState::Released;
-	info->ownsLicense = true;
+	info->owns = true;
 
 	info->lowViolence = false;
 	info->regionRestricted = false;
 
-	info->autoGrant = false;
 	info->trialTime = 0;
-	info->fromFreeWeekend = false;
-	info->freeLicense = info->familyShared;
-	info->siteLicense = false;
+	info->freeWeekend = false;
+
+	info->freeLicense = info->borrowed;
 
 	LOG_ONCE("Unlocked %u\n", appId);
 	return true;

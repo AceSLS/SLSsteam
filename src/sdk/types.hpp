@@ -17,6 +17,7 @@ typedef uint32_t HSteamPipe;
 typedef uint32_t HSteamUser;
 typedef void* HServerRequest;
 
+typedef uint32_t timestamp_t;
 typedef uint32_t steamsize_t;
 
 constexpr uint64_t GAME_TYPE_SHORTCUT = 0x2000000ULL;

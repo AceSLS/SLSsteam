@@ -59,8 +59,8 @@ bool CUser::isSubscribed(const AppId_t appId)
 		return false;
 	}
 
-	LOG_ONCE("AppOwnership for %u, owns %u, expired %u, num %u\n", appId, info.ownsLicense, info.licenseExpired, info.numLicenses);
-	return info.ownsLicense && !info.licenseExpired && info.numLicenses;
+	LOG_ONCE("AppOwnership for %u, owns %u, expired %u, num %u\n", appId, info.owns, info.expired, info.numLicenses);
+	return info.owns && !info.expired;
 }
 
 void CUser::postCallback(const ECallbackType type, void* pCallback, const steamsize_t callbackSize)
