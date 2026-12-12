@@ -163,7 +163,6 @@ void Apps::getAppStateInfo(const AppId_t appId, AppStateInfo_t* info)
 	}
 	
 	info->ownerAccountId = g_currentSteamId.accountId();
-	info->realOwner = 0;
 	info->ownershipFlags = static_cast<EAppOwnershipFlags>(info->ownershipFlags & ~k_EAppOwnershipFlagsBorrowed);
 
 	LOG_ONCE("Spoof ownership from %u\n", appId);

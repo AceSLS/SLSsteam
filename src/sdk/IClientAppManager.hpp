@@ -30,6 +30,20 @@ enum EAppState : uint32_t
 	k_EAppStateUpdatedDisabledbyapp = 0x80000
 };
 
+SDK_Struct AppStateInfo_t
+{
+    EAppReleaseState releaseState;		//0x0
+    EAppOwnershipFlags ownershipFlags;	//0x4
+    uint8_t __pad0x8[0x4];				//0x8
+    uint32_t ownerAccountId;			//0xC
+    uint8_t __pad0x10[0x4];				//0x10
+    int32_t subscriptionTime;			//0x14
+    uint8_t __pad0x18[0x4];				//0x18
+    timestamp_t expireTime;				//0x1C
+    uint32_t subId;						//0x20
+    uint8_t __pad0x20[4];				//0x24
+};
+
 SDK_Struct DepotInfo_t
 {
 	AppId_t depotId;			//0x0
