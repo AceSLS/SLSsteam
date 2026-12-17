@@ -156,9 +156,9 @@ namespace Patterns
 		{
 			"CUser::CheckAppOwnership",
 		#ifdef AARCH64
-			"FF 5B 00 F9 E1 D3 03 91",
+			"00 DE 94 52 C0 62 A8 72",
 			SigFollowMode::PrologueUpwards,
-			std::vector<int16_t> { 0xA9, 0xAF, 0x7B, 0xFD }
+			std::vector<int16_t> { 0xA9, 0xB0, 0x7B, 0xFD }
 		#else
 			"08 44 24 ? E8",
 			SigFollowMode::PrologueUpwards,
@@ -214,9 +214,12 @@ namespace Patterns
 		{
 			"CUser::SpawnGameId",
 		#ifdef AARCH64
-			"F6 03 00 AA F5 03 06 2A",
+			//? ? ? ? ? ? ? 2A ? ? ? ? ? ? 00 71 ? ? ? ? ? ? C4 39
+			//? ? ? ? ? ? ? F9 ? ? ? 2A ? ? 40 F9 ? ? ? F9 ? ? ? ? ? ? ? F9 ? ? ? 52
+			//? ? ? ? ? ? ? F9 ? ? 40 F9 ? ? ? F9 ? ? ? F9 ? ? ? ? ? ? ? F9 ? ? ? AA ? ? ? 52 60 00 3F D6
+			"? ? ? ? ? ? ? 2A ? ? ? ? ? ? 00 71 ? ? ? ? ? ? C4 39",
 			SigFollowMode::PrologueUpwards,
-			std::vector<int16_t> { 0xD2, 0x82, 0x20, 0x0C }
+			std::vector<int16_t> { 0xD2, 0x82, 0x6C, 0x0C }
 		#else
 			"49 89 46 ? 49 89 86",
 			SigFollowMode::PrologueUpwards,
@@ -294,7 +297,7 @@ namespace Patterns
 		{
 			"IClientUtils::m_PipeIndex",
 		#ifdef AARCH64
-			"E1 30 82 92 02 00 01 8B",
+			"? ? ? 92 ? ? ? 8B ? ? ? B9 ? ? ? B9",
 		#else
 			"8B B7 ? ? ? ? 64 48 8B 1C 25 ? ? ? ? 48 89 5C 24 ? 48 89 FB 48 81 EF",
 		#endif
