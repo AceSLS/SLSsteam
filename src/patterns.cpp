@@ -160,9 +160,9 @@ namespace Patterns
 			SigFollowMode::PrologueUpwards,
 			std::vector<int16_t> { 0xA9, 0xAF, 0x7B, 0xFD }
 		#else
-			"48 89 E8 31 ED",
-			SigFollowMode::PrologueUpwards,
-			std::vector<int16_t> { 0xD6, 0x89, 0x49, 0x56, 0x41, 0x57, 0x41 }
+			// 2026-12-17 Steam client update (BuildID 59231c0966e57d25c829dcabf89450fca53f9b37)
+			"41 57 41 56 41 55 41 54 55 48 89 D5 53 48 81 EC C8 00 00 00",
+			SigFollowMode::None
 		#endif
 		};
 		Pattern_t GetSubscribedApps
@@ -213,9 +213,9 @@ namespace Patterns
 			SigFollowMode::PrologueUpwards,
 			std::vector<int16_t> { 0xD2, 0x82, 0x20, 0x0C }
 		#else
-			"31 C0 41 80 78",
-			SigFollowMode::PrologueUpwards,
-			std::vector<int16_t> { 0xE5, 0x89, 0x48, 0x55 }
+			// 2026-12-17 Steam client update (BuildID 59231c0966e57d25c829dcabf89450fca53f9b37)
+			"55 48 89 E5 41 57 41 56 49 89 F6 41 55 41 54 53 4C 89 C3 48 81",
+			SigFollowMode::None
 		#endif
 		};
 		Pattern_t UpdateAppOwnershipTicket
@@ -259,9 +259,9 @@ namespace Patterns
 			SigFollowMode::PrologueUpwards,
 			std::vector<int16_t> { 0xD1, 0x0A, 0xC3, 0xFF }
 		#else
-			"4D 85 FF 88 44 24",
-			SigFollowMode::PrologueUpwards,
-			std::vector<int16_t> { 0xCF, 0x89, 0x4D, 0x57, 0x41 }
+			// 2026-12-17 Steam client update (BuildID 59231c0966e57d25c829dcabf89450fca53f9b37)
+			"41 57 41 56 49 89 FE 41 55 41 54 55 53 48 89 D3 48 81 EC 88 02",
+			SigFollowMode::None
 		#endif
 		};
 	}
