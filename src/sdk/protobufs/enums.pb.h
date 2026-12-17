@@ -2053,11 +2053,13 @@ enum EExternalSaleEventType : int {
   k_EExternalSaleEventType_Showcase = 2,
   k_EExternalSaleEventType_Region = 3,
   k_EExternalSaleEventType_Theme = 4,
-  k_EExternalSaleEventType_Franchise = 5
+  k_EExternalSaleEventType_Franchise = 5,
+  k_EExternalSaleEventType_LockedPublisher = 6,
+  k_EExternalSaleEventType_LockedFranchise = 7
 };
 bool EExternalSaleEventType_IsValid(int value);
 constexpr EExternalSaleEventType EExternalSaleEventType_MIN = k_EExternalSaleEventType_Unknown;
-constexpr EExternalSaleEventType EExternalSaleEventType_MAX = k_EExternalSaleEventType_Franchise;
+constexpr EExternalSaleEventType EExternalSaleEventType_MAX = k_EExternalSaleEventType_LockedFranchise;
 constexpr int EExternalSaleEventType_ARRAYSIZE = EExternalSaleEventType_MAX + 1;
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* EExternalSaleEventType_descriptor();
@@ -2369,7 +2371,8 @@ enum EContentReportReason : int {
   k_EContentReportReason_Miscategorized = 67,
   k_EContentReportReason_BypassingProfanityFilter = 68,
   k_EContentReportReason_BulkDeletion = 69,
-  k_EContentReportReason_MAX = 70
+  k_EContentReportReason_Malware = 70,
+  k_EContentReportReason_MAX = 71
 };
 bool EContentReportReason_IsValid(int value);
 constexpr EContentReportReason EContentReportReason_MIN = k_EContentReportReason_Invalid;

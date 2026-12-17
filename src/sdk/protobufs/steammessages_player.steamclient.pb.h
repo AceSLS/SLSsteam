@@ -50,7 +50,7 @@ struct TableStruct_steammessages_5fplayer_2esteamclient_2eproto {
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
   static const ::PROTOBUF_NAMESPACE_ID::internal::AuxiliaryParseTableField aux[]
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
-  static const ::PROTOBUF_NAMESPACE_ID::internal::ParseTable schema[159]
+  static const ::PROTOBUF_NAMESPACE_ID::internal::ParseTable schema[165]
     PROTOBUF_SECTION_VARIABLE(protodesc_cold);
   static const ::PROTOBUF_NAMESPACE_ID::internal::FieldMetadata field_metadata[];
   static const ::PROTOBUF_NAMESPACE_ID::internal::SerializationTable serialization_table[];
@@ -205,6 +205,24 @@ extern CPlayer_GetMiniProfileBackground_RequestDefaultTypeInternal _CPlayer_GetM
 class CPlayer_GetMiniProfileBackground_Response;
 struct CPlayer_GetMiniProfileBackground_ResponseDefaultTypeInternal;
 extern CPlayer_GetMiniProfileBackground_ResponseDefaultTypeInternal _CPlayer_GetMiniProfileBackground_Response_default_instance_;
+class CPlayer_GetMiniprofileData_Request;
+struct CPlayer_GetMiniprofileData_RequestDefaultTypeInternal;
+extern CPlayer_GetMiniprofileData_RequestDefaultTypeInternal _CPlayer_GetMiniprofileData_Request_default_instance_;
+class CPlayer_GetMiniprofileData_Response;
+struct CPlayer_GetMiniprofileData_ResponseDefaultTypeInternal;
+extern CPlayer_GetMiniprofileData_ResponseDefaultTypeInternal _CPlayer_GetMiniprofileData_Response_default_instance_;
+class CPlayer_GetMiniprofileData_Response_FavoriteBadge;
+struct CPlayer_GetMiniprofileData_Response_FavoriteBadgeDefaultTypeInternal;
+extern CPlayer_GetMiniprofileData_Response_FavoriteBadgeDefaultTypeInternal _CPlayer_GetMiniprofileData_Response_FavoriteBadge_default_instance_;
+class CPlayer_GetMiniprofileData_Response_InGame;
+struct CPlayer_GetMiniprofileData_Response_InGameDefaultTypeInternal;
+extern CPlayer_GetMiniprofileData_Response_InGameDefaultTypeInternal _CPlayer_GetMiniprofileData_Response_InGame_default_instance_;
+class CPlayer_GetMiniprofileData_Response_Playtime;
+struct CPlayer_GetMiniprofileData_Response_PlaytimeDefaultTypeInternal;
+extern CPlayer_GetMiniprofileData_Response_PlaytimeDefaultTypeInternal _CPlayer_GetMiniprofileData_Response_Playtime_default_instance_;
+class CPlayer_GetMiniprofileData_Response_RichPresenceKey;
+struct CPlayer_GetMiniprofileData_Response_RichPresenceKeyDefaultTypeInternal;
+extern CPlayer_GetMiniprofileData_Response_RichPresenceKeyDefaultTypeInternal _CPlayer_GetMiniprofileData_Response_RichPresenceKey_default_instance_;
 class CPlayer_GetMutualFriendsForIncomingInvites_Request;
 struct CPlayer_GetMutualFriendsForIncomingInvites_RequestDefaultTypeInternal;
 extern CPlayer_GetMutualFriendsForIncomingInvites_RequestDefaultTypeInternal _CPlayer_GetMutualFriendsForIncomingInvites_Request_default_instance_;
@@ -585,6 +603,12 @@ template<> ::CPlayer_GetLastPlayedTimes_Response* Arena::CreateMaybeMessage<::CP
 template<> ::CPlayer_GetLastPlayedTimes_Response_Game* Arena::CreateMaybeMessage<::CPlayer_GetLastPlayedTimes_Response_Game>(Arena*);
 template<> ::CPlayer_GetMiniProfileBackground_Request* Arena::CreateMaybeMessage<::CPlayer_GetMiniProfileBackground_Request>(Arena*);
 template<> ::CPlayer_GetMiniProfileBackground_Response* Arena::CreateMaybeMessage<::CPlayer_GetMiniProfileBackground_Response>(Arena*);
+template<> ::CPlayer_GetMiniprofileData_Request* Arena::CreateMaybeMessage<::CPlayer_GetMiniprofileData_Request>(Arena*);
+template<> ::CPlayer_GetMiniprofileData_Response* Arena::CreateMaybeMessage<::CPlayer_GetMiniprofileData_Response>(Arena*);
+template<> ::CPlayer_GetMiniprofileData_Response_FavoriteBadge* Arena::CreateMaybeMessage<::CPlayer_GetMiniprofileData_Response_FavoriteBadge>(Arena*);
+template<> ::CPlayer_GetMiniprofileData_Response_InGame* Arena::CreateMaybeMessage<::CPlayer_GetMiniprofileData_Response_InGame>(Arena*);
+template<> ::CPlayer_GetMiniprofileData_Response_Playtime* Arena::CreateMaybeMessage<::CPlayer_GetMiniprofileData_Response_Playtime>(Arena*);
+template<> ::CPlayer_GetMiniprofileData_Response_RichPresenceKey* Arena::CreateMaybeMessage<::CPlayer_GetMiniprofileData_Response_RichPresenceKey>(Arena*);
 template<> ::CPlayer_GetMutualFriendsForIncomingInvites_Request* Arena::CreateMaybeMessage<::CPlayer_GetMutualFriendsForIncomingInvites_Request>(Arena*);
 template<> ::CPlayer_GetMutualFriendsForIncomingInvites_Response* Arena::CreateMaybeMessage<::CPlayer_GetMutualFriendsForIncomingInvites_Response>(Arena*);
 template<> ::CPlayer_GetNewSteamAnnouncementState_Request* Arena::CreateMaybeMessage<::CPlayer_GetNewSteamAnnouncementState_Request>(Arena*);
@@ -3214,6 +3238,7 @@ class CPlayer_GetOwnedGames_Request PROTOBUF_FINAL :
     kIncludeFreeSubFieldNumber = 5,
     kIncludeExtendedAppinfoFieldNumber = 8,
     kIncludeFamilyLicensesFieldNumber = 9,
+    kIncludeAllFreeGamesFieldNumber = 10,
     kSkipUnvettedAppsFieldNumber = 6,
   };
   // repeated uint32 appids_filter = 4;
@@ -3336,6 +3361,19 @@ class CPlayer_GetOwnedGames_Request PROTOBUF_FINAL :
   void _internal_set_include_family_licenses(bool value);
   public:
 
+  // optional bool include_all_free_games = 10;
+  bool has_include_all_free_games() const;
+  private:
+  bool _internal_has_include_all_free_games() const;
+  public:
+  void clear_include_all_free_games();
+  bool include_all_free_games() const;
+  void set_include_all_free_games(bool value);
+  private:
+  bool _internal_include_all_free_games() const;
+  void _internal_set_include_all_free_games(bool value);
+  public:
+
   // optional bool skip_unvetted_apps = 6 [default = true];
   bool has_skip_unvetted_apps() const;
   private:
@@ -3366,6 +3404,7 @@ class CPlayer_GetOwnedGames_Request PROTOBUF_FINAL :
   bool include_free_sub_;
   bool include_extended_appinfo_;
   bool include_family_licenses_;
+  bool include_all_free_games_;
   bool skip_unvetted_apps_;
   friend struct ::TableStruct_steammessages_5fplayer_2esteamclient_2eproto;
 };
@@ -28375,6 +28414,1437 @@ class CPlayer_RecordDisconnectedPlaytime_Response PROTOBUF_FINAL :
 };
 // -------------------------------------------------------------------
 
+class CPlayer_GetMiniprofileData_Request PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:CPlayer_GetMiniprofileData_Request) */ {
+ public:
+  inline CPlayer_GetMiniprofileData_Request() : CPlayer_GetMiniprofileData_Request(nullptr) {}
+  virtual ~CPlayer_GetMiniprofileData_Request();
+  explicit constexpr CPlayer_GetMiniprofileData_Request(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  CPlayer_GetMiniprofileData_Request(const CPlayer_GetMiniprofileData_Request& from);
+  CPlayer_GetMiniprofileData_Request(CPlayer_GetMiniprofileData_Request&& from) noexcept
+    : CPlayer_GetMiniprofileData_Request() {
+    *this = ::std::move(from);
+  }
+
+  inline CPlayer_GetMiniprofileData_Request& operator=(const CPlayer_GetMiniprofileData_Request& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline CPlayer_GetMiniprofileData_Request& operator=(CPlayer_GetMiniprofileData_Request&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet& unknown_fields() const {
+    return _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance);
+  }
+  inline ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet* mutable_unknown_fields() {
+    return _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const CPlayer_GetMiniprofileData_Request& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const CPlayer_GetMiniprofileData_Request* internal_default_instance() {
+    return reinterpret_cast<const CPlayer_GetMiniprofileData_Request*>(
+               &_CPlayer_GetMiniprofileData_Request_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    151;
+
+  friend void swap(CPlayer_GetMiniprofileData_Request& a, CPlayer_GetMiniprofileData_Request& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(CPlayer_GetMiniprofileData_Request* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(CPlayer_GetMiniprofileData_Request* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline CPlayer_GetMiniprofileData_Request* New() const final {
+    return CreateMaybeMessage<CPlayer_GetMiniprofileData_Request>(nullptr);
+  }
+
+  CPlayer_GetMiniprofileData_Request* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<CPlayer_GetMiniprofileData_Request>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const CPlayer_GetMiniprofileData_Request& from);
+  void MergeFrom(const CPlayer_GetMiniprofileData_Request& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(CPlayer_GetMiniprofileData_Request* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "CPlayer_GetMiniprofileData_Request";
+  }
+  protected:
+  explicit CPlayer_GetMiniprofileData_Request(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    return ::descriptor_table_steammessages_5fplayer_2esteamclient_2eproto_metadata_getter(kIndexInFileMessages);
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kLanguageFieldNumber = 3,
+    kSteamidFieldNumber = 1,
+    kAppidFieldNumber = 2,
+  };
+  // optional string language = 3;
+  bool has_language() const;
+  private:
+  bool _internal_has_language() const;
+  public:
+  void clear_language();
+  const std::string& language() const;
+  void set_language(const std::string& value);
+  void set_language(std::string&& value);
+  void set_language(const char* value);
+  void set_language(const char* value, size_t size);
+  std::string* mutable_language();
+  std::string* release_language();
+  void set_allocated_language(std::string* language);
+  private:
+  const std::string& _internal_language() const;
+  void _internal_set_language(const std::string& value);
+  std::string* _internal_mutable_language();
+  public:
+
+  // optional fixed64 steamid = 1;
+  bool has_steamid() const;
+  private:
+  bool _internal_has_steamid() const;
+  public:
+  void clear_steamid();
+  ::PROTOBUF_NAMESPACE_ID::uint64 steamid() const;
+  void set_steamid(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint64 _internal_steamid() const;
+  void _internal_set_steamid(::PROTOBUF_NAMESPACE_ID::uint64 value);
+  public:
+
+  // optional uint32 appid = 2;
+  bool has_appid() const;
+  private:
+  bool _internal_has_appid() const;
+  public:
+  void clear_appid();
+  ::PROTOBUF_NAMESPACE_ID::uint32 appid() const;
+  void set_appid(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint32 _internal_appid() const;
+  void _internal_set_appid(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:CPlayer_GetMiniprofileData_Request)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr language_;
+  ::PROTOBUF_NAMESPACE_ID::uint64 steamid_;
+  ::PROTOBUF_NAMESPACE_ID::uint32 appid_;
+  friend struct ::TableStruct_steammessages_5fplayer_2esteamclient_2eproto;
+};
+// -------------------------------------------------------------------
+
+class CPlayer_GetMiniprofileData_Response_FavoriteBadge PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:CPlayer_GetMiniprofileData_Response.FavoriteBadge) */ {
+ public:
+  inline CPlayer_GetMiniprofileData_Response_FavoriteBadge() : CPlayer_GetMiniprofileData_Response_FavoriteBadge(nullptr) {}
+  virtual ~CPlayer_GetMiniprofileData_Response_FavoriteBadge();
+  explicit constexpr CPlayer_GetMiniprofileData_Response_FavoriteBadge(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  CPlayer_GetMiniprofileData_Response_FavoriteBadge(const CPlayer_GetMiniprofileData_Response_FavoriteBadge& from);
+  CPlayer_GetMiniprofileData_Response_FavoriteBadge(CPlayer_GetMiniprofileData_Response_FavoriteBadge&& from) noexcept
+    : CPlayer_GetMiniprofileData_Response_FavoriteBadge() {
+    *this = ::std::move(from);
+  }
+
+  inline CPlayer_GetMiniprofileData_Response_FavoriteBadge& operator=(const CPlayer_GetMiniprofileData_Response_FavoriteBadge& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline CPlayer_GetMiniprofileData_Response_FavoriteBadge& operator=(CPlayer_GetMiniprofileData_Response_FavoriteBadge&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet& unknown_fields() const {
+    return _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance);
+  }
+  inline ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet* mutable_unknown_fields() {
+    return _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const CPlayer_GetMiniprofileData_Response_FavoriteBadge& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const CPlayer_GetMiniprofileData_Response_FavoriteBadge* internal_default_instance() {
+    return reinterpret_cast<const CPlayer_GetMiniprofileData_Response_FavoriteBadge*>(
+               &_CPlayer_GetMiniprofileData_Response_FavoriteBadge_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    152;
+
+  friend void swap(CPlayer_GetMiniprofileData_Response_FavoriteBadge& a, CPlayer_GetMiniprofileData_Response_FavoriteBadge& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(CPlayer_GetMiniprofileData_Response_FavoriteBadge* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(CPlayer_GetMiniprofileData_Response_FavoriteBadge* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline CPlayer_GetMiniprofileData_Response_FavoriteBadge* New() const final {
+    return CreateMaybeMessage<CPlayer_GetMiniprofileData_Response_FavoriteBadge>(nullptr);
+  }
+
+  CPlayer_GetMiniprofileData_Response_FavoriteBadge* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<CPlayer_GetMiniprofileData_Response_FavoriteBadge>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const CPlayer_GetMiniprofileData_Response_FavoriteBadge& from);
+  void MergeFrom(const CPlayer_GetMiniprofileData_Response_FavoriteBadge& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(CPlayer_GetMiniprofileData_Response_FavoriteBadge* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "CPlayer_GetMiniprofileData_Response.FavoriteBadge";
+  }
+  protected:
+  explicit CPlayer_GetMiniprofileData_Response_FavoriteBadge(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    return ::descriptor_table_steammessages_5fplayer_2esteamclient_2eproto_metadata_getter(kIndexInFileMessages);
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kNameFieldNumber = 6,
+    kIconFieldNumber = 7,
+    kGameNameFieldNumber = 8,
+    kBadgeidFieldNumber = 1,
+    kAppidFieldNumber = 2,
+    kBorderColorFieldNumber = 3,
+    kLevelFieldNumber = 4,
+    kXpFieldNumber = 5,
+    kCompletionTimeFieldNumber = 9,
+  };
+  // optional string name = 6;
+  bool has_name() const;
+  private:
+  bool _internal_has_name() const;
+  public:
+  void clear_name();
+  const std::string& name() const;
+  void set_name(const std::string& value);
+  void set_name(std::string&& value);
+  void set_name(const char* value);
+  void set_name(const char* value, size_t size);
+  std::string* mutable_name();
+  std::string* release_name();
+  void set_allocated_name(std::string* name);
+  private:
+  const std::string& _internal_name() const;
+  void _internal_set_name(const std::string& value);
+  std::string* _internal_mutable_name();
+  public:
+
+  // optional string icon = 7;
+  bool has_icon() const;
+  private:
+  bool _internal_has_icon() const;
+  public:
+  void clear_icon();
+  const std::string& icon() const;
+  void set_icon(const std::string& value);
+  void set_icon(std::string&& value);
+  void set_icon(const char* value);
+  void set_icon(const char* value, size_t size);
+  std::string* mutable_icon();
+  std::string* release_icon();
+  void set_allocated_icon(std::string* icon);
+  private:
+  const std::string& _internal_icon() const;
+  void _internal_set_icon(const std::string& value);
+  std::string* _internal_mutable_icon();
+  public:
+
+  // optional string game_name = 8;
+  bool has_game_name() const;
+  private:
+  bool _internal_has_game_name() const;
+  public:
+  void clear_game_name();
+  const std::string& game_name() const;
+  void set_game_name(const std::string& value);
+  void set_game_name(std::string&& value);
+  void set_game_name(const char* value);
+  void set_game_name(const char* value, size_t size);
+  std::string* mutable_game_name();
+  std::string* release_game_name();
+  void set_allocated_game_name(std::string* game_name);
+  private:
+  const std::string& _internal_game_name() const;
+  void _internal_set_game_name(const std::string& value);
+  std::string* _internal_mutable_game_name();
+  public:
+
+  // optional uint32 badgeid = 1;
+  bool has_badgeid() const;
+  private:
+  bool _internal_has_badgeid() const;
+  public:
+  void clear_badgeid();
+  ::PROTOBUF_NAMESPACE_ID::uint32 badgeid() const;
+  void set_badgeid(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint32 _internal_badgeid() const;
+  void _internal_set_badgeid(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  public:
+
+  // optional uint32 appid = 2;
+  bool has_appid() const;
+  private:
+  bool _internal_has_appid() const;
+  public:
+  void clear_appid();
+  ::PROTOBUF_NAMESPACE_ID::uint32 appid() const;
+  void set_appid(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint32 _internal_appid() const;
+  void _internal_set_appid(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  public:
+
+  // optional uint32 border_color = 3;
+  bool has_border_color() const;
+  private:
+  bool _internal_has_border_color() const;
+  public:
+  void clear_border_color();
+  ::PROTOBUF_NAMESPACE_ID::uint32 border_color() const;
+  void set_border_color(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint32 _internal_border_color() const;
+  void _internal_set_border_color(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  public:
+
+  // optional uint32 level = 4;
+  bool has_level() const;
+  private:
+  bool _internal_has_level() const;
+  public:
+  void clear_level();
+  ::PROTOBUF_NAMESPACE_ID::uint32 level() const;
+  void set_level(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint32 _internal_level() const;
+  void _internal_set_level(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  public:
+
+  // optional uint32 xp = 5;
+  bool has_xp() const;
+  private:
+  bool _internal_has_xp() const;
+  public:
+  void clear_xp();
+  ::PROTOBUF_NAMESPACE_ID::uint32 xp() const;
+  void set_xp(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint32 _internal_xp() const;
+  void _internal_set_xp(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  public:
+
+  // optional uint32 completion_time = 9;
+  bool has_completion_time() const;
+  private:
+  bool _internal_has_completion_time() const;
+  public:
+  void clear_completion_time();
+  ::PROTOBUF_NAMESPACE_ID::uint32 completion_time() const;
+  void set_completion_time(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint32 _internal_completion_time() const;
+  void _internal_set_completion_time(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:CPlayer_GetMiniprofileData_Response.FavoriteBadge)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr name_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr icon_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr game_name_;
+  ::PROTOBUF_NAMESPACE_ID::uint32 badgeid_;
+  ::PROTOBUF_NAMESPACE_ID::uint32 appid_;
+  ::PROTOBUF_NAMESPACE_ID::uint32 border_color_;
+  ::PROTOBUF_NAMESPACE_ID::uint32 level_;
+  ::PROTOBUF_NAMESPACE_ID::uint32 xp_;
+  ::PROTOBUF_NAMESPACE_ID::uint32 completion_time_;
+  friend struct ::TableStruct_steammessages_5fplayer_2esteamclient_2eproto;
+};
+// -------------------------------------------------------------------
+
+class CPlayer_GetMiniprofileData_Response_Playtime PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:CPlayer_GetMiniprofileData_Response.Playtime) */ {
+ public:
+  inline CPlayer_GetMiniprofileData_Response_Playtime() : CPlayer_GetMiniprofileData_Response_Playtime(nullptr) {}
+  virtual ~CPlayer_GetMiniprofileData_Response_Playtime();
+  explicit constexpr CPlayer_GetMiniprofileData_Response_Playtime(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  CPlayer_GetMiniprofileData_Response_Playtime(const CPlayer_GetMiniprofileData_Response_Playtime& from);
+  CPlayer_GetMiniprofileData_Response_Playtime(CPlayer_GetMiniprofileData_Response_Playtime&& from) noexcept
+    : CPlayer_GetMiniprofileData_Response_Playtime() {
+    *this = ::std::move(from);
+  }
+
+  inline CPlayer_GetMiniprofileData_Response_Playtime& operator=(const CPlayer_GetMiniprofileData_Response_Playtime& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline CPlayer_GetMiniprofileData_Response_Playtime& operator=(CPlayer_GetMiniprofileData_Response_Playtime&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet& unknown_fields() const {
+    return _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance);
+  }
+  inline ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet* mutable_unknown_fields() {
+    return _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const CPlayer_GetMiniprofileData_Response_Playtime& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const CPlayer_GetMiniprofileData_Response_Playtime* internal_default_instance() {
+    return reinterpret_cast<const CPlayer_GetMiniprofileData_Response_Playtime*>(
+               &_CPlayer_GetMiniprofileData_Response_Playtime_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    153;
+
+  friend void swap(CPlayer_GetMiniprofileData_Response_Playtime& a, CPlayer_GetMiniprofileData_Response_Playtime& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(CPlayer_GetMiniprofileData_Response_Playtime* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(CPlayer_GetMiniprofileData_Response_Playtime* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline CPlayer_GetMiniprofileData_Response_Playtime* New() const final {
+    return CreateMaybeMessage<CPlayer_GetMiniprofileData_Response_Playtime>(nullptr);
+  }
+
+  CPlayer_GetMiniprofileData_Response_Playtime* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<CPlayer_GetMiniprofileData_Response_Playtime>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const CPlayer_GetMiniprofileData_Response_Playtime& from);
+  void MergeFrom(const CPlayer_GetMiniprofileData_Response_Playtime& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(CPlayer_GetMiniprofileData_Response_Playtime* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "CPlayer_GetMiniprofileData_Response.Playtime";
+  }
+  protected:
+  explicit CPlayer_GetMiniprofileData_Response_Playtime(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    return ::descriptor_table_steammessages_5fplayer_2esteamclient_2eproto_metadata_getter(kIndexInFileMessages);
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kPlaytime2WeeksFieldNumber = 1,
+    kPlaytimeForeverFieldNumber = 2,
+  };
+  // optional int32 playtime_2weeks = 1;
+  bool has_playtime_2weeks() const;
+  private:
+  bool _internal_has_playtime_2weeks() const;
+  public:
+  void clear_playtime_2weeks();
+  ::PROTOBUF_NAMESPACE_ID::int32 playtime_2weeks() const;
+  void set_playtime_2weeks(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_playtime_2weeks() const;
+  void _internal_set_playtime_2weeks(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
+  // optional int32 playtime_forever = 2;
+  bool has_playtime_forever() const;
+  private:
+  bool _internal_has_playtime_forever() const;
+  public:
+  void clear_playtime_forever();
+  ::PROTOBUF_NAMESPACE_ID::int32 playtime_forever() const;
+  void set_playtime_forever(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_playtime_forever() const;
+  void _internal_set_playtime_forever(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:CPlayer_GetMiniprofileData_Response.Playtime)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  ::PROTOBUF_NAMESPACE_ID::int32 playtime_2weeks_;
+  ::PROTOBUF_NAMESPACE_ID::int32 playtime_forever_;
+  friend struct ::TableStruct_steammessages_5fplayer_2esteamclient_2eproto;
+};
+// -------------------------------------------------------------------
+
+class CPlayer_GetMiniprofileData_Response_RichPresenceKey PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:CPlayer_GetMiniprofileData_Response.RichPresenceKey) */ {
+ public:
+  inline CPlayer_GetMiniprofileData_Response_RichPresenceKey() : CPlayer_GetMiniprofileData_Response_RichPresenceKey(nullptr) {}
+  virtual ~CPlayer_GetMiniprofileData_Response_RichPresenceKey();
+  explicit constexpr CPlayer_GetMiniprofileData_Response_RichPresenceKey(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  CPlayer_GetMiniprofileData_Response_RichPresenceKey(const CPlayer_GetMiniprofileData_Response_RichPresenceKey& from);
+  CPlayer_GetMiniprofileData_Response_RichPresenceKey(CPlayer_GetMiniprofileData_Response_RichPresenceKey&& from) noexcept
+    : CPlayer_GetMiniprofileData_Response_RichPresenceKey() {
+    *this = ::std::move(from);
+  }
+
+  inline CPlayer_GetMiniprofileData_Response_RichPresenceKey& operator=(const CPlayer_GetMiniprofileData_Response_RichPresenceKey& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline CPlayer_GetMiniprofileData_Response_RichPresenceKey& operator=(CPlayer_GetMiniprofileData_Response_RichPresenceKey&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet& unknown_fields() const {
+    return _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance);
+  }
+  inline ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet* mutable_unknown_fields() {
+    return _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const CPlayer_GetMiniprofileData_Response_RichPresenceKey& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const CPlayer_GetMiniprofileData_Response_RichPresenceKey* internal_default_instance() {
+    return reinterpret_cast<const CPlayer_GetMiniprofileData_Response_RichPresenceKey*>(
+               &_CPlayer_GetMiniprofileData_Response_RichPresenceKey_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    154;
+
+  friend void swap(CPlayer_GetMiniprofileData_Response_RichPresenceKey& a, CPlayer_GetMiniprofileData_Response_RichPresenceKey& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(CPlayer_GetMiniprofileData_Response_RichPresenceKey* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(CPlayer_GetMiniprofileData_Response_RichPresenceKey* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline CPlayer_GetMiniprofileData_Response_RichPresenceKey* New() const final {
+    return CreateMaybeMessage<CPlayer_GetMiniprofileData_Response_RichPresenceKey>(nullptr);
+  }
+
+  CPlayer_GetMiniprofileData_Response_RichPresenceKey* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<CPlayer_GetMiniprofileData_Response_RichPresenceKey>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const CPlayer_GetMiniprofileData_Response_RichPresenceKey& from);
+  void MergeFrom(const CPlayer_GetMiniprofileData_Response_RichPresenceKey& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(CPlayer_GetMiniprofileData_Response_RichPresenceKey* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "CPlayer_GetMiniprofileData_Response.RichPresenceKey";
+  }
+  protected:
+  explicit CPlayer_GetMiniprofileData_Response_RichPresenceKey(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    return ::descriptor_table_steammessages_5fplayer_2esteamclient_2eproto_metadata_getter(kIndexInFileMessages);
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kKeyFieldNumber = 1,
+    kValueFieldNumber = 2,
+  };
+  // optional string key = 1;
+  bool has_key() const;
+  private:
+  bool _internal_has_key() const;
+  public:
+  void clear_key();
+  const std::string& key() const;
+  void set_key(const std::string& value);
+  void set_key(std::string&& value);
+  void set_key(const char* value);
+  void set_key(const char* value, size_t size);
+  std::string* mutable_key();
+  std::string* release_key();
+  void set_allocated_key(std::string* key);
+  private:
+  const std::string& _internal_key() const;
+  void _internal_set_key(const std::string& value);
+  std::string* _internal_mutable_key();
+  public:
+
+  // optional string value = 2;
+  bool has_value() const;
+  private:
+  bool _internal_has_value() const;
+  public:
+  void clear_value();
+  const std::string& value() const;
+  void set_value(const std::string& value);
+  void set_value(std::string&& value);
+  void set_value(const char* value);
+  void set_value(const char* value, size_t size);
+  std::string* mutable_value();
+  std::string* release_value();
+  void set_allocated_value(std::string* value);
+  private:
+  const std::string& _internal_value() const;
+  void _internal_set_value(const std::string& value);
+  std::string* _internal_mutable_value();
+  public:
+
+  // @@protoc_insertion_point(class_scope:CPlayer_GetMiniprofileData_Response.RichPresenceKey)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr key_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr value_;
+  friend struct ::TableStruct_steammessages_5fplayer_2esteamclient_2eproto;
+};
+// -------------------------------------------------------------------
+
+class CPlayer_GetMiniprofileData_Response_InGame PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:CPlayer_GetMiniprofileData_Response.InGame) */ {
+ public:
+  inline CPlayer_GetMiniprofileData_Response_InGame() : CPlayer_GetMiniprofileData_Response_InGame(nullptr) {}
+  virtual ~CPlayer_GetMiniprofileData_Response_InGame();
+  explicit constexpr CPlayer_GetMiniprofileData_Response_InGame(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  CPlayer_GetMiniprofileData_Response_InGame(const CPlayer_GetMiniprofileData_Response_InGame& from);
+  CPlayer_GetMiniprofileData_Response_InGame(CPlayer_GetMiniprofileData_Response_InGame&& from) noexcept
+    : CPlayer_GetMiniprofileData_Response_InGame() {
+    *this = ::std::move(from);
+  }
+
+  inline CPlayer_GetMiniprofileData_Response_InGame& operator=(const CPlayer_GetMiniprofileData_Response_InGame& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline CPlayer_GetMiniprofileData_Response_InGame& operator=(CPlayer_GetMiniprofileData_Response_InGame&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet& unknown_fields() const {
+    return _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance);
+  }
+  inline ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet* mutable_unknown_fields() {
+    return _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const CPlayer_GetMiniprofileData_Response_InGame& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const CPlayer_GetMiniprofileData_Response_InGame* internal_default_instance() {
+    return reinterpret_cast<const CPlayer_GetMiniprofileData_Response_InGame*>(
+               &_CPlayer_GetMiniprofileData_Response_InGame_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    155;
+
+  friend void swap(CPlayer_GetMiniprofileData_Response_InGame& a, CPlayer_GetMiniprofileData_Response_InGame& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(CPlayer_GetMiniprofileData_Response_InGame* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(CPlayer_GetMiniprofileData_Response_InGame* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline CPlayer_GetMiniprofileData_Response_InGame* New() const final {
+    return CreateMaybeMessage<CPlayer_GetMiniprofileData_Response_InGame>(nullptr);
+  }
+
+  CPlayer_GetMiniprofileData_Response_InGame* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<CPlayer_GetMiniprofileData_Response_InGame>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const CPlayer_GetMiniprofileData_Response_InGame& from);
+  void MergeFrom(const CPlayer_GetMiniprofileData_Response_InGame& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(CPlayer_GetMiniprofileData_Response_InGame* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "CPlayer_GetMiniprofileData_Response.InGame";
+  }
+  protected:
+  explicit CPlayer_GetMiniprofileData_Response_InGame(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    return ::descriptor_table_steammessages_5fplayer_2esteamclient_2eproto_metadata_getter(kIndexInFileMessages);
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kRichPresenceFieldNumber = 4,
+    kNameFieldNumber = 2,
+    kDeviceNameFieldNumber = 7,
+    kIsNonSteamFieldNumber = 1,
+    kAppidFieldNumber = 3,
+    kOsTypeFieldNumber = 5,
+    kGamingDeviceTypeFieldNumber = 6,
+  };
+  // repeated .CPlayer_GetMiniprofileData_Response.RichPresenceKey rich_presence = 4;
+  int rich_presence_size() const;
+  private:
+  int _internal_rich_presence_size() const;
+  public:
+  void clear_rich_presence();
+  ::CPlayer_GetMiniprofileData_Response_RichPresenceKey* mutable_rich_presence(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::CPlayer_GetMiniprofileData_Response_RichPresenceKey >*
+      mutable_rich_presence();
+  private:
+  const ::CPlayer_GetMiniprofileData_Response_RichPresenceKey& _internal_rich_presence(int index) const;
+  ::CPlayer_GetMiniprofileData_Response_RichPresenceKey* _internal_add_rich_presence();
+  public:
+  const ::CPlayer_GetMiniprofileData_Response_RichPresenceKey& rich_presence(int index) const;
+  ::CPlayer_GetMiniprofileData_Response_RichPresenceKey* add_rich_presence();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::CPlayer_GetMiniprofileData_Response_RichPresenceKey >&
+      rich_presence() const;
+
+  // optional string name = 2;
+  bool has_name() const;
+  private:
+  bool _internal_has_name() const;
+  public:
+  void clear_name();
+  const std::string& name() const;
+  void set_name(const std::string& value);
+  void set_name(std::string&& value);
+  void set_name(const char* value);
+  void set_name(const char* value, size_t size);
+  std::string* mutable_name();
+  std::string* release_name();
+  void set_allocated_name(std::string* name);
+  private:
+  const std::string& _internal_name() const;
+  void _internal_set_name(const std::string& value);
+  std::string* _internal_mutable_name();
+  public:
+
+  // optional string device_name = 7;
+  bool has_device_name() const;
+  private:
+  bool _internal_has_device_name() const;
+  public:
+  void clear_device_name();
+  const std::string& device_name() const;
+  void set_device_name(const std::string& value);
+  void set_device_name(std::string&& value);
+  void set_device_name(const char* value);
+  void set_device_name(const char* value, size_t size);
+  std::string* mutable_device_name();
+  std::string* release_device_name();
+  void set_allocated_device_name(std::string* device_name);
+  private:
+  const std::string& _internal_device_name() const;
+  void _internal_set_device_name(const std::string& value);
+  std::string* _internal_mutable_device_name();
+  public:
+
+  // optional bool is_non_steam = 1;
+  bool has_is_non_steam() const;
+  private:
+  bool _internal_has_is_non_steam() const;
+  public:
+  void clear_is_non_steam();
+  bool is_non_steam() const;
+  void set_is_non_steam(bool value);
+  private:
+  bool _internal_is_non_steam() const;
+  void _internal_set_is_non_steam(bool value);
+  public:
+
+  // optional uint32 appid = 3;
+  bool has_appid() const;
+  private:
+  bool _internal_has_appid() const;
+  public:
+  void clear_appid();
+  ::PROTOBUF_NAMESPACE_ID::uint32 appid() const;
+  void set_appid(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint32 _internal_appid() const;
+  void _internal_set_appid(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  public:
+
+  // optional int32 os_type = 5;
+  bool has_os_type() const;
+  private:
+  bool _internal_has_os_type() const;
+  public:
+  void clear_os_type();
+  ::PROTOBUF_NAMESPACE_ID::int32 os_type() const;
+  void set_os_type(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_os_type() const;
+  void _internal_set_os_type(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
+  // optional int32 gaming_device_type = 6;
+  bool has_gaming_device_type() const;
+  private:
+  bool _internal_has_gaming_device_type() const;
+  public:
+  void clear_gaming_device_type();
+  ::PROTOBUF_NAMESPACE_ID::int32 gaming_device_type() const;
+  void set_gaming_device_type(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_gaming_device_type() const;
+  void _internal_set_gaming_device_type(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:CPlayer_GetMiniprofileData_Response.InGame)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::CPlayer_GetMiniprofileData_Response_RichPresenceKey > rich_presence_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr name_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr device_name_;
+  bool is_non_steam_;
+  ::PROTOBUF_NAMESPACE_ID::uint32 appid_;
+  ::PROTOBUF_NAMESPACE_ID::int32 os_type_;
+  ::PROTOBUF_NAMESPACE_ID::int32 gaming_device_type_;
+  friend struct ::TableStruct_steammessages_5fplayer_2esteamclient_2eproto;
+};
+// -------------------------------------------------------------------
+
+class CPlayer_GetMiniprofileData_Response PROTOBUF_FINAL :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:CPlayer_GetMiniprofileData_Response) */ {
+ public:
+  inline CPlayer_GetMiniprofileData_Response() : CPlayer_GetMiniprofileData_Response(nullptr) {}
+  virtual ~CPlayer_GetMiniprofileData_Response();
+  explicit constexpr CPlayer_GetMiniprofileData_Response(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  CPlayer_GetMiniprofileData_Response(const CPlayer_GetMiniprofileData_Response& from);
+  CPlayer_GetMiniprofileData_Response(CPlayer_GetMiniprofileData_Response&& from) noexcept
+    : CPlayer_GetMiniprofileData_Response() {
+    *this = ::std::move(from);
+  }
+
+  inline CPlayer_GetMiniprofileData_Response& operator=(const CPlayer_GetMiniprofileData_Response& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline CPlayer_GetMiniprofileData_Response& operator=(CPlayer_GetMiniprofileData_Response&& from) noexcept {
+    if (GetArena() == from.GetArena()) {
+      if (this != &from) InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet& unknown_fields() const {
+    return _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance);
+  }
+  inline ::PROTOBUF_NAMESPACE_ID::UnknownFieldSet* mutable_unknown_fields() {
+    return _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return GetMetadataStatic().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return GetMetadataStatic().reflection;
+  }
+  static const CPlayer_GetMiniprofileData_Response& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const CPlayer_GetMiniprofileData_Response* internal_default_instance() {
+    return reinterpret_cast<const CPlayer_GetMiniprofileData_Response*>(
+               &_CPlayer_GetMiniprofileData_Response_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    156;
+
+  friend void swap(CPlayer_GetMiniprofileData_Response& a, CPlayer_GetMiniprofileData_Response& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(CPlayer_GetMiniprofileData_Response* other) {
+    if (other == this) return;
+    if (GetArena() == other->GetArena()) {
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(CPlayer_GetMiniprofileData_Response* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  inline CPlayer_GetMiniprofileData_Response* New() const final {
+    return CreateMaybeMessage<CPlayer_GetMiniprofileData_Response>(nullptr);
+  }
+
+  CPlayer_GetMiniprofileData_Response* New(::PROTOBUF_NAMESPACE_ID::Arena* arena) const final {
+    return CreateMaybeMessage<CPlayer_GetMiniprofileData_Response>(arena);
+  }
+  void CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) final;
+  void CopyFrom(const CPlayer_GetMiniprofileData_Response& from);
+  void MergeFrom(const CPlayer_GetMiniprofileData_Response& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  ::PROTOBUF_NAMESPACE_ID::uint8* _InternalSerialize(
+      ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _cached_size_.Get(); }
+
+  private:
+  inline void SharedCtor();
+  inline void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(CPlayer_GetMiniprofileData_Response* other);
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "CPlayer_GetMiniprofileData_Response";
+  }
+  protected:
+  explicit CPlayer_GetMiniprofileData_Response(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  private:
+  static void ArenaDtor(void* object);
+  inline void RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  public:
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  private:
+  static ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadataStatic() {
+    return ::descriptor_table_steammessages_5fplayer_2esteamclient_2eproto_metadata_getter(kIndexInFileMessages);
+  }
+
+  public:
+
+  // nested types ----------------------------------------------------
+
+  typedef CPlayer_GetMiniprofileData_Response_FavoriteBadge FavoriteBadge;
+  typedef CPlayer_GetMiniprofileData_Response_Playtime Playtime;
+  typedef CPlayer_GetMiniprofileData_Response_RichPresenceKey RichPresenceKey;
+  typedef CPlayer_GetMiniprofileData_Response_InGame InGame;
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kPersonaNameFieldNumber = 2,
+    kAvatarHashFieldNumber = 3,
+    kNicknameFieldNumber = 4,
+    kFavoriteBadgeFieldNumber = 5,
+    kPlaytimeFieldNumber = 6,
+    kInGameFieldNumber = 7,
+    kMiniProfileBackgroundFieldNumber = 8,
+    kAvatarFrameFieldNumber = 9,
+    kAnimatedAvatarFieldNumber = 10,
+    kLevelFieldNumber = 1,
+    kGoldenProfileAppidFieldNumber = 11,
+  };
+  // optional string persona_name = 2;
+  bool has_persona_name() const;
+  private:
+  bool _internal_has_persona_name() const;
+  public:
+  void clear_persona_name();
+  const std::string& persona_name() const;
+  void set_persona_name(const std::string& value);
+  void set_persona_name(std::string&& value);
+  void set_persona_name(const char* value);
+  void set_persona_name(const char* value, size_t size);
+  std::string* mutable_persona_name();
+  std::string* release_persona_name();
+  void set_allocated_persona_name(std::string* persona_name);
+  private:
+  const std::string& _internal_persona_name() const;
+  void _internal_set_persona_name(const std::string& value);
+  std::string* _internal_mutable_persona_name();
+  public:
+
+  // optional string avatar_hash = 3;
+  bool has_avatar_hash() const;
+  private:
+  bool _internal_has_avatar_hash() const;
+  public:
+  void clear_avatar_hash();
+  const std::string& avatar_hash() const;
+  void set_avatar_hash(const std::string& value);
+  void set_avatar_hash(std::string&& value);
+  void set_avatar_hash(const char* value);
+  void set_avatar_hash(const char* value, size_t size);
+  std::string* mutable_avatar_hash();
+  std::string* release_avatar_hash();
+  void set_allocated_avatar_hash(std::string* avatar_hash);
+  private:
+  const std::string& _internal_avatar_hash() const;
+  void _internal_set_avatar_hash(const std::string& value);
+  std::string* _internal_mutable_avatar_hash();
+  public:
+
+  // optional string nickname = 4;
+  bool has_nickname() const;
+  private:
+  bool _internal_has_nickname() const;
+  public:
+  void clear_nickname();
+  const std::string& nickname() const;
+  void set_nickname(const std::string& value);
+  void set_nickname(std::string&& value);
+  void set_nickname(const char* value);
+  void set_nickname(const char* value, size_t size);
+  std::string* mutable_nickname();
+  std::string* release_nickname();
+  void set_allocated_nickname(std::string* nickname);
+  private:
+  const std::string& _internal_nickname() const;
+  void _internal_set_nickname(const std::string& value);
+  std::string* _internal_mutable_nickname();
+  public:
+
+  // optional .CPlayer_GetMiniprofileData_Response.FavoriteBadge favorite_badge = 5;
+  bool has_favorite_badge() const;
+  private:
+  bool _internal_has_favorite_badge() const;
+  public:
+  void clear_favorite_badge();
+  const ::CPlayer_GetMiniprofileData_Response_FavoriteBadge& favorite_badge() const;
+  ::CPlayer_GetMiniprofileData_Response_FavoriteBadge* release_favorite_badge();
+  ::CPlayer_GetMiniprofileData_Response_FavoriteBadge* mutable_favorite_badge();
+  void set_allocated_favorite_badge(::CPlayer_GetMiniprofileData_Response_FavoriteBadge* favorite_badge);
+  private:
+  const ::CPlayer_GetMiniprofileData_Response_FavoriteBadge& _internal_favorite_badge() const;
+  ::CPlayer_GetMiniprofileData_Response_FavoriteBadge* _internal_mutable_favorite_badge();
+  public:
+  void unsafe_arena_set_allocated_favorite_badge(
+      ::CPlayer_GetMiniprofileData_Response_FavoriteBadge* favorite_badge);
+  ::CPlayer_GetMiniprofileData_Response_FavoriteBadge* unsafe_arena_release_favorite_badge();
+
+  // optional .CPlayer_GetMiniprofileData_Response.Playtime playtime = 6;
+  bool has_playtime() const;
+  private:
+  bool _internal_has_playtime() const;
+  public:
+  void clear_playtime();
+  const ::CPlayer_GetMiniprofileData_Response_Playtime& playtime() const;
+  ::CPlayer_GetMiniprofileData_Response_Playtime* release_playtime();
+  ::CPlayer_GetMiniprofileData_Response_Playtime* mutable_playtime();
+  void set_allocated_playtime(::CPlayer_GetMiniprofileData_Response_Playtime* playtime);
+  private:
+  const ::CPlayer_GetMiniprofileData_Response_Playtime& _internal_playtime() const;
+  ::CPlayer_GetMiniprofileData_Response_Playtime* _internal_mutable_playtime();
+  public:
+  void unsafe_arena_set_allocated_playtime(
+      ::CPlayer_GetMiniprofileData_Response_Playtime* playtime);
+  ::CPlayer_GetMiniprofileData_Response_Playtime* unsafe_arena_release_playtime();
+
+  // optional .CPlayer_GetMiniprofileData_Response.InGame in_game = 7;
+  bool has_in_game() const;
+  private:
+  bool _internal_has_in_game() const;
+  public:
+  void clear_in_game();
+  const ::CPlayer_GetMiniprofileData_Response_InGame& in_game() const;
+  ::CPlayer_GetMiniprofileData_Response_InGame* release_in_game();
+  ::CPlayer_GetMiniprofileData_Response_InGame* mutable_in_game();
+  void set_allocated_in_game(::CPlayer_GetMiniprofileData_Response_InGame* in_game);
+  private:
+  const ::CPlayer_GetMiniprofileData_Response_InGame& _internal_in_game() const;
+  ::CPlayer_GetMiniprofileData_Response_InGame* _internal_mutable_in_game();
+  public:
+  void unsafe_arena_set_allocated_in_game(
+      ::CPlayer_GetMiniprofileData_Response_InGame* in_game);
+  ::CPlayer_GetMiniprofileData_Response_InGame* unsafe_arena_release_in_game();
+
+  // optional .ProfileItem mini_profile_background = 8;
+  bool has_mini_profile_background() const;
+  private:
+  bool _internal_has_mini_profile_background() const;
+  public:
+  void clear_mini_profile_background();
+  const ::ProfileItem& mini_profile_background() const;
+  ::ProfileItem* release_mini_profile_background();
+  ::ProfileItem* mutable_mini_profile_background();
+  void set_allocated_mini_profile_background(::ProfileItem* mini_profile_background);
+  private:
+  const ::ProfileItem& _internal_mini_profile_background() const;
+  ::ProfileItem* _internal_mutable_mini_profile_background();
+  public:
+  void unsafe_arena_set_allocated_mini_profile_background(
+      ::ProfileItem* mini_profile_background);
+  ::ProfileItem* unsafe_arena_release_mini_profile_background();
+
+  // optional .ProfileItem avatar_frame = 9;
+  bool has_avatar_frame() const;
+  private:
+  bool _internal_has_avatar_frame() const;
+  public:
+  void clear_avatar_frame();
+  const ::ProfileItem& avatar_frame() const;
+  ::ProfileItem* release_avatar_frame();
+  ::ProfileItem* mutable_avatar_frame();
+  void set_allocated_avatar_frame(::ProfileItem* avatar_frame);
+  private:
+  const ::ProfileItem& _internal_avatar_frame() const;
+  ::ProfileItem* _internal_mutable_avatar_frame();
+  public:
+  void unsafe_arena_set_allocated_avatar_frame(
+      ::ProfileItem* avatar_frame);
+  ::ProfileItem* unsafe_arena_release_avatar_frame();
+
+  // optional .ProfileItem animated_avatar = 10;
+  bool has_animated_avatar() const;
+  private:
+  bool _internal_has_animated_avatar() const;
+  public:
+  void clear_animated_avatar();
+  const ::ProfileItem& animated_avatar() const;
+  ::ProfileItem* release_animated_avatar();
+  ::ProfileItem* mutable_animated_avatar();
+  void set_allocated_animated_avatar(::ProfileItem* animated_avatar);
+  private:
+  const ::ProfileItem& _internal_animated_avatar() const;
+  ::ProfileItem* _internal_mutable_animated_avatar();
+  public:
+  void unsafe_arena_set_allocated_animated_avatar(
+      ::ProfileItem* animated_avatar);
+  ::ProfileItem* unsafe_arena_release_animated_avatar();
+
+  // optional uint32 level = 1;
+  bool has_level() const;
+  private:
+  bool _internal_has_level() const;
+  public:
+  void clear_level();
+  ::PROTOBUF_NAMESPACE_ID::uint32 level() const;
+  void set_level(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint32 _internal_level() const;
+  void _internal_set_level(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  public:
+
+  // optional uint32 golden_profile_appid = 11;
+  bool has_golden_profile_appid() const;
+  private:
+  bool _internal_has_golden_profile_appid() const;
+  public:
+  void clear_golden_profile_appid();
+  ::PROTOBUF_NAMESPACE_ID::uint32 golden_profile_appid() const;
+  void set_golden_profile_appid(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint32 _internal_golden_profile_appid() const;
+  void _internal_set_golden_profile_appid(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:CPlayer_GetMiniprofileData_Response)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+  mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr persona_name_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr avatar_hash_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr nickname_;
+  ::CPlayer_GetMiniprofileData_Response_FavoriteBadge* favorite_badge_;
+  ::CPlayer_GetMiniprofileData_Response_Playtime* playtime_;
+  ::CPlayer_GetMiniprofileData_Response_InGame* in_game_;
+  ::ProfileItem* mini_profile_background_;
+  ::ProfileItem* avatar_frame_;
+  ::ProfileItem* animated_avatar_;
+  ::PROTOBUF_NAMESPACE_ID::uint32 level_;
+  ::PROTOBUF_NAMESPACE_ID::uint32 golden_profile_appid_;
+  friend struct ::TableStruct_steammessages_5fplayer_2esteamclient_2eproto;
+};
+// -------------------------------------------------------------------
+
 class CPlayer_LastPlayedTimes_Notification PROTOBUF_FINAL :
     public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:CPlayer_LastPlayedTimes_Notification) */ {
  public:
@@ -28425,7 +29895,7 @@ class CPlayer_LastPlayedTimes_Notification PROTOBUF_FINAL :
                &_CPlayer_LastPlayedTimes_Notification_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    151;
+    157;
 
   friend void swap(CPlayer_LastPlayedTimes_Notification& a, CPlayer_LastPlayedTimes_Notification& b) {
     a.Swap(&b);
@@ -28578,7 +30048,7 @@ class CPlayer_FriendNicknameChanged_Notification PROTOBUF_FINAL :
                &_CPlayer_FriendNicknameChanged_Notification_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    152;
+    158;
 
   friend void swap(CPlayer_FriendNicknameChanged_Notification& a, CPlayer_FriendNicknameChanged_Notification& b) {
     a.Swap(&b);
@@ -28764,7 +30234,7 @@ class CPlayer_FriendEquippedProfileItemsChanged_Notification PROTOBUF_FINAL :
                &_CPlayer_FriendEquippedProfileItemsChanged_Notification_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    153;
+    159;
 
   friend void swap(CPlayer_FriendEquippedProfileItemsChanged_Notification& a, CPlayer_FriendEquippedProfileItemsChanged_Notification& b) {
     a.Swap(&b);
@@ -28913,7 +30383,7 @@ class CPlayer_NewSteamAnnouncementState_Notification PROTOBUF_FINAL :
                &_CPlayer_NewSteamAnnouncementState_Notification_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    154;
+    160;
 
   friend void swap(CPlayer_NewSteamAnnouncementState_Notification& a, CPlayer_NewSteamAnnouncementState_Notification& b) {
     a.Swap(&b);
@@ -29136,7 +30606,7 @@ class CPlayer_CommunityPreferencesChanged_Notification PROTOBUF_FINAL :
                &_CPlayer_CommunityPreferencesChanged_Notification_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    155;
+    161;
 
   friend void swap(CPlayer_CommunityPreferencesChanged_Notification& a, CPlayer_CommunityPreferencesChanged_Notification& b) {
     a.Swap(&b);
@@ -29310,7 +30780,7 @@ class CPlayer_TextFilterWordsChanged_Notification PROTOBUF_FINAL :
                &_CPlayer_TextFilterWordsChanged_Notification_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    156;
+    162;
 
   friend void swap(CPlayer_TextFilterWordsChanged_Notification& a, CPlayer_TextFilterWordsChanged_Notification& b) {
     a.Swap(&b);
@@ -29464,7 +30934,7 @@ class CPlayer_PerFriendPreferencesChanged_Notification PROTOBUF_FINAL :
                &_CPlayer_PerFriendPreferencesChanged_Notification_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    157;
+    163;
 
   friend void swap(CPlayer_PerFriendPreferencesChanged_Notification& a, CPlayer_PerFriendPreferencesChanged_Notification& b) {
     a.Swap(&b);
@@ -29633,7 +31103,7 @@ class CPlayer_PrivacySettingsChanged_Notification PROTOBUF_FINAL :
                &_CPlayer_PrivacySettingsChanged_Notification_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    158;
+    164;
 
   friend void swap(CPlayer_PrivacySettingsChanged_Notification& a, CPlayer_PrivacySettingsChanged_Notification& b) {
     a.Swap(&b);
@@ -31780,7 +33250,7 @@ inline void CPlayer_GetOwnedGames_Request::set_include_free_sub(bool value) {
 
 // optional bool skip_unvetted_apps = 6 [default = true];
 inline bool CPlayer_GetOwnedGames_Request::_internal_has_skip_unvetted_apps() const {
-  bool value = (_has_bits_[0] & 0x00000080u) != 0;
+  bool value = (_has_bits_[0] & 0x00000100u) != 0;
   return value;
 }
 inline bool CPlayer_GetOwnedGames_Request::has_skip_unvetted_apps() const {
@@ -31788,7 +33258,7 @@ inline bool CPlayer_GetOwnedGames_Request::has_skip_unvetted_apps() const {
 }
 inline void CPlayer_GetOwnedGames_Request::clear_skip_unvetted_apps() {
   skip_unvetted_apps_ = true;
-  _has_bits_[0] &= ~0x00000080u;
+  _has_bits_[0] &= ~0x00000100u;
 }
 inline bool CPlayer_GetOwnedGames_Request::_internal_skip_unvetted_apps() const {
   return skip_unvetted_apps_;
@@ -31798,7 +33268,7 @@ inline bool CPlayer_GetOwnedGames_Request::skip_unvetted_apps() const {
   return _internal_skip_unvetted_apps();
 }
 inline void CPlayer_GetOwnedGames_Request::_internal_set_skip_unvetted_apps(bool value) {
-  _has_bits_[0] |= 0x00000080u;
+  _has_bits_[0] |= 0x00000100u;
   skip_unvetted_apps_ = value;
 }
 inline void CPlayer_GetOwnedGames_Request::set_skip_unvetted_apps(bool value) {
@@ -31933,6 +33403,34 @@ inline void CPlayer_GetOwnedGames_Request::_internal_set_include_family_licenses
 inline void CPlayer_GetOwnedGames_Request::set_include_family_licenses(bool value) {
   _internal_set_include_family_licenses(value);
   // @@protoc_insertion_point(field_set:CPlayer_GetOwnedGames_Request.include_family_licenses)
+}
+
+// optional bool include_all_free_games = 10;
+inline bool CPlayer_GetOwnedGames_Request::_internal_has_include_all_free_games() const {
+  bool value = (_has_bits_[0] & 0x00000080u) != 0;
+  return value;
+}
+inline bool CPlayer_GetOwnedGames_Request::has_include_all_free_games() const {
+  return _internal_has_include_all_free_games();
+}
+inline void CPlayer_GetOwnedGames_Request::clear_include_all_free_games() {
+  include_all_free_games_ = false;
+  _has_bits_[0] &= ~0x00000080u;
+}
+inline bool CPlayer_GetOwnedGames_Request::_internal_include_all_free_games() const {
+  return include_all_free_games_;
+}
+inline bool CPlayer_GetOwnedGames_Request::include_all_free_games() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetOwnedGames_Request.include_all_free_games)
+  return _internal_include_all_free_games();
+}
+inline void CPlayer_GetOwnedGames_Request::_internal_set_include_all_free_games(bool value) {
+  _has_bits_[0] |= 0x00000080u;
+  include_all_free_games_ = value;
+}
+inline void CPlayer_GetOwnedGames_Request::set_include_all_free_games(bool value) {
+  _internal_set_include_all_free_games(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetOwnedGames_Request.include_all_free_games)
 }
 
 // -------------------------------------------------------------------
@@ -47247,6 +48745,1818 @@ CPlayer_RecordDisconnectedPlaytime_Request::play_sessions() const {
 
 // -------------------------------------------------------------------
 
+// CPlayer_GetMiniprofileData_Request
+
+// optional fixed64 steamid = 1;
+inline bool CPlayer_GetMiniprofileData_Request::_internal_has_steamid() const {
+  bool value = (_has_bits_[0] & 0x00000002u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Request::has_steamid() const {
+  return _internal_has_steamid();
+}
+inline void CPlayer_GetMiniprofileData_Request::clear_steamid() {
+  steamid_ = PROTOBUF_ULONGLONG(0);
+  _has_bits_[0] &= ~0x00000002u;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 CPlayer_GetMiniprofileData_Request::_internal_steamid() const {
+  return steamid_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint64 CPlayer_GetMiniprofileData_Request::steamid() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Request.steamid)
+  return _internal_steamid();
+}
+inline void CPlayer_GetMiniprofileData_Request::_internal_set_steamid(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _has_bits_[0] |= 0x00000002u;
+  steamid_ = value;
+}
+inline void CPlayer_GetMiniprofileData_Request::set_steamid(::PROTOBUF_NAMESPACE_ID::uint64 value) {
+  _internal_set_steamid(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Request.steamid)
+}
+
+// optional uint32 appid = 2;
+inline bool CPlayer_GetMiniprofileData_Request::_internal_has_appid() const {
+  bool value = (_has_bits_[0] & 0x00000004u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Request::has_appid() const {
+  return _internal_has_appid();
+}
+inline void CPlayer_GetMiniprofileData_Request::clear_appid() {
+  appid_ = 0u;
+  _has_bits_[0] &= ~0x00000004u;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 CPlayer_GetMiniprofileData_Request::_internal_appid() const {
+  return appid_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 CPlayer_GetMiniprofileData_Request::appid() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Request.appid)
+  return _internal_appid();
+}
+inline void CPlayer_GetMiniprofileData_Request::_internal_set_appid(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  _has_bits_[0] |= 0x00000004u;
+  appid_ = value;
+}
+inline void CPlayer_GetMiniprofileData_Request::set_appid(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  _internal_set_appid(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Request.appid)
+}
+
+// optional string language = 3;
+inline bool CPlayer_GetMiniprofileData_Request::_internal_has_language() const {
+  bool value = (_has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Request::has_language() const {
+  return _internal_has_language();
+}
+inline void CPlayer_GetMiniprofileData_Request::clear_language() {
+  language_.ClearToEmpty();
+  _has_bits_[0] &= ~0x00000001u;
+}
+inline const std::string& CPlayer_GetMiniprofileData_Request::language() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Request.language)
+  return _internal_language();
+}
+inline void CPlayer_GetMiniprofileData_Request::set_language(const std::string& value) {
+  _internal_set_language(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Request.language)
+}
+inline std::string* CPlayer_GetMiniprofileData_Request::mutable_language() {
+  // @@protoc_insertion_point(field_mutable:CPlayer_GetMiniprofileData_Request.language)
+  return _internal_mutable_language();
+}
+inline const std::string& CPlayer_GetMiniprofileData_Request::_internal_language() const {
+  return language_.Get();
+}
+inline void CPlayer_GetMiniprofileData_Request::_internal_set_language(const std::string& value) {
+  _has_bits_[0] |= 0x00000001u;
+  language_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, value, GetArena());
+}
+inline void CPlayer_GetMiniprofileData_Request::set_language(std::string&& value) {
+  _has_bits_[0] |= 0x00000001u;
+  language_.Set(
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:CPlayer_GetMiniprofileData_Request.language)
+}
+inline void CPlayer_GetMiniprofileData_Request::set_language(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _has_bits_[0] |= 0x00000001u;
+  language_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::string(value), GetArena());
+  // @@protoc_insertion_point(field_set_char:CPlayer_GetMiniprofileData_Request.language)
+}
+inline void CPlayer_GetMiniprofileData_Request::set_language(const char* value,
+    size_t size) {
+  _has_bits_[0] |= 0x00000001u;
+  language_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:CPlayer_GetMiniprofileData_Request.language)
+}
+inline std::string* CPlayer_GetMiniprofileData_Request::_internal_mutable_language() {
+  _has_bits_[0] |= 0x00000001u;
+  return language_.Mutable(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, GetArena());
+}
+inline std::string* CPlayer_GetMiniprofileData_Request::release_language() {
+  // @@protoc_insertion_point(field_release:CPlayer_GetMiniprofileData_Request.language)
+  if (!_internal_has_language()) {
+    return nullptr;
+  }
+  _has_bits_[0] &= ~0x00000001u;
+  return language_.ReleaseNonDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void CPlayer_GetMiniprofileData_Request::set_allocated_language(std::string* language) {
+  if (language != nullptr) {
+    _has_bits_[0] |= 0x00000001u;
+  } else {
+    _has_bits_[0] &= ~0x00000001u;
+  }
+  language_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), language,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:CPlayer_GetMiniprofileData_Request.language)
+}
+
+// -------------------------------------------------------------------
+
+// CPlayer_GetMiniprofileData_Response_FavoriteBadge
+
+// optional uint32 badgeid = 1;
+inline bool CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_has_badgeid() const {
+  bool value = (_has_bits_[0] & 0x00000008u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response_FavoriteBadge::has_badgeid() const {
+  return _internal_has_badgeid();
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::clear_badgeid() {
+  badgeid_ = 0u;
+  _has_bits_[0] &= ~0x00000008u;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_badgeid() const {
+  return badgeid_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 CPlayer_GetMiniprofileData_Response_FavoriteBadge::badgeid() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.FavoriteBadge.badgeid)
+  return _internal_badgeid();
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_set_badgeid(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  _has_bits_[0] |= 0x00000008u;
+  badgeid_ = value;
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::set_badgeid(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  _internal_set_badgeid(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Response.FavoriteBadge.badgeid)
+}
+
+// optional uint32 appid = 2;
+inline bool CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_has_appid() const {
+  bool value = (_has_bits_[0] & 0x00000010u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response_FavoriteBadge::has_appid() const {
+  return _internal_has_appid();
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::clear_appid() {
+  appid_ = 0u;
+  _has_bits_[0] &= ~0x00000010u;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_appid() const {
+  return appid_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 CPlayer_GetMiniprofileData_Response_FavoriteBadge::appid() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.FavoriteBadge.appid)
+  return _internal_appid();
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_set_appid(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  _has_bits_[0] |= 0x00000010u;
+  appid_ = value;
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::set_appid(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  _internal_set_appid(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Response.FavoriteBadge.appid)
+}
+
+// optional uint32 border_color = 3;
+inline bool CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_has_border_color() const {
+  bool value = (_has_bits_[0] & 0x00000020u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response_FavoriteBadge::has_border_color() const {
+  return _internal_has_border_color();
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::clear_border_color() {
+  border_color_ = 0u;
+  _has_bits_[0] &= ~0x00000020u;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_border_color() const {
+  return border_color_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 CPlayer_GetMiniprofileData_Response_FavoriteBadge::border_color() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.FavoriteBadge.border_color)
+  return _internal_border_color();
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_set_border_color(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  _has_bits_[0] |= 0x00000020u;
+  border_color_ = value;
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::set_border_color(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  _internal_set_border_color(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Response.FavoriteBadge.border_color)
+}
+
+// optional uint32 level = 4;
+inline bool CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_has_level() const {
+  bool value = (_has_bits_[0] & 0x00000040u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response_FavoriteBadge::has_level() const {
+  return _internal_has_level();
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::clear_level() {
+  level_ = 0u;
+  _has_bits_[0] &= ~0x00000040u;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_level() const {
+  return level_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 CPlayer_GetMiniprofileData_Response_FavoriteBadge::level() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.FavoriteBadge.level)
+  return _internal_level();
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_set_level(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  _has_bits_[0] |= 0x00000040u;
+  level_ = value;
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::set_level(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  _internal_set_level(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Response.FavoriteBadge.level)
+}
+
+// optional uint32 xp = 5;
+inline bool CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_has_xp() const {
+  bool value = (_has_bits_[0] & 0x00000080u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response_FavoriteBadge::has_xp() const {
+  return _internal_has_xp();
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::clear_xp() {
+  xp_ = 0u;
+  _has_bits_[0] &= ~0x00000080u;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_xp() const {
+  return xp_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 CPlayer_GetMiniprofileData_Response_FavoriteBadge::xp() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.FavoriteBadge.xp)
+  return _internal_xp();
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_set_xp(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  _has_bits_[0] |= 0x00000080u;
+  xp_ = value;
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::set_xp(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  _internal_set_xp(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Response.FavoriteBadge.xp)
+}
+
+// optional string name = 6;
+inline bool CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_has_name() const {
+  bool value = (_has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response_FavoriteBadge::has_name() const {
+  return _internal_has_name();
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::clear_name() {
+  name_.ClearToEmpty();
+  _has_bits_[0] &= ~0x00000001u;
+}
+inline const std::string& CPlayer_GetMiniprofileData_Response_FavoriteBadge::name() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.FavoriteBadge.name)
+  return _internal_name();
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::set_name(const std::string& value) {
+  _internal_set_name(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Response.FavoriteBadge.name)
+}
+inline std::string* CPlayer_GetMiniprofileData_Response_FavoriteBadge::mutable_name() {
+  // @@protoc_insertion_point(field_mutable:CPlayer_GetMiniprofileData_Response.FavoriteBadge.name)
+  return _internal_mutable_name();
+}
+inline const std::string& CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_name() const {
+  return name_.Get();
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_set_name(const std::string& value) {
+  _has_bits_[0] |= 0x00000001u;
+  name_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, value, GetArena());
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::set_name(std::string&& value) {
+  _has_bits_[0] |= 0x00000001u;
+  name_.Set(
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:CPlayer_GetMiniprofileData_Response.FavoriteBadge.name)
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::set_name(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _has_bits_[0] |= 0x00000001u;
+  name_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::string(value), GetArena());
+  // @@protoc_insertion_point(field_set_char:CPlayer_GetMiniprofileData_Response.FavoriteBadge.name)
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::set_name(const char* value,
+    size_t size) {
+  _has_bits_[0] |= 0x00000001u;
+  name_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:CPlayer_GetMiniprofileData_Response.FavoriteBadge.name)
+}
+inline std::string* CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_mutable_name() {
+  _has_bits_[0] |= 0x00000001u;
+  return name_.Mutable(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, GetArena());
+}
+inline std::string* CPlayer_GetMiniprofileData_Response_FavoriteBadge::release_name() {
+  // @@protoc_insertion_point(field_release:CPlayer_GetMiniprofileData_Response.FavoriteBadge.name)
+  if (!_internal_has_name()) {
+    return nullptr;
+  }
+  _has_bits_[0] &= ~0x00000001u;
+  return name_.ReleaseNonDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::set_allocated_name(std::string* name) {
+  if (name != nullptr) {
+    _has_bits_[0] |= 0x00000001u;
+  } else {
+    _has_bits_[0] &= ~0x00000001u;
+  }
+  name_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), name,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:CPlayer_GetMiniprofileData_Response.FavoriteBadge.name)
+}
+
+// optional string icon = 7;
+inline bool CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_has_icon() const {
+  bool value = (_has_bits_[0] & 0x00000002u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response_FavoriteBadge::has_icon() const {
+  return _internal_has_icon();
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::clear_icon() {
+  icon_.ClearToEmpty();
+  _has_bits_[0] &= ~0x00000002u;
+}
+inline const std::string& CPlayer_GetMiniprofileData_Response_FavoriteBadge::icon() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.FavoriteBadge.icon)
+  return _internal_icon();
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::set_icon(const std::string& value) {
+  _internal_set_icon(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Response.FavoriteBadge.icon)
+}
+inline std::string* CPlayer_GetMiniprofileData_Response_FavoriteBadge::mutable_icon() {
+  // @@protoc_insertion_point(field_mutable:CPlayer_GetMiniprofileData_Response.FavoriteBadge.icon)
+  return _internal_mutable_icon();
+}
+inline const std::string& CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_icon() const {
+  return icon_.Get();
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_set_icon(const std::string& value) {
+  _has_bits_[0] |= 0x00000002u;
+  icon_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, value, GetArena());
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::set_icon(std::string&& value) {
+  _has_bits_[0] |= 0x00000002u;
+  icon_.Set(
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:CPlayer_GetMiniprofileData_Response.FavoriteBadge.icon)
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::set_icon(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _has_bits_[0] |= 0x00000002u;
+  icon_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::string(value), GetArena());
+  // @@protoc_insertion_point(field_set_char:CPlayer_GetMiniprofileData_Response.FavoriteBadge.icon)
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::set_icon(const char* value,
+    size_t size) {
+  _has_bits_[0] |= 0x00000002u;
+  icon_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:CPlayer_GetMiniprofileData_Response.FavoriteBadge.icon)
+}
+inline std::string* CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_mutable_icon() {
+  _has_bits_[0] |= 0x00000002u;
+  return icon_.Mutable(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, GetArena());
+}
+inline std::string* CPlayer_GetMiniprofileData_Response_FavoriteBadge::release_icon() {
+  // @@protoc_insertion_point(field_release:CPlayer_GetMiniprofileData_Response.FavoriteBadge.icon)
+  if (!_internal_has_icon()) {
+    return nullptr;
+  }
+  _has_bits_[0] &= ~0x00000002u;
+  return icon_.ReleaseNonDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::set_allocated_icon(std::string* icon) {
+  if (icon != nullptr) {
+    _has_bits_[0] |= 0x00000002u;
+  } else {
+    _has_bits_[0] &= ~0x00000002u;
+  }
+  icon_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), icon,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:CPlayer_GetMiniprofileData_Response.FavoriteBadge.icon)
+}
+
+// optional string game_name = 8;
+inline bool CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_has_game_name() const {
+  bool value = (_has_bits_[0] & 0x00000004u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response_FavoriteBadge::has_game_name() const {
+  return _internal_has_game_name();
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::clear_game_name() {
+  game_name_.ClearToEmpty();
+  _has_bits_[0] &= ~0x00000004u;
+}
+inline const std::string& CPlayer_GetMiniprofileData_Response_FavoriteBadge::game_name() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.FavoriteBadge.game_name)
+  return _internal_game_name();
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::set_game_name(const std::string& value) {
+  _internal_set_game_name(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Response.FavoriteBadge.game_name)
+}
+inline std::string* CPlayer_GetMiniprofileData_Response_FavoriteBadge::mutable_game_name() {
+  // @@protoc_insertion_point(field_mutable:CPlayer_GetMiniprofileData_Response.FavoriteBadge.game_name)
+  return _internal_mutable_game_name();
+}
+inline const std::string& CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_game_name() const {
+  return game_name_.Get();
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_set_game_name(const std::string& value) {
+  _has_bits_[0] |= 0x00000004u;
+  game_name_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, value, GetArena());
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::set_game_name(std::string&& value) {
+  _has_bits_[0] |= 0x00000004u;
+  game_name_.Set(
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:CPlayer_GetMiniprofileData_Response.FavoriteBadge.game_name)
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::set_game_name(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _has_bits_[0] |= 0x00000004u;
+  game_name_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::string(value), GetArena());
+  // @@protoc_insertion_point(field_set_char:CPlayer_GetMiniprofileData_Response.FavoriteBadge.game_name)
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::set_game_name(const char* value,
+    size_t size) {
+  _has_bits_[0] |= 0x00000004u;
+  game_name_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:CPlayer_GetMiniprofileData_Response.FavoriteBadge.game_name)
+}
+inline std::string* CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_mutable_game_name() {
+  _has_bits_[0] |= 0x00000004u;
+  return game_name_.Mutable(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, GetArena());
+}
+inline std::string* CPlayer_GetMiniprofileData_Response_FavoriteBadge::release_game_name() {
+  // @@protoc_insertion_point(field_release:CPlayer_GetMiniprofileData_Response.FavoriteBadge.game_name)
+  if (!_internal_has_game_name()) {
+    return nullptr;
+  }
+  _has_bits_[0] &= ~0x00000004u;
+  return game_name_.ReleaseNonDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::set_allocated_game_name(std::string* game_name) {
+  if (game_name != nullptr) {
+    _has_bits_[0] |= 0x00000004u;
+  } else {
+    _has_bits_[0] &= ~0x00000004u;
+  }
+  game_name_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), game_name,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:CPlayer_GetMiniprofileData_Response.FavoriteBadge.game_name)
+}
+
+// optional uint32 completion_time = 9;
+inline bool CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_has_completion_time() const {
+  bool value = (_has_bits_[0] & 0x00000100u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response_FavoriteBadge::has_completion_time() const {
+  return _internal_has_completion_time();
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::clear_completion_time() {
+  completion_time_ = 0u;
+  _has_bits_[0] &= ~0x00000100u;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_completion_time() const {
+  return completion_time_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 CPlayer_GetMiniprofileData_Response_FavoriteBadge::completion_time() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.FavoriteBadge.completion_time)
+  return _internal_completion_time();
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::_internal_set_completion_time(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  _has_bits_[0] |= 0x00000100u;
+  completion_time_ = value;
+}
+inline void CPlayer_GetMiniprofileData_Response_FavoriteBadge::set_completion_time(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  _internal_set_completion_time(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Response.FavoriteBadge.completion_time)
+}
+
+// -------------------------------------------------------------------
+
+// CPlayer_GetMiniprofileData_Response_Playtime
+
+// optional int32 playtime_2weeks = 1;
+inline bool CPlayer_GetMiniprofileData_Response_Playtime::_internal_has_playtime_2weeks() const {
+  bool value = (_has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response_Playtime::has_playtime_2weeks() const {
+  return _internal_has_playtime_2weeks();
+}
+inline void CPlayer_GetMiniprofileData_Response_Playtime::clear_playtime_2weeks() {
+  playtime_2weeks_ = 0;
+  _has_bits_[0] &= ~0x00000001u;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 CPlayer_GetMiniprofileData_Response_Playtime::_internal_playtime_2weeks() const {
+  return playtime_2weeks_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 CPlayer_GetMiniprofileData_Response_Playtime::playtime_2weeks() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.Playtime.playtime_2weeks)
+  return _internal_playtime_2weeks();
+}
+inline void CPlayer_GetMiniprofileData_Response_Playtime::_internal_set_playtime_2weeks(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _has_bits_[0] |= 0x00000001u;
+  playtime_2weeks_ = value;
+}
+inline void CPlayer_GetMiniprofileData_Response_Playtime::set_playtime_2weeks(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_playtime_2weeks(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Response.Playtime.playtime_2weeks)
+}
+
+// optional int32 playtime_forever = 2;
+inline bool CPlayer_GetMiniprofileData_Response_Playtime::_internal_has_playtime_forever() const {
+  bool value = (_has_bits_[0] & 0x00000002u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response_Playtime::has_playtime_forever() const {
+  return _internal_has_playtime_forever();
+}
+inline void CPlayer_GetMiniprofileData_Response_Playtime::clear_playtime_forever() {
+  playtime_forever_ = 0;
+  _has_bits_[0] &= ~0x00000002u;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 CPlayer_GetMiniprofileData_Response_Playtime::_internal_playtime_forever() const {
+  return playtime_forever_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 CPlayer_GetMiniprofileData_Response_Playtime::playtime_forever() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.Playtime.playtime_forever)
+  return _internal_playtime_forever();
+}
+inline void CPlayer_GetMiniprofileData_Response_Playtime::_internal_set_playtime_forever(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _has_bits_[0] |= 0x00000002u;
+  playtime_forever_ = value;
+}
+inline void CPlayer_GetMiniprofileData_Response_Playtime::set_playtime_forever(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_playtime_forever(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Response.Playtime.playtime_forever)
+}
+
+// -------------------------------------------------------------------
+
+// CPlayer_GetMiniprofileData_Response_RichPresenceKey
+
+// optional string key = 1;
+inline bool CPlayer_GetMiniprofileData_Response_RichPresenceKey::_internal_has_key() const {
+  bool value = (_has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response_RichPresenceKey::has_key() const {
+  return _internal_has_key();
+}
+inline void CPlayer_GetMiniprofileData_Response_RichPresenceKey::clear_key() {
+  key_.ClearToEmpty();
+  _has_bits_[0] &= ~0x00000001u;
+}
+inline const std::string& CPlayer_GetMiniprofileData_Response_RichPresenceKey::key() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.RichPresenceKey.key)
+  return _internal_key();
+}
+inline void CPlayer_GetMiniprofileData_Response_RichPresenceKey::set_key(const std::string& value) {
+  _internal_set_key(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Response.RichPresenceKey.key)
+}
+inline std::string* CPlayer_GetMiniprofileData_Response_RichPresenceKey::mutable_key() {
+  // @@protoc_insertion_point(field_mutable:CPlayer_GetMiniprofileData_Response.RichPresenceKey.key)
+  return _internal_mutable_key();
+}
+inline const std::string& CPlayer_GetMiniprofileData_Response_RichPresenceKey::_internal_key() const {
+  return key_.Get();
+}
+inline void CPlayer_GetMiniprofileData_Response_RichPresenceKey::_internal_set_key(const std::string& value) {
+  _has_bits_[0] |= 0x00000001u;
+  key_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, value, GetArena());
+}
+inline void CPlayer_GetMiniprofileData_Response_RichPresenceKey::set_key(std::string&& value) {
+  _has_bits_[0] |= 0x00000001u;
+  key_.Set(
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:CPlayer_GetMiniprofileData_Response.RichPresenceKey.key)
+}
+inline void CPlayer_GetMiniprofileData_Response_RichPresenceKey::set_key(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _has_bits_[0] |= 0x00000001u;
+  key_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::string(value), GetArena());
+  // @@protoc_insertion_point(field_set_char:CPlayer_GetMiniprofileData_Response.RichPresenceKey.key)
+}
+inline void CPlayer_GetMiniprofileData_Response_RichPresenceKey::set_key(const char* value,
+    size_t size) {
+  _has_bits_[0] |= 0x00000001u;
+  key_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:CPlayer_GetMiniprofileData_Response.RichPresenceKey.key)
+}
+inline std::string* CPlayer_GetMiniprofileData_Response_RichPresenceKey::_internal_mutable_key() {
+  _has_bits_[0] |= 0x00000001u;
+  return key_.Mutable(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, GetArena());
+}
+inline std::string* CPlayer_GetMiniprofileData_Response_RichPresenceKey::release_key() {
+  // @@protoc_insertion_point(field_release:CPlayer_GetMiniprofileData_Response.RichPresenceKey.key)
+  if (!_internal_has_key()) {
+    return nullptr;
+  }
+  _has_bits_[0] &= ~0x00000001u;
+  return key_.ReleaseNonDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void CPlayer_GetMiniprofileData_Response_RichPresenceKey::set_allocated_key(std::string* key) {
+  if (key != nullptr) {
+    _has_bits_[0] |= 0x00000001u;
+  } else {
+    _has_bits_[0] &= ~0x00000001u;
+  }
+  key_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), key,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:CPlayer_GetMiniprofileData_Response.RichPresenceKey.key)
+}
+
+// optional string value = 2;
+inline bool CPlayer_GetMiniprofileData_Response_RichPresenceKey::_internal_has_value() const {
+  bool value = (_has_bits_[0] & 0x00000002u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response_RichPresenceKey::has_value() const {
+  return _internal_has_value();
+}
+inline void CPlayer_GetMiniprofileData_Response_RichPresenceKey::clear_value() {
+  value_.ClearToEmpty();
+  _has_bits_[0] &= ~0x00000002u;
+}
+inline const std::string& CPlayer_GetMiniprofileData_Response_RichPresenceKey::value() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.RichPresenceKey.value)
+  return _internal_value();
+}
+inline void CPlayer_GetMiniprofileData_Response_RichPresenceKey::set_value(const std::string& value) {
+  _internal_set_value(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Response.RichPresenceKey.value)
+}
+inline std::string* CPlayer_GetMiniprofileData_Response_RichPresenceKey::mutable_value() {
+  // @@protoc_insertion_point(field_mutable:CPlayer_GetMiniprofileData_Response.RichPresenceKey.value)
+  return _internal_mutable_value();
+}
+inline const std::string& CPlayer_GetMiniprofileData_Response_RichPresenceKey::_internal_value() const {
+  return value_.Get();
+}
+inline void CPlayer_GetMiniprofileData_Response_RichPresenceKey::_internal_set_value(const std::string& value) {
+  _has_bits_[0] |= 0x00000002u;
+  value_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, value, GetArena());
+}
+inline void CPlayer_GetMiniprofileData_Response_RichPresenceKey::set_value(std::string&& value) {
+  _has_bits_[0] |= 0x00000002u;
+  value_.Set(
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:CPlayer_GetMiniprofileData_Response.RichPresenceKey.value)
+}
+inline void CPlayer_GetMiniprofileData_Response_RichPresenceKey::set_value(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _has_bits_[0] |= 0x00000002u;
+  value_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::string(value), GetArena());
+  // @@protoc_insertion_point(field_set_char:CPlayer_GetMiniprofileData_Response.RichPresenceKey.value)
+}
+inline void CPlayer_GetMiniprofileData_Response_RichPresenceKey::set_value(const char* value,
+    size_t size) {
+  _has_bits_[0] |= 0x00000002u;
+  value_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:CPlayer_GetMiniprofileData_Response.RichPresenceKey.value)
+}
+inline std::string* CPlayer_GetMiniprofileData_Response_RichPresenceKey::_internal_mutable_value() {
+  _has_bits_[0] |= 0x00000002u;
+  return value_.Mutable(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, GetArena());
+}
+inline std::string* CPlayer_GetMiniprofileData_Response_RichPresenceKey::release_value() {
+  // @@protoc_insertion_point(field_release:CPlayer_GetMiniprofileData_Response.RichPresenceKey.value)
+  if (!_internal_has_value()) {
+    return nullptr;
+  }
+  _has_bits_[0] &= ~0x00000002u;
+  return value_.ReleaseNonDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void CPlayer_GetMiniprofileData_Response_RichPresenceKey::set_allocated_value(std::string* value) {
+  if (value != nullptr) {
+    _has_bits_[0] |= 0x00000002u;
+  } else {
+    _has_bits_[0] &= ~0x00000002u;
+  }
+  value_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:CPlayer_GetMiniprofileData_Response.RichPresenceKey.value)
+}
+
+// -------------------------------------------------------------------
+
+// CPlayer_GetMiniprofileData_Response_InGame
+
+// optional bool is_non_steam = 1;
+inline bool CPlayer_GetMiniprofileData_Response_InGame::_internal_has_is_non_steam() const {
+  bool value = (_has_bits_[0] & 0x00000004u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response_InGame::has_is_non_steam() const {
+  return _internal_has_is_non_steam();
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::clear_is_non_steam() {
+  is_non_steam_ = false;
+  _has_bits_[0] &= ~0x00000004u;
+}
+inline bool CPlayer_GetMiniprofileData_Response_InGame::_internal_is_non_steam() const {
+  return is_non_steam_;
+}
+inline bool CPlayer_GetMiniprofileData_Response_InGame::is_non_steam() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.InGame.is_non_steam)
+  return _internal_is_non_steam();
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::_internal_set_is_non_steam(bool value) {
+  _has_bits_[0] |= 0x00000004u;
+  is_non_steam_ = value;
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::set_is_non_steam(bool value) {
+  _internal_set_is_non_steam(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Response.InGame.is_non_steam)
+}
+
+// optional string name = 2;
+inline bool CPlayer_GetMiniprofileData_Response_InGame::_internal_has_name() const {
+  bool value = (_has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response_InGame::has_name() const {
+  return _internal_has_name();
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::clear_name() {
+  name_.ClearToEmpty();
+  _has_bits_[0] &= ~0x00000001u;
+}
+inline const std::string& CPlayer_GetMiniprofileData_Response_InGame::name() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.InGame.name)
+  return _internal_name();
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::set_name(const std::string& value) {
+  _internal_set_name(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Response.InGame.name)
+}
+inline std::string* CPlayer_GetMiniprofileData_Response_InGame::mutable_name() {
+  // @@protoc_insertion_point(field_mutable:CPlayer_GetMiniprofileData_Response.InGame.name)
+  return _internal_mutable_name();
+}
+inline const std::string& CPlayer_GetMiniprofileData_Response_InGame::_internal_name() const {
+  return name_.Get();
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::_internal_set_name(const std::string& value) {
+  _has_bits_[0] |= 0x00000001u;
+  name_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, value, GetArena());
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::set_name(std::string&& value) {
+  _has_bits_[0] |= 0x00000001u;
+  name_.Set(
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:CPlayer_GetMiniprofileData_Response.InGame.name)
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::set_name(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _has_bits_[0] |= 0x00000001u;
+  name_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::string(value), GetArena());
+  // @@protoc_insertion_point(field_set_char:CPlayer_GetMiniprofileData_Response.InGame.name)
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::set_name(const char* value,
+    size_t size) {
+  _has_bits_[0] |= 0x00000001u;
+  name_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:CPlayer_GetMiniprofileData_Response.InGame.name)
+}
+inline std::string* CPlayer_GetMiniprofileData_Response_InGame::_internal_mutable_name() {
+  _has_bits_[0] |= 0x00000001u;
+  return name_.Mutable(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, GetArena());
+}
+inline std::string* CPlayer_GetMiniprofileData_Response_InGame::release_name() {
+  // @@protoc_insertion_point(field_release:CPlayer_GetMiniprofileData_Response.InGame.name)
+  if (!_internal_has_name()) {
+    return nullptr;
+  }
+  _has_bits_[0] &= ~0x00000001u;
+  return name_.ReleaseNonDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::set_allocated_name(std::string* name) {
+  if (name != nullptr) {
+    _has_bits_[0] |= 0x00000001u;
+  } else {
+    _has_bits_[0] &= ~0x00000001u;
+  }
+  name_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), name,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:CPlayer_GetMiniprofileData_Response.InGame.name)
+}
+
+// optional uint32 appid = 3;
+inline bool CPlayer_GetMiniprofileData_Response_InGame::_internal_has_appid() const {
+  bool value = (_has_bits_[0] & 0x00000008u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response_InGame::has_appid() const {
+  return _internal_has_appid();
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::clear_appid() {
+  appid_ = 0u;
+  _has_bits_[0] &= ~0x00000008u;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 CPlayer_GetMiniprofileData_Response_InGame::_internal_appid() const {
+  return appid_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 CPlayer_GetMiniprofileData_Response_InGame::appid() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.InGame.appid)
+  return _internal_appid();
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::_internal_set_appid(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  _has_bits_[0] |= 0x00000008u;
+  appid_ = value;
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::set_appid(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  _internal_set_appid(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Response.InGame.appid)
+}
+
+// repeated .CPlayer_GetMiniprofileData_Response.RichPresenceKey rich_presence = 4;
+inline int CPlayer_GetMiniprofileData_Response_InGame::_internal_rich_presence_size() const {
+  return rich_presence_.size();
+}
+inline int CPlayer_GetMiniprofileData_Response_InGame::rich_presence_size() const {
+  return _internal_rich_presence_size();
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::clear_rich_presence() {
+  rich_presence_.Clear();
+}
+inline ::CPlayer_GetMiniprofileData_Response_RichPresenceKey* CPlayer_GetMiniprofileData_Response_InGame::mutable_rich_presence(int index) {
+  // @@protoc_insertion_point(field_mutable:CPlayer_GetMiniprofileData_Response.InGame.rich_presence)
+  return rich_presence_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::CPlayer_GetMiniprofileData_Response_RichPresenceKey >*
+CPlayer_GetMiniprofileData_Response_InGame::mutable_rich_presence() {
+  // @@protoc_insertion_point(field_mutable_list:CPlayer_GetMiniprofileData_Response.InGame.rich_presence)
+  return &rich_presence_;
+}
+inline const ::CPlayer_GetMiniprofileData_Response_RichPresenceKey& CPlayer_GetMiniprofileData_Response_InGame::_internal_rich_presence(int index) const {
+  return rich_presence_.Get(index);
+}
+inline const ::CPlayer_GetMiniprofileData_Response_RichPresenceKey& CPlayer_GetMiniprofileData_Response_InGame::rich_presence(int index) const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.InGame.rich_presence)
+  return _internal_rich_presence(index);
+}
+inline ::CPlayer_GetMiniprofileData_Response_RichPresenceKey* CPlayer_GetMiniprofileData_Response_InGame::_internal_add_rich_presence() {
+  return rich_presence_.Add();
+}
+inline ::CPlayer_GetMiniprofileData_Response_RichPresenceKey* CPlayer_GetMiniprofileData_Response_InGame::add_rich_presence() {
+  // @@protoc_insertion_point(field_add:CPlayer_GetMiniprofileData_Response.InGame.rich_presence)
+  return _internal_add_rich_presence();
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::CPlayer_GetMiniprofileData_Response_RichPresenceKey >&
+CPlayer_GetMiniprofileData_Response_InGame::rich_presence() const {
+  // @@protoc_insertion_point(field_list:CPlayer_GetMiniprofileData_Response.InGame.rich_presence)
+  return rich_presence_;
+}
+
+// optional int32 os_type = 5;
+inline bool CPlayer_GetMiniprofileData_Response_InGame::_internal_has_os_type() const {
+  bool value = (_has_bits_[0] & 0x00000010u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response_InGame::has_os_type() const {
+  return _internal_has_os_type();
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::clear_os_type() {
+  os_type_ = 0;
+  _has_bits_[0] &= ~0x00000010u;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 CPlayer_GetMiniprofileData_Response_InGame::_internal_os_type() const {
+  return os_type_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 CPlayer_GetMiniprofileData_Response_InGame::os_type() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.InGame.os_type)
+  return _internal_os_type();
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::_internal_set_os_type(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _has_bits_[0] |= 0x00000010u;
+  os_type_ = value;
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::set_os_type(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_os_type(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Response.InGame.os_type)
+}
+
+// optional int32 gaming_device_type = 6;
+inline bool CPlayer_GetMiniprofileData_Response_InGame::_internal_has_gaming_device_type() const {
+  bool value = (_has_bits_[0] & 0x00000020u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response_InGame::has_gaming_device_type() const {
+  return _internal_has_gaming_device_type();
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::clear_gaming_device_type() {
+  gaming_device_type_ = 0;
+  _has_bits_[0] &= ~0x00000020u;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 CPlayer_GetMiniprofileData_Response_InGame::_internal_gaming_device_type() const {
+  return gaming_device_type_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 CPlayer_GetMiniprofileData_Response_InGame::gaming_device_type() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.InGame.gaming_device_type)
+  return _internal_gaming_device_type();
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::_internal_set_gaming_device_type(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _has_bits_[0] |= 0x00000020u;
+  gaming_device_type_ = value;
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::set_gaming_device_type(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_gaming_device_type(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Response.InGame.gaming_device_type)
+}
+
+// optional string device_name = 7;
+inline bool CPlayer_GetMiniprofileData_Response_InGame::_internal_has_device_name() const {
+  bool value = (_has_bits_[0] & 0x00000002u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response_InGame::has_device_name() const {
+  return _internal_has_device_name();
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::clear_device_name() {
+  device_name_.ClearToEmpty();
+  _has_bits_[0] &= ~0x00000002u;
+}
+inline const std::string& CPlayer_GetMiniprofileData_Response_InGame::device_name() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.InGame.device_name)
+  return _internal_device_name();
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::set_device_name(const std::string& value) {
+  _internal_set_device_name(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Response.InGame.device_name)
+}
+inline std::string* CPlayer_GetMiniprofileData_Response_InGame::mutable_device_name() {
+  // @@protoc_insertion_point(field_mutable:CPlayer_GetMiniprofileData_Response.InGame.device_name)
+  return _internal_mutable_device_name();
+}
+inline const std::string& CPlayer_GetMiniprofileData_Response_InGame::_internal_device_name() const {
+  return device_name_.Get();
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::_internal_set_device_name(const std::string& value) {
+  _has_bits_[0] |= 0x00000002u;
+  device_name_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, value, GetArena());
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::set_device_name(std::string&& value) {
+  _has_bits_[0] |= 0x00000002u;
+  device_name_.Set(
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:CPlayer_GetMiniprofileData_Response.InGame.device_name)
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::set_device_name(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _has_bits_[0] |= 0x00000002u;
+  device_name_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::string(value), GetArena());
+  // @@protoc_insertion_point(field_set_char:CPlayer_GetMiniprofileData_Response.InGame.device_name)
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::set_device_name(const char* value,
+    size_t size) {
+  _has_bits_[0] |= 0x00000002u;
+  device_name_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:CPlayer_GetMiniprofileData_Response.InGame.device_name)
+}
+inline std::string* CPlayer_GetMiniprofileData_Response_InGame::_internal_mutable_device_name() {
+  _has_bits_[0] |= 0x00000002u;
+  return device_name_.Mutable(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, GetArena());
+}
+inline std::string* CPlayer_GetMiniprofileData_Response_InGame::release_device_name() {
+  // @@protoc_insertion_point(field_release:CPlayer_GetMiniprofileData_Response.InGame.device_name)
+  if (!_internal_has_device_name()) {
+    return nullptr;
+  }
+  _has_bits_[0] &= ~0x00000002u;
+  return device_name_.ReleaseNonDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void CPlayer_GetMiniprofileData_Response_InGame::set_allocated_device_name(std::string* device_name) {
+  if (device_name != nullptr) {
+    _has_bits_[0] |= 0x00000002u;
+  } else {
+    _has_bits_[0] &= ~0x00000002u;
+  }
+  device_name_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), device_name,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:CPlayer_GetMiniprofileData_Response.InGame.device_name)
+}
+
+// -------------------------------------------------------------------
+
+// CPlayer_GetMiniprofileData_Response
+
+// optional uint32 level = 1;
+inline bool CPlayer_GetMiniprofileData_Response::_internal_has_level() const {
+  bool value = (_has_bits_[0] & 0x00000200u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response::has_level() const {
+  return _internal_has_level();
+}
+inline void CPlayer_GetMiniprofileData_Response::clear_level() {
+  level_ = 0u;
+  _has_bits_[0] &= ~0x00000200u;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 CPlayer_GetMiniprofileData_Response::_internal_level() const {
+  return level_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 CPlayer_GetMiniprofileData_Response::level() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.level)
+  return _internal_level();
+}
+inline void CPlayer_GetMiniprofileData_Response::_internal_set_level(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  _has_bits_[0] |= 0x00000200u;
+  level_ = value;
+}
+inline void CPlayer_GetMiniprofileData_Response::set_level(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  _internal_set_level(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Response.level)
+}
+
+// optional string persona_name = 2;
+inline bool CPlayer_GetMiniprofileData_Response::_internal_has_persona_name() const {
+  bool value = (_has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response::has_persona_name() const {
+  return _internal_has_persona_name();
+}
+inline void CPlayer_GetMiniprofileData_Response::clear_persona_name() {
+  persona_name_.ClearToEmpty();
+  _has_bits_[0] &= ~0x00000001u;
+}
+inline const std::string& CPlayer_GetMiniprofileData_Response::persona_name() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.persona_name)
+  return _internal_persona_name();
+}
+inline void CPlayer_GetMiniprofileData_Response::set_persona_name(const std::string& value) {
+  _internal_set_persona_name(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Response.persona_name)
+}
+inline std::string* CPlayer_GetMiniprofileData_Response::mutable_persona_name() {
+  // @@protoc_insertion_point(field_mutable:CPlayer_GetMiniprofileData_Response.persona_name)
+  return _internal_mutable_persona_name();
+}
+inline const std::string& CPlayer_GetMiniprofileData_Response::_internal_persona_name() const {
+  return persona_name_.Get();
+}
+inline void CPlayer_GetMiniprofileData_Response::_internal_set_persona_name(const std::string& value) {
+  _has_bits_[0] |= 0x00000001u;
+  persona_name_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, value, GetArena());
+}
+inline void CPlayer_GetMiniprofileData_Response::set_persona_name(std::string&& value) {
+  _has_bits_[0] |= 0x00000001u;
+  persona_name_.Set(
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:CPlayer_GetMiniprofileData_Response.persona_name)
+}
+inline void CPlayer_GetMiniprofileData_Response::set_persona_name(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _has_bits_[0] |= 0x00000001u;
+  persona_name_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::string(value), GetArena());
+  // @@protoc_insertion_point(field_set_char:CPlayer_GetMiniprofileData_Response.persona_name)
+}
+inline void CPlayer_GetMiniprofileData_Response::set_persona_name(const char* value,
+    size_t size) {
+  _has_bits_[0] |= 0x00000001u;
+  persona_name_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:CPlayer_GetMiniprofileData_Response.persona_name)
+}
+inline std::string* CPlayer_GetMiniprofileData_Response::_internal_mutable_persona_name() {
+  _has_bits_[0] |= 0x00000001u;
+  return persona_name_.Mutable(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, GetArena());
+}
+inline std::string* CPlayer_GetMiniprofileData_Response::release_persona_name() {
+  // @@protoc_insertion_point(field_release:CPlayer_GetMiniprofileData_Response.persona_name)
+  if (!_internal_has_persona_name()) {
+    return nullptr;
+  }
+  _has_bits_[0] &= ~0x00000001u;
+  return persona_name_.ReleaseNonDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void CPlayer_GetMiniprofileData_Response::set_allocated_persona_name(std::string* persona_name) {
+  if (persona_name != nullptr) {
+    _has_bits_[0] |= 0x00000001u;
+  } else {
+    _has_bits_[0] &= ~0x00000001u;
+  }
+  persona_name_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), persona_name,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:CPlayer_GetMiniprofileData_Response.persona_name)
+}
+
+// optional string avatar_hash = 3;
+inline bool CPlayer_GetMiniprofileData_Response::_internal_has_avatar_hash() const {
+  bool value = (_has_bits_[0] & 0x00000002u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response::has_avatar_hash() const {
+  return _internal_has_avatar_hash();
+}
+inline void CPlayer_GetMiniprofileData_Response::clear_avatar_hash() {
+  avatar_hash_.ClearToEmpty();
+  _has_bits_[0] &= ~0x00000002u;
+}
+inline const std::string& CPlayer_GetMiniprofileData_Response::avatar_hash() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.avatar_hash)
+  return _internal_avatar_hash();
+}
+inline void CPlayer_GetMiniprofileData_Response::set_avatar_hash(const std::string& value) {
+  _internal_set_avatar_hash(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Response.avatar_hash)
+}
+inline std::string* CPlayer_GetMiniprofileData_Response::mutable_avatar_hash() {
+  // @@protoc_insertion_point(field_mutable:CPlayer_GetMiniprofileData_Response.avatar_hash)
+  return _internal_mutable_avatar_hash();
+}
+inline const std::string& CPlayer_GetMiniprofileData_Response::_internal_avatar_hash() const {
+  return avatar_hash_.Get();
+}
+inline void CPlayer_GetMiniprofileData_Response::_internal_set_avatar_hash(const std::string& value) {
+  _has_bits_[0] |= 0x00000002u;
+  avatar_hash_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, value, GetArena());
+}
+inline void CPlayer_GetMiniprofileData_Response::set_avatar_hash(std::string&& value) {
+  _has_bits_[0] |= 0x00000002u;
+  avatar_hash_.Set(
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:CPlayer_GetMiniprofileData_Response.avatar_hash)
+}
+inline void CPlayer_GetMiniprofileData_Response::set_avatar_hash(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _has_bits_[0] |= 0x00000002u;
+  avatar_hash_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::string(value), GetArena());
+  // @@protoc_insertion_point(field_set_char:CPlayer_GetMiniprofileData_Response.avatar_hash)
+}
+inline void CPlayer_GetMiniprofileData_Response::set_avatar_hash(const char* value,
+    size_t size) {
+  _has_bits_[0] |= 0x00000002u;
+  avatar_hash_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:CPlayer_GetMiniprofileData_Response.avatar_hash)
+}
+inline std::string* CPlayer_GetMiniprofileData_Response::_internal_mutable_avatar_hash() {
+  _has_bits_[0] |= 0x00000002u;
+  return avatar_hash_.Mutable(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, GetArena());
+}
+inline std::string* CPlayer_GetMiniprofileData_Response::release_avatar_hash() {
+  // @@protoc_insertion_point(field_release:CPlayer_GetMiniprofileData_Response.avatar_hash)
+  if (!_internal_has_avatar_hash()) {
+    return nullptr;
+  }
+  _has_bits_[0] &= ~0x00000002u;
+  return avatar_hash_.ReleaseNonDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void CPlayer_GetMiniprofileData_Response::set_allocated_avatar_hash(std::string* avatar_hash) {
+  if (avatar_hash != nullptr) {
+    _has_bits_[0] |= 0x00000002u;
+  } else {
+    _has_bits_[0] &= ~0x00000002u;
+  }
+  avatar_hash_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), avatar_hash,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:CPlayer_GetMiniprofileData_Response.avatar_hash)
+}
+
+// optional string nickname = 4;
+inline bool CPlayer_GetMiniprofileData_Response::_internal_has_nickname() const {
+  bool value = (_has_bits_[0] & 0x00000004u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response::has_nickname() const {
+  return _internal_has_nickname();
+}
+inline void CPlayer_GetMiniprofileData_Response::clear_nickname() {
+  nickname_.ClearToEmpty();
+  _has_bits_[0] &= ~0x00000004u;
+}
+inline const std::string& CPlayer_GetMiniprofileData_Response::nickname() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.nickname)
+  return _internal_nickname();
+}
+inline void CPlayer_GetMiniprofileData_Response::set_nickname(const std::string& value) {
+  _internal_set_nickname(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Response.nickname)
+}
+inline std::string* CPlayer_GetMiniprofileData_Response::mutable_nickname() {
+  // @@protoc_insertion_point(field_mutable:CPlayer_GetMiniprofileData_Response.nickname)
+  return _internal_mutable_nickname();
+}
+inline const std::string& CPlayer_GetMiniprofileData_Response::_internal_nickname() const {
+  return nickname_.Get();
+}
+inline void CPlayer_GetMiniprofileData_Response::_internal_set_nickname(const std::string& value) {
+  _has_bits_[0] |= 0x00000004u;
+  nickname_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, value, GetArena());
+}
+inline void CPlayer_GetMiniprofileData_Response::set_nickname(std::string&& value) {
+  _has_bits_[0] |= 0x00000004u;
+  nickname_.Set(
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:CPlayer_GetMiniprofileData_Response.nickname)
+}
+inline void CPlayer_GetMiniprofileData_Response::set_nickname(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _has_bits_[0] |= 0x00000004u;
+  nickname_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::string(value), GetArena());
+  // @@protoc_insertion_point(field_set_char:CPlayer_GetMiniprofileData_Response.nickname)
+}
+inline void CPlayer_GetMiniprofileData_Response::set_nickname(const char* value,
+    size_t size) {
+  _has_bits_[0] |= 0x00000004u;
+  nickname_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:CPlayer_GetMiniprofileData_Response.nickname)
+}
+inline std::string* CPlayer_GetMiniprofileData_Response::_internal_mutable_nickname() {
+  _has_bits_[0] |= 0x00000004u;
+  return nickname_.Mutable(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, GetArena());
+}
+inline std::string* CPlayer_GetMiniprofileData_Response::release_nickname() {
+  // @@protoc_insertion_point(field_release:CPlayer_GetMiniprofileData_Response.nickname)
+  if (!_internal_has_nickname()) {
+    return nullptr;
+  }
+  _has_bits_[0] &= ~0x00000004u;
+  return nickname_.ReleaseNonDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void CPlayer_GetMiniprofileData_Response::set_allocated_nickname(std::string* nickname) {
+  if (nickname != nullptr) {
+    _has_bits_[0] |= 0x00000004u;
+  } else {
+    _has_bits_[0] &= ~0x00000004u;
+  }
+  nickname_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), nickname,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:CPlayer_GetMiniprofileData_Response.nickname)
+}
+
+// optional .CPlayer_GetMiniprofileData_Response.FavoriteBadge favorite_badge = 5;
+inline bool CPlayer_GetMiniprofileData_Response::_internal_has_favorite_badge() const {
+  bool value = (_has_bits_[0] & 0x00000008u) != 0;
+  PROTOBUF_ASSUME(!value || favorite_badge_ != nullptr);
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response::has_favorite_badge() const {
+  return _internal_has_favorite_badge();
+}
+inline void CPlayer_GetMiniprofileData_Response::clear_favorite_badge() {
+  if (favorite_badge_ != nullptr) favorite_badge_->Clear();
+  _has_bits_[0] &= ~0x00000008u;
+}
+inline const ::CPlayer_GetMiniprofileData_Response_FavoriteBadge& CPlayer_GetMiniprofileData_Response::_internal_favorite_badge() const {
+  const ::CPlayer_GetMiniprofileData_Response_FavoriteBadge* p = favorite_badge_;
+  return p != nullptr ? *p : reinterpret_cast<const ::CPlayer_GetMiniprofileData_Response_FavoriteBadge&>(
+      ::_CPlayer_GetMiniprofileData_Response_FavoriteBadge_default_instance_);
+}
+inline const ::CPlayer_GetMiniprofileData_Response_FavoriteBadge& CPlayer_GetMiniprofileData_Response::favorite_badge() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.favorite_badge)
+  return _internal_favorite_badge();
+}
+inline void CPlayer_GetMiniprofileData_Response::unsafe_arena_set_allocated_favorite_badge(
+    ::CPlayer_GetMiniprofileData_Response_FavoriteBadge* favorite_badge) {
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(favorite_badge_);
+  }
+  favorite_badge_ = favorite_badge;
+  if (favorite_badge) {
+    _has_bits_[0] |= 0x00000008u;
+  } else {
+    _has_bits_[0] &= ~0x00000008u;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:CPlayer_GetMiniprofileData_Response.favorite_badge)
+}
+inline ::CPlayer_GetMiniprofileData_Response_FavoriteBadge* CPlayer_GetMiniprofileData_Response::release_favorite_badge() {
+  _has_bits_[0] &= ~0x00000008u;
+  ::CPlayer_GetMiniprofileData_Response_FavoriteBadge* temp = favorite_badge_;
+  favorite_badge_ = nullptr;
+  if (GetArena() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+  return temp;
+}
+inline ::CPlayer_GetMiniprofileData_Response_FavoriteBadge* CPlayer_GetMiniprofileData_Response::unsafe_arena_release_favorite_badge() {
+  // @@protoc_insertion_point(field_release:CPlayer_GetMiniprofileData_Response.favorite_badge)
+  _has_bits_[0] &= ~0x00000008u;
+  ::CPlayer_GetMiniprofileData_Response_FavoriteBadge* temp = favorite_badge_;
+  favorite_badge_ = nullptr;
+  return temp;
+}
+inline ::CPlayer_GetMiniprofileData_Response_FavoriteBadge* CPlayer_GetMiniprofileData_Response::_internal_mutable_favorite_badge() {
+  _has_bits_[0] |= 0x00000008u;
+  if (favorite_badge_ == nullptr) {
+    auto* p = CreateMaybeMessage<::CPlayer_GetMiniprofileData_Response_FavoriteBadge>(GetArena());
+    favorite_badge_ = p;
+  }
+  return favorite_badge_;
+}
+inline ::CPlayer_GetMiniprofileData_Response_FavoriteBadge* CPlayer_GetMiniprofileData_Response::mutable_favorite_badge() {
+  // @@protoc_insertion_point(field_mutable:CPlayer_GetMiniprofileData_Response.favorite_badge)
+  return _internal_mutable_favorite_badge();
+}
+inline void CPlayer_GetMiniprofileData_Response::set_allocated_favorite_badge(::CPlayer_GetMiniprofileData_Response_FavoriteBadge* favorite_badge) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArena();
+  if (message_arena == nullptr) {
+    delete favorite_badge_;
+  }
+  if (favorite_badge) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+      ::PROTOBUF_NAMESPACE_ID::Arena::GetArena(favorite_badge);
+    if (message_arena != submessage_arena) {
+      favorite_badge = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, favorite_badge, submessage_arena);
+    }
+    _has_bits_[0] |= 0x00000008u;
+  } else {
+    _has_bits_[0] &= ~0x00000008u;
+  }
+  favorite_badge_ = favorite_badge;
+  // @@protoc_insertion_point(field_set_allocated:CPlayer_GetMiniprofileData_Response.favorite_badge)
+}
+
+// optional .CPlayer_GetMiniprofileData_Response.Playtime playtime = 6;
+inline bool CPlayer_GetMiniprofileData_Response::_internal_has_playtime() const {
+  bool value = (_has_bits_[0] & 0x00000010u) != 0;
+  PROTOBUF_ASSUME(!value || playtime_ != nullptr);
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response::has_playtime() const {
+  return _internal_has_playtime();
+}
+inline void CPlayer_GetMiniprofileData_Response::clear_playtime() {
+  if (playtime_ != nullptr) playtime_->Clear();
+  _has_bits_[0] &= ~0x00000010u;
+}
+inline const ::CPlayer_GetMiniprofileData_Response_Playtime& CPlayer_GetMiniprofileData_Response::_internal_playtime() const {
+  const ::CPlayer_GetMiniprofileData_Response_Playtime* p = playtime_;
+  return p != nullptr ? *p : reinterpret_cast<const ::CPlayer_GetMiniprofileData_Response_Playtime&>(
+      ::_CPlayer_GetMiniprofileData_Response_Playtime_default_instance_);
+}
+inline const ::CPlayer_GetMiniprofileData_Response_Playtime& CPlayer_GetMiniprofileData_Response::playtime() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.playtime)
+  return _internal_playtime();
+}
+inline void CPlayer_GetMiniprofileData_Response::unsafe_arena_set_allocated_playtime(
+    ::CPlayer_GetMiniprofileData_Response_Playtime* playtime) {
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(playtime_);
+  }
+  playtime_ = playtime;
+  if (playtime) {
+    _has_bits_[0] |= 0x00000010u;
+  } else {
+    _has_bits_[0] &= ~0x00000010u;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:CPlayer_GetMiniprofileData_Response.playtime)
+}
+inline ::CPlayer_GetMiniprofileData_Response_Playtime* CPlayer_GetMiniprofileData_Response::release_playtime() {
+  _has_bits_[0] &= ~0x00000010u;
+  ::CPlayer_GetMiniprofileData_Response_Playtime* temp = playtime_;
+  playtime_ = nullptr;
+  if (GetArena() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+  return temp;
+}
+inline ::CPlayer_GetMiniprofileData_Response_Playtime* CPlayer_GetMiniprofileData_Response::unsafe_arena_release_playtime() {
+  // @@protoc_insertion_point(field_release:CPlayer_GetMiniprofileData_Response.playtime)
+  _has_bits_[0] &= ~0x00000010u;
+  ::CPlayer_GetMiniprofileData_Response_Playtime* temp = playtime_;
+  playtime_ = nullptr;
+  return temp;
+}
+inline ::CPlayer_GetMiniprofileData_Response_Playtime* CPlayer_GetMiniprofileData_Response::_internal_mutable_playtime() {
+  _has_bits_[0] |= 0x00000010u;
+  if (playtime_ == nullptr) {
+    auto* p = CreateMaybeMessage<::CPlayer_GetMiniprofileData_Response_Playtime>(GetArena());
+    playtime_ = p;
+  }
+  return playtime_;
+}
+inline ::CPlayer_GetMiniprofileData_Response_Playtime* CPlayer_GetMiniprofileData_Response::mutable_playtime() {
+  // @@protoc_insertion_point(field_mutable:CPlayer_GetMiniprofileData_Response.playtime)
+  return _internal_mutable_playtime();
+}
+inline void CPlayer_GetMiniprofileData_Response::set_allocated_playtime(::CPlayer_GetMiniprofileData_Response_Playtime* playtime) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArena();
+  if (message_arena == nullptr) {
+    delete playtime_;
+  }
+  if (playtime) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+      ::PROTOBUF_NAMESPACE_ID::Arena::GetArena(playtime);
+    if (message_arena != submessage_arena) {
+      playtime = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, playtime, submessage_arena);
+    }
+    _has_bits_[0] |= 0x00000010u;
+  } else {
+    _has_bits_[0] &= ~0x00000010u;
+  }
+  playtime_ = playtime;
+  // @@protoc_insertion_point(field_set_allocated:CPlayer_GetMiniprofileData_Response.playtime)
+}
+
+// optional .CPlayer_GetMiniprofileData_Response.InGame in_game = 7;
+inline bool CPlayer_GetMiniprofileData_Response::_internal_has_in_game() const {
+  bool value = (_has_bits_[0] & 0x00000020u) != 0;
+  PROTOBUF_ASSUME(!value || in_game_ != nullptr);
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response::has_in_game() const {
+  return _internal_has_in_game();
+}
+inline void CPlayer_GetMiniprofileData_Response::clear_in_game() {
+  if (in_game_ != nullptr) in_game_->Clear();
+  _has_bits_[0] &= ~0x00000020u;
+}
+inline const ::CPlayer_GetMiniprofileData_Response_InGame& CPlayer_GetMiniprofileData_Response::_internal_in_game() const {
+  const ::CPlayer_GetMiniprofileData_Response_InGame* p = in_game_;
+  return p != nullptr ? *p : reinterpret_cast<const ::CPlayer_GetMiniprofileData_Response_InGame&>(
+      ::_CPlayer_GetMiniprofileData_Response_InGame_default_instance_);
+}
+inline const ::CPlayer_GetMiniprofileData_Response_InGame& CPlayer_GetMiniprofileData_Response::in_game() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.in_game)
+  return _internal_in_game();
+}
+inline void CPlayer_GetMiniprofileData_Response::unsafe_arena_set_allocated_in_game(
+    ::CPlayer_GetMiniprofileData_Response_InGame* in_game) {
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(in_game_);
+  }
+  in_game_ = in_game;
+  if (in_game) {
+    _has_bits_[0] |= 0x00000020u;
+  } else {
+    _has_bits_[0] &= ~0x00000020u;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:CPlayer_GetMiniprofileData_Response.in_game)
+}
+inline ::CPlayer_GetMiniprofileData_Response_InGame* CPlayer_GetMiniprofileData_Response::release_in_game() {
+  _has_bits_[0] &= ~0x00000020u;
+  ::CPlayer_GetMiniprofileData_Response_InGame* temp = in_game_;
+  in_game_ = nullptr;
+  if (GetArena() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+  return temp;
+}
+inline ::CPlayer_GetMiniprofileData_Response_InGame* CPlayer_GetMiniprofileData_Response::unsafe_arena_release_in_game() {
+  // @@protoc_insertion_point(field_release:CPlayer_GetMiniprofileData_Response.in_game)
+  _has_bits_[0] &= ~0x00000020u;
+  ::CPlayer_GetMiniprofileData_Response_InGame* temp = in_game_;
+  in_game_ = nullptr;
+  return temp;
+}
+inline ::CPlayer_GetMiniprofileData_Response_InGame* CPlayer_GetMiniprofileData_Response::_internal_mutable_in_game() {
+  _has_bits_[0] |= 0x00000020u;
+  if (in_game_ == nullptr) {
+    auto* p = CreateMaybeMessage<::CPlayer_GetMiniprofileData_Response_InGame>(GetArena());
+    in_game_ = p;
+  }
+  return in_game_;
+}
+inline ::CPlayer_GetMiniprofileData_Response_InGame* CPlayer_GetMiniprofileData_Response::mutable_in_game() {
+  // @@protoc_insertion_point(field_mutable:CPlayer_GetMiniprofileData_Response.in_game)
+  return _internal_mutable_in_game();
+}
+inline void CPlayer_GetMiniprofileData_Response::set_allocated_in_game(::CPlayer_GetMiniprofileData_Response_InGame* in_game) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArena();
+  if (message_arena == nullptr) {
+    delete in_game_;
+  }
+  if (in_game) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+      ::PROTOBUF_NAMESPACE_ID::Arena::GetArena(in_game);
+    if (message_arena != submessage_arena) {
+      in_game = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, in_game, submessage_arena);
+    }
+    _has_bits_[0] |= 0x00000020u;
+  } else {
+    _has_bits_[0] &= ~0x00000020u;
+  }
+  in_game_ = in_game;
+  // @@protoc_insertion_point(field_set_allocated:CPlayer_GetMiniprofileData_Response.in_game)
+}
+
+// optional .ProfileItem mini_profile_background = 8;
+inline bool CPlayer_GetMiniprofileData_Response::_internal_has_mini_profile_background() const {
+  bool value = (_has_bits_[0] & 0x00000040u) != 0;
+  PROTOBUF_ASSUME(!value || mini_profile_background_ != nullptr);
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response::has_mini_profile_background() const {
+  return _internal_has_mini_profile_background();
+}
+inline void CPlayer_GetMiniprofileData_Response::clear_mini_profile_background() {
+  if (mini_profile_background_ != nullptr) mini_profile_background_->Clear();
+  _has_bits_[0] &= ~0x00000040u;
+}
+inline const ::ProfileItem& CPlayer_GetMiniprofileData_Response::_internal_mini_profile_background() const {
+  const ::ProfileItem* p = mini_profile_background_;
+  return p != nullptr ? *p : reinterpret_cast<const ::ProfileItem&>(
+      ::_ProfileItem_default_instance_);
+}
+inline const ::ProfileItem& CPlayer_GetMiniprofileData_Response::mini_profile_background() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.mini_profile_background)
+  return _internal_mini_profile_background();
+}
+inline void CPlayer_GetMiniprofileData_Response::unsafe_arena_set_allocated_mini_profile_background(
+    ::ProfileItem* mini_profile_background) {
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(mini_profile_background_);
+  }
+  mini_profile_background_ = mini_profile_background;
+  if (mini_profile_background) {
+    _has_bits_[0] |= 0x00000040u;
+  } else {
+    _has_bits_[0] &= ~0x00000040u;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:CPlayer_GetMiniprofileData_Response.mini_profile_background)
+}
+inline ::ProfileItem* CPlayer_GetMiniprofileData_Response::release_mini_profile_background() {
+  _has_bits_[0] &= ~0x00000040u;
+  ::ProfileItem* temp = mini_profile_background_;
+  mini_profile_background_ = nullptr;
+  if (GetArena() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+  return temp;
+}
+inline ::ProfileItem* CPlayer_GetMiniprofileData_Response::unsafe_arena_release_mini_profile_background() {
+  // @@protoc_insertion_point(field_release:CPlayer_GetMiniprofileData_Response.mini_profile_background)
+  _has_bits_[0] &= ~0x00000040u;
+  ::ProfileItem* temp = mini_profile_background_;
+  mini_profile_background_ = nullptr;
+  return temp;
+}
+inline ::ProfileItem* CPlayer_GetMiniprofileData_Response::_internal_mutable_mini_profile_background() {
+  _has_bits_[0] |= 0x00000040u;
+  if (mini_profile_background_ == nullptr) {
+    auto* p = CreateMaybeMessage<::ProfileItem>(GetArena());
+    mini_profile_background_ = p;
+  }
+  return mini_profile_background_;
+}
+inline ::ProfileItem* CPlayer_GetMiniprofileData_Response::mutable_mini_profile_background() {
+  // @@protoc_insertion_point(field_mutable:CPlayer_GetMiniprofileData_Response.mini_profile_background)
+  return _internal_mutable_mini_profile_background();
+}
+inline void CPlayer_GetMiniprofileData_Response::set_allocated_mini_profile_background(::ProfileItem* mini_profile_background) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArena();
+  if (message_arena == nullptr) {
+    delete mini_profile_background_;
+  }
+  if (mini_profile_background) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+      ::PROTOBUF_NAMESPACE_ID::Arena::GetArena(mini_profile_background);
+    if (message_arena != submessage_arena) {
+      mini_profile_background = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, mini_profile_background, submessage_arena);
+    }
+    _has_bits_[0] |= 0x00000040u;
+  } else {
+    _has_bits_[0] &= ~0x00000040u;
+  }
+  mini_profile_background_ = mini_profile_background;
+  // @@protoc_insertion_point(field_set_allocated:CPlayer_GetMiniprofileData_Response.mini_profile_background)
+}
+
+// optional .ProfileItem avatar_frame = 9;
+inline bool CPlayer_GetMiniprofileData_Response::_internal_has_avatar_frame() const {
+  bool value = (_has_bits_[0] & 0x00000080u) != 0;
+  PROTOBUF_ASSUME(!value || avatar_frame_ != nullptr);
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response::has_avatar_frame() const {
+  return _internal_has_avatar_frame();
+}
+inline void CPlayer_GetMiniprofileData_Response::clear_avatar_frame() {
+  if (avatar_frame_ != nullptr) avatar_frame_->Clear();
+  _has_bits_[0] &= ~0x00000080u;
+}
+inline const ::ProfileItem& CPlayer_GetMiniprofileData_Response::_internal_avatar_frame() const {
+  const ::ProfileItem* p = avatar_frame_;
+  return p != nullptr ? *p : reinterpret_cast<const ::ProfileItem&>(
+      ::_ProfileItem_default_instance_);
+}
+inline const ::ProfileItem& CPlayer_GetMiniprofileData_Response::avatar_frame() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.avatar_frame)
+  return _internal_avatar_frame();
+}
+inline void CPlayer_GetMiniprofileData_Response::unsafe_arena_set_allocated_avatar_frame(
+    ::ProfileItem* avatar_frame) {
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(avatar_frame_);
+  }
+  avatar_frame_ = avatar_frame;
+  if (avatar_frame) {
+    _has_bits_[0] |= 0x00000080u;
+  } else {
+    _has_bits_[0] &= ~0x00000080u;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:CPlayer_GetMiniprofileData_Response.avatar_frame)
+}
+inline ::ProfileItem* CPlayer_GetMiniprofileData_Response::release_avatar_frame() {
+  _has_bits_[0] &= ~0x00000080u;
+  ::ProfileItem* temp = avatar_frame_;
+  avatar_frame_ = nullptr;
+  if (GetArena() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+  return temp;
+}
+inline ::ProfileItem* CPlayer_GetMiniprofileData_Response::unsafe_arena_release_avatar_frame() {
+  // @@protoc_insertion_point(field_release:CPlayer_GetMiniprofileData_Response.avatar_frame)
+  _has_bits_[0] &= ~0x00000080u;
+  ::ProfileItem* temp = avatar_frame_;
+  avatar_frame_ = nullptr;
+  return temp;
+}
+inline ::ProfileItem* CPlayer_GetMiniprofileData_Response::_internal_mutable_avatar_frame() {
+  _has_bits_[0] |= 0x00000080u;
+  if (avatar_frame_ == nullptr) {
+    auto* p = CreateMaybeMessage<::ProfileItem>(GetArena());
+    avatar_frame_ = p;
+  }
+  return avatar_frame_;
+}
+inline ::ProfileItem* CPlayer_GetMiniprofileData_Response::mutable_avatar_frame() {
+  // @@protoc_insertion_point(field_mutable:CPlayer_GetMiniprofileData_Response.avatar_frame)
+  return _internal_mutable_avatar_frame();
+}
+inline void CPlayer_GetMiniprofileData_Response::set_allocated_avatar_frame(::ProfileItem* avatar_frame) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArena();
+  if (message_arena == nullptr) {
+    delete avatar_frame_;
+  }
+  if (avatar_frame) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+      ::PROTOBUF_NAMESPACE_ID::Arena::GetArena(avatar_frame);
+    if (message_arena != submessage_arena) {
+      avatar_frame = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, avatar_frame, submessage_arena);
+    }
+    _has_bits_[0] |= 0x00000080u;
+  } else {
+    _has_bits_[0] &= ~0x00000080u;
+  }
+  avatar_frame_ = avatar_frame;
+  // @@protoc_insertion_point(field_set_allocated:CPlayer_GetMiniprofileData_Response.avatar_frame)
+}
+
+// optional .ProfileItem animated_avatar = 10;
+inline bool CPlayer_GetMiniprofileData_Response::_internal_has_animated_avatar() const {
+  bool value = (_has_bits_[0] & 0x00000100u) != 0;
+  PROTOBUF_ASSUME(!value || animated_avatar_ != nullptr);
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response::has_animated_avatar() const {
+  return _internal_has_animated_avatar();
+}
+inline void CPlayer_GetMiniprofileData_Response::clear_animated_avatar() {
+  if (animated_avatar_ != nullptr) animated_avatar_->Clear();
+  _has_bits_[0] &= ~0x00000100u;
+}
+inline const ::ProfileItem& CPlayer_GetMiniprofileData_Response::_internal_animated_avatar() const {
+  const ::ProfileItem* p = animated_avatar_;
+  return p != nullptr ? *p : reinterpret_cast<const ::ProfileItem&>(
+      ::_ProfileItem_default_instance_);
+}
+inline const ::ProfileItem& CPlayer_GetMiniprofileData_Response::animated_avatar() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.animated_avatar)
+  return _internal_animated_avatar();
+}
+inline void CPlayer_GetMiniprofileData_Response::unsafe_arena_set_allocated_animated_avatar(
+    ::ProfileItem* animated_avatar) {
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(animated_avatar_);
+  }
+  animated_avatar_ = animated_avatar;
+  if (animated_avatar) {
+    _has_bits_[0] |= 0x00000100u;
+  } else {
+    _has_bits_[0] &= ~0x00000100u;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:CPlayer_GetMiniprofileData_Response.animated_avatar)
+}
+inline ::ProfileItem* CPlayer_GetMiniprofileData_Response::release_animated_avatar() {
+  _has_bits_[0] &= ~0x00000100u;
+  ::ProfileItem* temp = animated_avatar_;
+  animated_avatar_ = nullptr;
+  if (GetArena() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+  return temp;
+}
+inline ::ProfileItem* CPlayer_GetMiniprofileData_Response::unsafe_arena_release_animated_avatar() {
+  // @@protoc_insertion_point(field_release:CPlayer_GetMiniprofileData_Response.animated_avatar)
+  _has_bits_[0] &= ~0x00000100u;
+  ::ProfileItem* temp = animated_avatar_;
+  animated_avatar_ = nullptr;
+  return temp;
+}
+inline ::ProfileItem* CPlayer_GetMiniprofileData_Response::_internal_mutable_animated_avatar() {
+  _has_bits_[0] |= 0x00000100u;
+  if (animated_avatar_ == nullptr) {
+    auto* p = CreateMaybeMessage<::ProfileItem>(GetArena());
+    animated_avatar_ = p;
+  }
+  return animated_avatar_;
+}
+inline ::ProfileItem* CPlayer_GetMiniprofileData_Response::mutable_animated_avatar() {
+  // @@protoc_insertion_point(field_mutable:CPlayer_GetMiniprofileData_Response.animated_avatar)
+  return _internal_mutable_animated_avatar();
+}
+inline void CPlayer_GetMiniprofileData_Response::set_allocated_animated_avatar(::ProfileItem* animated_avatar) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArena();
+  if (message_arena == nullptr) {
+    delete animated_avatar_;
+  }
+  if (animated_avatar) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+      ::PROTOBUF_NAMESPACE_ID::Arena::GetArena(animated_avatar);
+    if (message_arena != submessage_arena) {
+      animated_avatar = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, animated_avatar, submessage_arena);
+    }
+    _has_bits_[0] |= 0x00000100u;
+  } else {
+    _has_bits_[0] &= ~0x00000100u;
+  }
+  animated_avatar_ = animated_avatar;
+  // @@protoc_insertion_point(field_set_allocated:CPlayer_GetMiniprofileData_Response.animated_avatar)
+}
+
+// optional uint32 golden_profile_appid = 11;
+inline bool CPlayer_GetMiniprofileData_Response::_internal_has_golden_profile_appid() const {
+  bool value = (_has_bits_[0] & 0x00000400u) != 0;
+  return value;
+}
+inline bool CPlayer_GetMiniprofileData_Response::has_golden_profile_appid() const {
+  return _internal_has_golden_profile_appid();
+}
+inline void CPlayer_GetMiniprofileData_Response::clear_golden_profile_appid() {
+  golden_profile_appid_ = 0u;
+  _has_bits_[0] &= ~0x00000400u;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 CPlayer_GetMiniprofileData_Response::_internal_golden_profile_appid() const {
+  return golden_profile_appid_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 CPlayer_GetMiniprofileData_Response::golden_profile_appid() const {
+  // @@protoc_insertion_point(field_get:CPlayer_GetMiniprofileData_Response.golden_profile_appid)
+  return _internal_golden_profile_appid();
+}
+inline void CPlayer_GetMiniprofileData_Response::_internal_set_golden_profile_appid(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  _has_bits_[0] |= 0x00000400u;
+  golden_profile_appid_ = value;
+}
+inline void CPlayer_GetMiniprofileData_Response::set_golden_profile_appid(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  _internal_set_golden_profile_appid(value);
+  // @@protoc_insertion_point(field_set:CPlayer_GetMiniprofileData_Response.golden_profile_appid)
+}
+
+// -------------------------------------------------------------------
+
 // CPlayer_LastPlayedTimes_Notification
 
 // repeated .CPlayer_GetLastPlayedTimes_Response.Game games = 1;
@@ -48146,6 +51456,18 @@ inline void CPlayer_PrivacySettingsChanged_Notification::set_allocated_privacy_s
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

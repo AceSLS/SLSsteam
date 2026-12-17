@@ -504,7 +504,8 @@ constexpr UserSystemInformation::UserSystemInformation(
   , vram_size_(0u)
   , screen_width_(0u)
   , screen_height_(0u)
-  , precise_frame_rate_(false){}
+  , precise_frame_rate_(false)
+  , screen_refresh_rate_(0u){}
 struct UserSystemInformationDefaultTypeInternal {
   constexpr UserSystemInformationDefaultTypeInternal()
     : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
@@ -1099,6 +1100,7 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_steammessages_5fbase_2eproto::
   PROTOBUF_FIELD_OFFSET(::UserSystemInformation, screen_width_),
   PROTOBUF_FIELD_OFFSET(::UserSystemInformation, screen_height_),
   PROTOBUF_FIELD_OFFSET(::UserSystemInformation, precise_frame_rate_),
+  PROTOBUF_FIELD_OFFSET(::UserSystemInformation, screen_refresh_rate_),
   0,
   1,
   2,
@@ -1118,6 +1120,7 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_steammessages_5fbase_2eproto::
   16,
   17,
   18,
+  19,
   PROTOBUF_FIELD_OFFSET(::GamePerformanceSettings, _has_bits_),
   PROTOBUF_FIELD_OFFSET(::GamePerformanceSettings, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -1154,8 +1157,8 @@ static const ::PROTOBUF_NAMESPACE_ID::internal::MigrationSchema schemas[] PROTOB
   { 520, -1, sizeof(::CMsgKeyValueSet)},
   { 526, 533, sizeof(::UserContentDescriptorPreferences_ContentDescriptor)},
   { 535, -1, sizeof(::UserContentDescriptorPreferences)},
-  { 541, 565, sizeof(::UserSystemInformation)},
-  { 584, 592, sizeof(::GamePerformanceSettings)},
+  { 541, 566, sizeof(::UserSystemInformation)},
+  { 586, 594, sizeof(::GamePerformanceSettings)},
 };
 
 static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] = {
@@ -1338,7 +1341,7 @@ const char descriptor_table_protodef_steammessages_5fbase_2eproto[] PROTOBUF_SEC
   "erContentDescriptorPreferences.ContentDe"
   "scriptor\032J\n\021ContentDescriptor\022\034\n\024content"
   "_descriptorid\030\001 \001(\r\022\027\n\017timestamp_added\030\002"
-  " \001(\r\"\261\003\n\025UserSystemInformation\022\024\n\014manufa"
+  " \001(\r\"\316\003\n\025UserSystemInformation\022\024\n\014manufa"
   "cturer\030\001 \001(\t\022\r\n\005model\030\002 \001(\t\022\025\n\rdx_video_"
   "card\030\003 \001(\t\022\023\n\013dx_vendorid\030\004 \001(\005\022\023\n\013dx_de"
   "viceid\030\005 \001(\005\022\017\n\007num_gpu\030\006 \001(\r\022\022\n\nsystem_"
@@ -1349,61 +1352,62 @@ const char descriptor_table_protodef_steammessages_5fbase_2eproto[] PROTOBUF_SEC
   "n\030\017 \001(\t\022\023\n\013driver_date\030\020 \001(\t\022\021\n\tvram_siz"
   "e\030\021 \001(\r\022\024\n\014screen_width\030\022 \001(\r\022\025\n\rscreen_"
   "height\030\023 \001(\r\022\032\n\022precise_frame_rate\030\024 \001(\010"
-  "\"\225\003\n\027GamePerformanceSettings\022A\n\007setting\030"
-  "\001 \001(\01620.GamePerformanceSettings.EGamePer"
-  "formanceSetting\022\035\n\025game_resolution_width"
-  "\030\002 \001(\r\022\036\n\026game_resolution_height\030\003 \001(\r\"\367"
-  "\001\n\027EGamePerformanceSetting\022$\n k_EGamePer"
-  "formanceSetting_NotSet\020\000\022!\n\035k_EGamePerfo"
-  "rmanceSetting_Low\020\001\022$\n k_EGamePerformanc"
-  "eSetting_Medium\020\002\022\"\n\036k_EGamePerformanceS"
-  "etting_High\020\003\022#\n\037k_EGamePerformanceSetti"
-  "ng_Ultra\020\004\022$\n k_EGamePerformanceSetting_"
-  "Custom\020\005*\330\002\n\026EBanContentCheckResult\022\'\n#k"
-  "_EBanContentCheckResult_NotScanned\020\000\022\"\n\036"
-  "k_EBanContentCheckResult_Reset\020\001\022*\n&k_EB"
-  "anContentCheckResult_NeedsChecking\020\002\022)\n%"
-  "k_EBanContentCheckResult_VeryUnlikely\020\005\022"
-  "%\n!k_EBanContentCheckResult_Unlikely\020\036\022%"
-  "\n!k_EBanContentCheckResult_Possible\0202\022#\n"
-  "\037k_EBanContentCheckResult_Likely\020K\022\'\n#k_"
-  "EBanContentCheckResult_VeryLikely\020d*\203\010\n\023"
-  "EProtoClanEventType\022\025\n\021k_EClanOtherEvent"
-  "\020\001\022\024\n\020k_EClanGameEvent\020\002\022\025\n\021k_EClanParty"
-  "Event\020\003\022\027\n\023k_EClanMeetingEvent\020\004\022\034\n\030k_EC"
-  "lanSpecialCauseEvent\020\005\022\034\n\030k_EClanMusicAn"
-  "dArtsEvent\020\006\022\026\n\022k_EClanSportsEvent\020\007\022\024\n\020"
-  "k_EClanTripEvent\020\010\022\024\n\020k_EClanChatEvent\020\t"
-  "\022\033\n\027k_EClanGameReleaseEvent\020\n\022\031\n\025k_EClan"
-  "BroadcastEvent\020\013\022\033\n\027k_EClanSmallUpdateEv"
-  "ent\020\014\022&\n\"k_EClanPreAnnounceMajorUpdateEv"
-  "ent\020\r\022\033\n\027k_EClanMajorUpdateEvent\020\016\022\032\n\026k_"
-  "EClanDLCReleaseEvent\020\017\022\035\n\031k_EClanFutureR"
-  "eleaseEvent\020\020\022&\n\"k_EClanESportTournament"
-  "StreamEvent\020\021\022\031\n\025k_EClanDevStreamEvent\020\022"
-  "\022\034\n\030k_EClanFamousStreamEvent\020\023\022\031\n\025k_ECla"
-  "nGameSalesEvent\020\024\022\035\n\031k_EClanGameItemSale"
-  "sEvent\020\025\022\035\n\031k_EClanInGameBonusXPEvent\020\026\022"
-  "\032\n\026k_EClanInGameLootEvent\020\027\022\033\n\027k_EClanIn"
-  "GamePerksEvent\020\030\022\037\n\033k_EClanInGameChallen"
-  "geEvent\020\031\022\035\n\031k_EClanInGameContestEvent\020\032"
-  "\022\023\n\017k_EClanIRLEvent\020\033\022\024\n\020k_EClanNewsEven"
-  "t\020\034\022\033\n\027k_EClanBetaReleaseEvent\020\035\022$\n k_EC"
-  "lanInGameContentReleaseEvent\020\036\022\024\n\020k_ECla"
-  "nFreeTrial\020\037\022\030\n\024k_EClanSeasonRelease\020 \022\027"
-  "\n\023k_EClanSeasonUpdate\020!\022\031\n\025k_EClanCrossp"
-  "ostEvent\020\"\022\035\n\031k_EClanInGameEventGeneral\020"
-  "#\022\026\n\022k_EClanCreatorHome\020$*\201\001\n\034PartnerEve"
-  "ntNotificationType\022\021\n\rk_EEventStart\020\000\022\032\n"
-  "\026k_EEventBroadcastStart\020\001\022\026\n\022k_EEventMat"
-  "chStart\020\002\022\032\n\026k_EEventPartnerMaxType\020\003"
+  "\022\033\n\023screen_refresh_rate\030\025 \001(\r\"\225\003\n\027GamePe"
+  "rformanceSettings\022A\n\007setting\030\001 \001(\01620.Gam"
+  "ePerformanceSettings.EGamePerformanceSet"
+  "ting\022\035\n\025game_resolution_width\030\002 \001(\r\022\036\n\026g"
+  "ame_resolution_height\030\003 \001(\r\"\367\001\n\027EGamePer"
+  "formanceSetting\022$\n k_EGamePerformanceSet"
+  "ting_NotSet\020\000\022!\n\035k_EGamePerformanceSetti"
+  "ng_Low\020\001\022$\n k_EGamePerformanceSetting_Me"
+  "dium\020\002\022\"\n\036k_EGamePerformanceSetting_High"
+  "\020\003\022#\n\037k_EGamePerformanceSetting_Ultra\020\004\022"
+  "$\n k_EGamePerformanceSetting_Custom\020\005*\330\002"
+  "\n\026EBanContentCheckResult\022\'\n#k_EBanConten"
+  "tCheckResult_NotScanned\020\000\022\"\n\036k_EBanConte"
+  "ntCheckResult_Reset\020\001\022*\n&k_EBanContentCh"
+  "eckResult_NeedsChecking\020\002\022)\n%k_EBanConte"
+  "ntCheckResult_VeryUnlikely\020\005\022%\n!k_EBanCo"
+  "ntentCheckResult_Unlikely\020\036\022%\n!k_EBanCon"
+  "tentCheckResult_Possible\0202\022#\n\037k_EBanCont"
+  "entCheckResult_Likely\020K\022\'\n#k_EBanContent"
+  "CheckResult_VeryLikely\020d*\203\010\n\023EProtoClanE"
+  "ventType\022\025\n\021k_EClanOtherEvent\020\001\022\024\n\020k_ECl"
+  "anGameEvent\020\002\022\025\n\021k_EClanPartyEvent\020\003\022\027\n\023"
+  "k_EClanMeetingEvent\020\004\022\034\n\030k_EClanSpecialC"
+  "auseEvent\020\005\022\034\n\030k_EClanMusicAndArtsEvent\020"
+  "\006\022\026\n\022k_EClanSportsEvent\020\007\022\024\n\020k_EClanTrip"
+  "Event\020\010\022\024\n\020k_EClanChatEvent\020\t\022\033\n\027k_EClan"
+  "GameReleaseEvent\020\n\022\031\n\025k_EClanBroadcastEv"
+  "ent\020\013\022\033\n\027k_EClanSmallUpdateEvent\020\014\022&\n\"k_"
+  "EClanPreAnnounceMajorUpdateEvent\020\r\022\033\n\027k_"
+  "EClanMajorUpdateEvent\020\016\022\032\n\026k_EClanDLCRel"
+  "easeEvent\020\017\022\035\n\031k_EClanFutureReleaseEvent"
+  "\020\020\022&\n\"k_EClanESportTournamentStreamEvent"
+  "\020\021\022\031\n\025k_EClanDevStreamEvent\020\022\022\034\n\030k_EClan"
+  "FamousStreamEvent\020\023\022\031\n\025k_EClanGameSalesE"
+  "vent\020\024\022\035\n\031k_EClanGameItemSalesEvent\020\025\022\035\n"
+  "\031k_EClanInGameBonusXPEvent\020\026\022\032\n\026k_EClanI"
+  "nGameLootEvent\020\027\022\033\n\027k_EClanInGamePerksEv"
+  "ent\020\030\022\037\n\033k_EClanInGameChallengeEvent\020\031\022\035"
+  "\n\031k_EClanInGameContestEvent\020\032\022\023\n\017k_EClan"
+  "IRLEvent\020\033\022\024\n\020k_EClanNewsEvent\020\034\022\033\n\027k_EC"
+  "lanBetaReleaseEvent\020\035\022$\n k_EClanInGameCo"
+  "ntentReleaseEvent\020\036\022\024\n\020k_EClanFreeTrial\020"
+  "\037\022\030\n\024k_EClanSeasonRelease\020 \022\027\n\023k_EClanSe"
+  "asonUpdate\020!\022\031\n\025k_EClanCrosspostEvent\020\"\022"
+  "\035\n\031k_EClanInGameEventGeneral\020#\022\026\n\022k_ECla"
+  "nCreatorHome\020$*\201\001\n\034PartnerEventNotificat"
+  "ionType\022\021\n\rk_EEventStart\020\000\022\032\n\026k_EEventBr"
+  "oadcastStart\020\001\022\026\n\022k_EEventMatchStart\020\002\022\032"
+  "\n\026k_EEventPartnerMaxType\020\003"
   ;
 static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_steammessages_5fbase_2eproto_deps[1] = {
   &::descriptor_table_google_2fprotobuf_2fdescriptor_2eproto,
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_steammessages_5fbase_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_steammessages_5fbase_2eproto = {
-  false, false, 8397, descriptor_table_protodef_steammessages_5fbase_2eproto, "steammessages_base.proto", 
+  false, false, 8426, descriptor_table_protodef_steammessages_5fbase_2eproto, "steammessages_base.proto", 
   &descriptor_table_steammessages_5fbase_2eproto_once, descriptor_table_steammessages_5fbase_2eproto_deps, 1, 25,
   schemas, file_default_instances, TableStruct_steammessages_5fbase_2eproto::offsets,
   file_level_metadata_steammessages_5fbase_2eproto, file_level_enum_descriptors_steammessages_5fbase_2eproto, file_level_service_descriptors_steammessages_5fbase_2eproto,
@@ -12780,6 +12784,9 @@ class UserSystemInformation::_Internal {
   static void set_has_precise_frame_rate(HasBits* has_bits) {
     (*has_bits)[0] |= 262144u;
   }
+  static void set_has_screen_refresh_rate(HasBits* has_bits) {
+    (*has_bits)[0] |= 524288u;
+  }
 };
 
 UserSystemInformation::UserSystemInformation(::PROTOBUF_NAMESPACE_ID::Arena* arena)
@@ -12843,8 +12850,8 @@ UserSystemInformation::UserSystemInformation(const UserSystemInformation& from)
       GetArena());
   }
   ::memcpy(&dx_vendorid_, &from.dx_vendorid_,
-    static_cast<size_t>(reinterpret_cast<char*>(&precise_frame_rate_) -
-    reinterpret_cast<char*>(&dx_vendorid_)) + sizeof(precise_frame_rate_));
+    static_cast<size_t>(reinterpret_cast<char*>(&screen_refresh_rate_) -
+    reinterpret_cast<char*>(&dx_vendorid_)) + sizeof(screen_refresh_rate_));
   // @@protoc_insertion_point(copy_constructor:UserSystemInformation)
 }
 
@@ -12861,8 +12868,8 @@ driver_version_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStr
 driver_date_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
 ::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
     reinterpret_cast<char*>(&dx_vendorid_) - reinterpret_cast<char*>(this)),
-    0, static_cast<size_t>(reinterpret_cast<char*>(&precise_frame_rate_) -
-    reinterpret_cast<char*>(&dx_vendorid_)) + sizeof(precise_frame_rate_));
+    0, static_cast<size_t>(reinterpret_cast<char*>(&screen_refresh_rate_) -
+    reinterpret_cast<char*>(&dx_vendorid_)) + sizeof(screen_refresh_rate_));
 }
 
 UserSystemInformation::~UserSystemInformation() {
@@ -12941,10 +12948,10 @@ void UserSystemInformation::Clear() {
         reinterpret_cast<char*>(&vram_size_) -
         reinterpret_cast<char*>(&dx_vendorid_)) + sizeof(vram_size_));
   }
-  if (cached_has_bits & 0x00070000u) {
+  if (cached_has_bits & 0x000f0000u) {
     ::memset(&screen_width_, 0, static_cast<size_t>(
-        reinterpret_cast<char*>(&precise_frame_rate_) -
-        reinterpret_cast<char*>(&screen_width_)) + sizeof(precise_frame_rate_));
+        reinterpret_cast<char*>(&screen_refresh_rate_) -
+        reinterpret_cast<char*>(&screen_width_)) + sizeof(screen_refresh_rate_));
   }
   _has_bits_.Clear();
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
@@ -13140,6 +13147,14 @@ const char* UserSystemInformation::_InternalParse(const char* ptr, ::PROTOBUF_NA
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
+      // optional uint32 screen_refresh_rate = 21;
+      case 21:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 168)) {
+          _Internal::set_has_screen_refresh_rate(&has_bits);
+          screen_refresh_rate_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
       default: {
       handle_unusual:
         if ((tag & 7) == 4 || tag == 0) {
@@ -13324,6 +13339,12 @@ failure:
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteBoolToArray(20, this->_internal_precise_frame_rate(), target);
   }
 
+  // optional uint32 screen_refresh_rate = 21;
+  if (cached_has_bits & 0x00080000u) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt32ToArray(21, this->_internal_screen_refresh_rate(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -13457,7 +13478,7 @@ size_t UserSystemInformation::ByteSizeLong() const {
     }
 
   }
-  if (cached_has_bits & 0x00070000u) {
+  if (cached_has_bits & 0x000f0000u) {
     // optional uint32 screen_width = 18;
     if (cached_has_bits & 0x00010000u) {
       total_size += 2 +
@@ -13475,6 +13496,13 @@ size_t UserSystemInformation::ByteSizeLong() const {
     // optional bool precise_frame_rate = 20;
     if (cached_has_bits & 0x00040000u) {
       total_size += 2 + 1;
+    }
+
+    // optional uint32 screen_refresh_rate = 21;
+    if (cached_has_bits & 0x00080000u) {
+      total_size += 2 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt32Size(
+          this->_internal_screen_refresh_rate());
     }
 
   }
@@ -13563,7 +13591,7 @@ void UserSystemInformation::MergeFrom(const UserSystemInformation& from) {
     }
     _has_bits_[0] |= cached_has_bits;
   }
-  if (cached_has_bits & 0x00070000u) {
+  if (cached_has_bits & 0x000f0000u) {
     if (cached_has_bits & 0x00010000u) {
       screen_width_ = from.screen_width_;
     }
@@ -13572,6 +13600,9 @@ void UserSystemInformation::MergeFrom(const UserSystemInformation& from) {
     }
     if (cached_has_bits & 0x00040000u) {
       precise_frame_rate_ = from.precise_frame_rate_;
+    }
+    if (cached_has_bits & 0x00080000u) {
+      screen_refresh_rate_ = from.screen_refresh_rate_;
     }
     _has_bits_[0] |= cached_has_bits;
   }
@@ -13610,8 +13641,8 @@ void UserSystemInformation::InternalSwap(UserSystemInformation* other) {
   driver_version_.Swap(&other->driver_version_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   driver_date_.Swap(&other->driver_date_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(UserSystemInformation, precise_frame_rate_)
-      + sizeof(UserSystemInformation::precise_frame_rate_)
+      PROTOBUF_FIELD_OFFSET(UserSystemInformation, screen_refresh_rate_)
+      + sizeof(UserSystemInformation::screen_refresh_rate_)
       - PROTOBUF_FIELD_OFFSET(UserSystemInformation, dx_vendorid_)>(
           reinterpret_cast<char*>(&dx_vendorid_),
           reinterpret_cast<char*>(&other->dx_vendorid_));

@@ -7274,6 +7274,7 @@ class UserSystemInformation PROTOBUF_FINAL :
     kScreenWidthFieldNumber = 18,
     kScreenHeightFieldNumber = 19,
     kPreciseFrameRateFieldNumber = 20,
+    kScreenRefreshRateFieldNumber = 21,
   };
   // optional string manufacturer = 1;
   bool has_manufacturer() const;
@@ -7592,6 +7593,19 @@ class UserSystemInformation PROTOBUF_FINAL :
   void _internal_set_precise_frame_rate(bool value);
   public:
 
+  // optional uint32 screen_refresh_rate = 21;
+  bool has_screen_refresh_rate() const;
+  private:
+  bool _internal_has_screen_refresh_rate() const;
+  public:
+  void clear_screen_refresh_rate();
+  ::PROTOBUF_NAMESPACE_ID::uint32 screen_refresh_rate() const;
+  void set_screen_refresh_rate(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::uint32 _internal_screen_refresh_rate() const;
+  void _internal_set_screen_refresh_rate(::PROTOBUF_NAMESPACE_ID::uint32 value);
+  public:
+
   // @@protoc_insertion_point(class_scope:UserSystemInformation)
  private:
   class _Internal;
@@ -7620,6 +7634,7 @@ class UserSystemInformation PROTOBUF_FINAL :
   ::PROTOBUF_NAMESPACE_ID::uint32 screen_width_;
   ::PROTOBUF_NAMESPACE_ID::uint32 screen_height_;
   bool precise_frame_rate_;
+  ::PROTOBUF_NAMESPACE_ID::uint32 screen_refresh_rate_;
   friend struct ::TableStruct_steammessages_5fbase_2eproto;
 };
 // -------------------------------------------------------------------
@@ -17666,6 +17681,34 @@ inline void UserSystemInformation::_internal_set_precise_frame_rate(bool value) 
 inline void UserSystemInformation::set_precise_frame_rate(bool value) {
   _internal_set_precise_frame_rate(value);
   // @@protoc_insertion_point(field_set:UserSystemInformation.precise_frame_rate)
+}
+
+// optional uint32 screen_refresh_rate = 21;
+inline bool UserSystemInformation::_internal_has_screen_refresh_rate() const {
+  bool value = (_has_bits_[0] & 0x00080000u) != 0;
+  return value;
+}
+inline bool UserSystemInformation::has_screen_refresh_rate() const {
+  return _internal_has_screen_refresh_rate();
+}
+inline void UserSystemInformation::clear_screen_refresh_rate() {
+  screen_refresh_rate_ = 0u;
+  _has_bits_[0] &= ~0x00080000u;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 UserSystemInformation::_internal_screen_refresh_rate() const {
+  return screen_refresh_rate_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::uint32 UserSystemInformation::screen_refresh_rate() const {
+  // @@protoc_insertion_point(field_get:UserSystemInformation.screen_refresh_rate)
+  return _internal_screen_refresh_rate();
+}
+inline void UserSystemInformation::_internal_set_screen_refresh_rate(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  _has_bits_[0] |= 0x00080000u;
+  screen_refresh_rate_ = value;
+}
+inline void UserSystemInformation::set_screen_refresh_rate(::PROTOBUF_NAMESPACE_ID::uint32 value) {
+  _internal_set_screen_refresh_rate(value);
+  // @@protoc_insertion_point(field_set:UserSystemInformation.screen_refresh_rate)
 }
 
 // -------------------------------------------------------------------

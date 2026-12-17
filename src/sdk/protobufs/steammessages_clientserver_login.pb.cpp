@@ -173,6 +173,7 @@ constexpr CMsgClientLogonResponse::CMsgClientLogonResponse(
   , count_disconnects_to_migrate_(0)
   , ogs_data_report_time_window_(0)
   , client_instance_id_(PROTOBUF_ULONGLONG(0))
+  , login_credential_type_(0)
   , token_id_(PROTOBUF_ULONGLONG(0))
   , family_group_id_(PROTOBUF_ULONGLONG(0))
   , eresult_(2){}
@@ -500,7 +501,8 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_steammessages_5fclientserver_5
   PROTOBUF_FIELD_OFFSET(::CMsgClientLogonResponse, agreement_session_url_),
   PROTOBUF_FIELD_OFFSET(::CMsgClientLogonResponse, token_id_),
   PROTOBUF_FIELD_OFFSET(::CMsgClientLogonResponse, family_group_id_),
-  26,
+  PROTOBUF_FIELD_OFFSET(::CMsgClientLogonResponse, login_credential_type_),
+  27,
   9,
   10,
   11,
@@ -525,8 +527,9 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_steammessages_5fclientserver_5
   23,
   19,
   7,
-  24,
   25,
+  26,
+  24,
   PROTOBUF_FIELD_OFFSET(::CMsgClientRequestWebAPIAuthenticateUserNonce, _has_bits_),
   PROTOBUF_FIELD_OFFSET(::CMsgClientRequestWebAPIAuthenticateUserNonce, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -618,16 +621,16 @@ static const ::PROTOBUF_NAMESPACE_ID::internal::MigrationSchema schemas[] PROTOB
   { 23, 33, sizeof(::CMsgClientSecret)},
   { 38, 44, sizeof(::CMsgClientHello)},
   { 45, 105, sizeof(::CMsgClientLogon)},
-  { 160, 192, sizeof(::CMsgClientLogonResponse)},
-  { 219, 225, sizeof(::CMsgClientRequestWebAPIAuthenticateUserNonce)},
-  { 226, 234, sizeof(::CMsgClientRequestWebAPIAuthenticateUserNonceResponse)},
-  { 237, -1, sizeof(::CMsgClientLogOff)},
-  { 242, 248, sizeof(::CMsgClientLoggedOff)},
-  { 249, 256, sizeof(::CMsgClientNewLoginKey)},
-  { 258, 264, sizeof(::CMsgClientNewLoginKeyAccepted)},
-  { 265, 279, sizeof(::CMsgClientAccountInfo)},
-  { 288, 294, sizeof(::CMsgClientChallengeRequest)},
-  { 295, 301, sizeof(::CMsgClientChallengeResponse)},
+  { 160, 193, sizeof(::CMsgClientLogonResponse)},
+  { 221, 227, sizeof(::CMsgClientRequestWebAPIAuthenticateUserNonce)},
+  { 228, 236, sizeof(::CMsgClientRequestWebAPIAuthenticateUserNonceResponse)},
+  { 239, -1, sizeof(::CMsgClientLogOff)},
+  { 244, 250, sizeof(::CMsgClientLoggedOff)},
+  { 251, 258, sizeof(::CMsgClientNewLoginKey)},
+  { 260, 266, sizeof(::CMsgClientNewLoginKeyAccepted)},
+  { 267, 281, sizeof(::CMsgClientAccountInfo)},
+  { 290, 296, sizeof(::CMsgClientChallengeRequest)},
+  { 297, 303, sizeof(::CMsgClientChallengeResponse)},
 };
 
 static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] = {
@@ -700,7 +703,7 @@ const char descriptor_table_protodef_steammessages_5fclientserver_5flogin_2eprot
   "\001(\0132\021.CMsgClientSecret\022\"\n\032disable_partne"
   "r_autogrants\030j \001(\010\022\024\n\014access_token\030l \001(\t"
   "\022\024\n\014is_chrome_os\030m \001(\010\022\032\n\022gaming_device_"
-  "type\030o \001(\r\"\237\006\n\027CMsgClientLogonResponse\022\022"
+  "type\030o \001(\r\"\276\006\n\027CMsgClientLogonResponse\022\022"
   "\n\007eresult\030\001 \001(\005:\0012\022,\n$legacy_out_of_game"
   "_heartbeat_seconds\030\002 \001(\005\022\031\n\021heartbeat_se"
   "conds\030\003 \001(\005\022\034\n\024deprecated_public_ip\030\004 \001("
@@ -720,33 +723,34 @@ const char descriptor_table_protodef_steammessages_5fclientserver_5flogin_2eprot
   "lient_instance_id\030\033 \001(\004\022!\n\031force_client_"
   "update_check\030\034 \001(\010\022\035\n\025agreement_session_"
   "url\030\035 \001(\t\022\020\n\010token_id\030\036 \001(\004\022\027\n\017family_gr"
-  "oup_id\030\037 \001(\004\"F\n,CMsgClientRequestWebAPIA"
-  "uthenticateUserNonce\022\026\n\ntoken_type\030\001 \001(\005"
-  ":\002-1\"\212\001\n4CMsgClientRequestWebAPIAuthenti"
-  "cateUserNonceResponse\022\022\n\007eresult\030\001 \001(\005:\001"
-  "2\022&\n\036webapi_authenticate_user_nonce\030\013 \001("
-  "\t\022\026\n\ntoken_type\030\003 \001(\005:\002-1\"\022\n\020CMsgClientL"
-  "ogOff\")\n\023CMsgClientLoggedOff\022\022\n\007eresult\030"
-  "\001 \001(\005:\0012\"=\n\025CMsgClientNewLoginKey\022\021\n\tuni"
-  "que_id\030\001 \001(\r\022\021\n\tlogin_key\030\002 \001(\t\"2\n\035CMsgC"
-  "lientNewLoginKeyAccepted\022\021\n\tunique_id\030\001 "
-  "\001(\r\"\233\002\n\025CMsgClientAccountInfo\022\024\n\014persona"
-  "_name\030\001 \001(\t\022\022\n\nip_country\030\002 \001(\t\022\036\n\026count"
-  "_authed_computers\030\005 \001(\005\022\025\n\raccount_flags"
-  "\030\007 \001(\r\022+\n#steamguard_machine_name_user_c"
-  "hosen\030\017 \001(\t\022\031\n\021is_phone_verified\030\020 \001(\010\022\030"
-  "\n\020two_factor_state\030\021 \001(\r\022\034\n\024is_phone_ide"
-  "ntifying\030\022 \001(\010\022!\n\031is_phone_needing_rever"
-  "ify\030\023 \001(\010\"-\n\032CMsgClientChallengeRequest\022"
-  "\017\n\007steamid\030\001 \001(\006\"0\n\033CMsgClientChallengeR"
-  "esponse\022\021\n\tchallenge\030\001 \001(\006"
+  "oup_id\030\037 \001(\004\022\035\n\025login_credential_type\030  "
+  "\001(\005\"F\n,CMsgClientRequestWebAPIAuthentica"
+  "teUserNonce\022\026\n\ntoken_type\030\001 \001(\005:\002-1\"\212\001\n4"
+  "CMsgClientRequestWebAPIAuthenticateUserN"
+  "onceResponse\022\022\n\007eresult\030\001 \001(\005:\0012\022&\n\036weba"
+  "pi_authenticate_user_nonce\030\013 \001(\t\022\026\n\ntoke"
+  "n_type\030\003 \001(\005:\002-1\"\022\n\020CMsgClientLogOff\")\n\023"
+  "CMsgClientLoggedOff\022\022\n\007eresult\030\001 \001(\005:\0012\""
+  "=\n\025CMsgClientNewLoginKey\022\021\n\tunique_id\030\001 "
+  "\001(\r\022\021\n\tlogin_key\030\002 \001(\t\"2\n\035CMsgClientNewL"
+  "oginKeyAccepted\022\021\n\tunique_id\030\001 \001(\r\"\233\002\n\025C"
+  "MsgClientAccountInfo\022\024\n\014persona_name\030\001 \001"
+  "(\t\022\022\n\nip_country\030\002 \001(\t\022\036\n\026count_authed_c"
+  "omputers\030\005 \001(\005\022\025\n\raccount_flags\030\007 \001(\r\022+\n"
+  "#steamguard_machine_name_user_chosen\030\017 \001"
+  "(\t\022\031\n\021is_phone_verified\030\020 \001(\010\022\030\n\020two_fac"
+  "tor_state\030\021 \001(\r\022\034\n\024is_phone_identifying\030"
+  "\022 \001(\010\022!\n\031is_phone_needing_reverify\030\023 \001(\010"
+  "\"-\n\032CMsgClientChallengeRequest\022\017\n\007steami"
+  "d\030\001 \001(\006\"0\n\033CMsgClientChallengeResponse\022\021"
+  "\n\tchallenge\030\001 \001(\006"
   ;
 static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_steammessages_5fclientserver_5flogin_2eproto_deps[1] = {
   &::descriptor_table_steammessages_5fbase_2eproto,
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_steammessages_5fclientserver_5flogin_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_steammessages_5fclientserver_5flogin_2eproto = {
-  false, false, 3586, descriptor_table_protodef_steammessages_5fclientserver_5flogin_2eproto, "steammessages_clientserver_login.proto", 
+  false, false, 3617, descriptor_table_protodef_steammessages_5fclientserver_5flogin_2eproto, "steammessages_clientserver_login.proto", 
   &descriptor_table_steammessages_5fclientserver_5flogin_2eproto_once, descriptor_table_steammessages_5fclientserver_5flogin_2eproto_deps, 1, 16,
   schemas, file_default_instances, TableStruct_steammessages_5fclientserver_5flogin_2eproto::offsets,
   file_level_metadata_steammessages_5fclientserver_5flogin_2eproto, file_level_enum_descriptors_steammessages_5fclientserver_5flogin_2eproto, file_level_service_descriptors_steammessages_5fclientserver_5flogin_2eproto,
@@ -4116,7 +4120,7 @@ class CMsgClientLogonResponse::_Internal {
  public:
   using HasBits = decltype(std::declval<CMsgClientLogonResponse>()._has_bits_);
   static void set_has_eresult(HasBits* has_bits) {
-    (*has_bits)[0] |= 67108864u;
+    (*has_bits)[0] |= 134217728u;
   }
   static void set_has_legacy_out_of_game_heartbeat_seconds(HasBits* has_bits) {
     (*has_bits)[0] |= 512u;
@@ -4192,10 +4196,13 @@ class CMsgClientLogonResponse::_Internal {
     (*has_bits)[0] |= 128u;
   }
   static void set_has_token_id(HasBits* has_bits) {
-    (*has_bits)[0] |= 16777216u;
+    (*has_bits)[0] |= 33554432u;
   }
   static void set_has_family_group_id(HasBits* has_bits) {
-    (*has_bits)[0] |= 33554432u;
+    (*has_bits)[0] |= 67108864u;
+  }
+  static void set_has_login_credential_type(HasBits* has_bits) {
+    (*has_bits)[0] |= 16777216u;
   }
 };
 
@@ -4360,10 +4367,10 @@ void CMsgClientLogonResponse::Clear() {
         reinterpret_cast<char*>(&client_instance_id_) -
         reinterpret_cast<char*>(&cell_id_ping_threshold_)) + sizeof(client_instance_id_));
   }
-  if (cached_has_bits & 0x07000000u) {
-    ::memset(&token_id_, 0, static_cast<size_t>(
+  if (cached_has_bits & 0x0f000000u) {
+    ::memset(&login_credential_type_, 0, static_cast<size_t>(
         reinterpret_cast<char*>(&family_group_id_) -
-        reinterpret_cast<char*>(&token_id_)) + sizeof(family_group_id_));
+        reinterpret_cast<char*>(&login_credential_type_)) + sizeof(family_group_id_));
     eresult_ = 2;
   }
   _has_bits_.Clear();
@@ -4608,6 +4615,14 @@ const char* CMsgClientLogonResponse::_InternalParse(const char* ptr, ::PROTOBUF_
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
+      // optional int32 login_credential_type = 32;
+      case 32:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 0)) {
+          _Internal::set_has_login_credential_type(&has_bits);
+          login_credential_type_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
       default: {
       handle_unusual:
         if ((tag & 7) == 4 || tag == 0) {
@@ -4639,7 +4654,7 @@ failure:
 
   cached_has_bits = _has_bits_[0];
   // optional int32 eresult = 1 [default = 2];
-  if (cached_has_bits & 0x04000000u) {
+  if (cached_has_bits & 0x08000000u) {
     target = stream->EnsureSpace(target);
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteInt32ToArray(1, this->_internal_eresult(), target);
   }
@@ -4811,15 +4826,21 @@ failure:
   }
 
   // optional uint64 token_id = 30;
-  if (cached_has_bits & 0x01000000u) {
+  if (cached_has_bits & 0x02000000u) {
     target = stream->EnsureSpace(target);
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(30, this->_internal_token_id(), target);
   }
 
   // optional uint64 family_group_id = 31;
-  if (cached_has_bits & 0x02000000u) {
+  if (cached_has_bits & 0x04000000u) {
     target = stream->EnsureSpace(target);
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt64ToArray(31, this->_internal_family_group_id(), target);
+  }
+
+  // optional int32 login_credential_type = 32;
+  if (cached_has_bits & 0x01000000u) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteInt32ToArray(32, this->_internal_login_credential_type(), target);
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -5005,23 +5026,30 @@ size_t CMsgClientLogonResponse::ByteSizeLong() const {
     }
 
   }
-  if (cached_has_bits & 0x07000000u) {
-    // optional uint64 token_id = 30;
+  if (cached_has_bits & 0x0f000000u) {
+    // optional int32 login_credential_type = 32;
     if (cached_has_bits & 0x01000000u) {
+      total_size += 2 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
+          this->_internal_login_credential_type());
+    }
+
+    // optional uint64 token_id = 30;
+    if (cached_has_bits & 0x02000000u) {
       total_size += 2 +
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
           this->_internal_token_id());
     }
 
     // optional uint64 family_group_id = 31;
-    if (cached_has_bits & 0x02000000u) {
+    if (cached_has_bits & 0x04000000u) {
       total_size += 2 +
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt64Size(
           this->_internal_family_group_id());
     }
 
     // optional int32 eresult = 1 [default = 2];
-    if (cached_has_bits & 0x04000000u) {
+    if (cached_has_bits & 0x08000000u) {
       total_size += 1 +
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
           this->_internal_eresult());
@@ -5140,14 +5168,17 @@ void CMsgClientLogonResponse::MergeFrom(const CMsgClientLogonResponse& from) {
     }
     _has_bits_[0] |= cached_has_bits;
   }
-  if (cached_has_bits & 0x07000000u) {
+  if (cached_has_bits & 0x0f000000u) {
     if (cached_has_bits & 0x01000000u) {
-      token_id_ = from.token_id_;
+      login_credential_type_ = from.login_credential_type_;
     }
     if (cached_has_bits & 0x02000000u) {
-      family_group_id_ = from.family_group_id_;
+      token_id_ = from.token_id_;
     }
     if (cached_has_bits & 0x04000000u) {
+      family_group_id_ = from.family_group_id_;
+    }
+    if (cached_has_bits & 0x08000000u) {
       eresult_ = from.eresult_;
     }
     _has_bits_[0] |= cached_has_bits;

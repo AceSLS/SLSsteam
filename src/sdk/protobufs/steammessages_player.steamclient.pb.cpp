@@ -193,6 +193,7 @@ constexpr CPlayer_GetOwnedGames_Request::CPlayer_GetOwnedGames_Request(
   , include_free_sub_(false)
   , include_extended_appinfo_(false)
   , include_family_licenses_(false)
+  , include_all_free_games_(false)
   , skip_unvetted_apps_(true){}
 struct CPlayer_GetOwnedGames_RequestDefaultTypeInternal {
   constexpr CPlayer_GetOwnedGames_RequestDefaultTypeInternal()
@@ -2129,6 +2130,106 @@ struct CPlayer_RecordDisconnectedPlaytime_ResponseDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT CPlayer_RecordDisconnectedPlaytime_ResponseDefaultTypeInternal _CPlayer_RecordDisconnectedPlaytime_Response_default_instance_;
+constexpr CPlayer_GetMiniprofileData_Request::CPlayer_GetMiniprofileData_Request(
+  ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
+  : language_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string)
+  , steamid_(PROTOBUF_ULONGLONG(0))
+  , appid_(0u){}
+struct CPlayer_GetMiniprofileData_RequestDefaultTypeInternal {
+  constexpr CPlayer_GetMiniprofileData_RequestDefaultTypeInternal()
+    : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
+  ~CPlayer_GetMiniprofileData_RequestDefaultTypeInternal() {}
+  union {
+    CPlayer_GetMiniprofileData_Request _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT CPlayer_GetMiniprofileData_RequestDefaultTypeInternal _CPlayer_GetMiniprofileData_Request_default_instance_;
+constexpr CPlayer_GetMiniprofileData_Response_FavoriteBadge::CPlayer_GetMiniprofileData_Response_FavoriteBadge(
+  ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
+  : name_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string)
+  , icon_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string)
+  , game_name_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string)
+  , badgeid_(0u)
+  , appid_(0u)
+  , border_color_(0u)
+  , level_(0u)
+  , xp_(0u)
+  , completion_time_(0u){}
+struct CPlayer_GetMiniprofileData_Response_FavoriteBadgeDefaultTypeInternal {
+  constexpr CPlayer_GetMiniprofileData_Response_FavoriteBadgeDefaultTypeInternal()
+    : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
+  ~CPlayer_GetMiniprofileData_Response_FavoriteBadgeDefaultTypeInternal() {}
+  union {
+    CPlayer_GetMiniprofileData_Response_FavoriteBadge _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT CPlayer_GetMiniprofileData_Response_FavoriteBadgeDefaultTypeInternal _CPlayer_GetMiniprofileData_Response_FavoriteBadge_default_instance_;
+constexpr CPlayer_GetMiniprofileData_Response_Playtime::CPlayer_GetMiniprofileData_Response_Playtime(
+  ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
+  : playtime_2weeks_(0)
+  , playtime_forever_(0){}
+struct CPlayer_GetMiniprofileData_Response_PlaytimeDefaultTypeInternal {
+  constexpr CPlayer_GetMiniprofileData_Response_PlaytimeDefaultTypeInternal()
+    : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
+  ~CPlayer_GetMiniprofileData_Response_PlaytimeDefaultTypeInternal() {}
+  union {
+    CPlayer_GetMiniprofileData_Response_Playtime _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT CPlayer_GetMiniprofileData_Response_PlaytimeDefaultTypeInternal _CPlayer_GetMiniprofileData_Response_Playtime_default_instance_;
+constexpr CPlayer_GetMiniprofileData_Response_RichPresenceKey::CPlayer_GetMiniprofileData_Response_RichPresenceKey(
+  ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
+  : key_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string)
+  , value_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string){}
+struct CPlayer_GetMiniprofileData_Response_RichPresenceKeyDefaultTypeInternal {
+  constexpr CPlayer_GetMiniprofileData_Response_RichPresenceKeyDefaultTypeInternal()
+    : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
+  ~CPlayer_GetMiniprofileData_Response_RichPresenceKeyDefaultTypeInternal() {}
+  union {
+    CPlayer_GetMiniprofileData_Response_RichPresenceKey _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT CPlayer_GetMiniprofileData_Response_RichPresenceKeyDefaultTypeInternal _CPlayer_GetMiniprofileData_Response_RichPresenceKey_default_instance_;
+constexpr CPlayer_GetMiniprofileData_Response_InGame::CPlayer_GetMiniprofileData_Response_InGame(
+  ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
+  : rich_presence_()
+  , name_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string)
+  , device_name_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string)
+  , is_non_steam_(false)
+  , appid_(0u)
+  , os_type_(0)
+  , gaming_device_type_(0){}
+struct CPlayer_GetMiniprofileData_Response_InGameDefaultTypeInternal {
+  constexpr CPlayer_GetMiniprofileData_Response_InGameDefaultTypeInternal()
+    : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
+  ~CPlayer_GetMiniprofileData_Response_InGameDefaultTypeInternal() {}
+  union {
+    CPlayer_GetMiniprofileData_Response_InGame _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT CPlayer_GetMiniprofileData_Response_InGameDefaultTypeInternal _CPlayer_GetMiniprofileData_Response_InGame_default_instance_;
+constexpr CPlayer_GetMiniprofileData_Response::CPlayer_GetMiniprofileData_Response(
+  ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
+  : persona_name_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string)
+  , avatar_hash_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string)
+  , nickname_(&::PROTOBUF_NAMESPACE_ID::internal::fixed_address_empty_string)
+  , favorite_badge_(nullptr)
+  , playtime_(nullptr)
+  , in_game_(nullptr)
+  , mini_profile_background_(nullptr)
+  , avatar_frame_(nullptr)
+  , animated_avatar_(nullptr)
+  , level_(0u)
+  , golden_profile_appid_(0u){}
+struct CPlayer_GetMiniprofileData_ResponseDefaultTypeInternal {
+  constexpr CPlayer_GetMiniprofileData_ResponseDefaultTypeInternal()
+    : _instance(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized{}) {}
+  ~CPlayer_GetMiniprofileData_ResponseDefaultTypeInternal() {}
+  union {
+    CPlayer_GetMiniprofileData_Response _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT CPlayer_GetMiniprofileData_ResponseDefaultTypeInternal _CPlayer_GetMiniprofileData_Response_default_instance_;
 constexpr CPlayer_LastPlayedTimes_Notification::CPlayer_LastPlayedTimes_Notification(
   ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized)
   : games_(){}
@@ -2234,7 +2335,7 @@ struct CPlayer_PrivacySettingsChanged_NotificationDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT CPlayer_PrivacySettingsChanged_NotificationDefaultTypeInternal _CPlayer_PrivacySettingsChanged_Notification_default_instance_;
-static ::PROTOBUF_NAMESPACE_ID::Metadata file_level_metadata_steammessages_5fplayer_2esteamclient_2eproto[159];
+static ::PROTOBUF_NAMESPACE_ID::Metadata file_level_metadata_steammessages_5fplayer_2esteamclient_2eproto[165];
 static const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* file_level_enum_descriptors_steammessages_5fplayer_2esteamclient_2eproto[5];
 static constexpr ::PROTOBUF_NAMESPACE_ID::ServiceDescriptor const** file_level_service_descriptors_steammessages_5fplayer_2esteamclient_2eproto = nullptr;
 
@@ -2396,15 +2497,17 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_steammessages_5fplayer_2esteam
   PROTOBUF_FIELD_OFFSET(::CPlayer_GetOwnedGames_Request, language_),
   PROTOBUF_FIELD_OFFSET(::CPlayer_GetOwnedGames_Request, include_extended_appinfo_),
   PROTOBUF_FIELD_OFFSET(::CPlayer_GetOwnedGames_Request, include_family_licenses_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetOwnedGames_Request, include_all_free_games_),
   1,
   2,
   3,
   ~0u,
   4,
-  7,
+  8,
   0,
   5,
   6,
+  7,
   PROTOBUF_FIELD_OFFSET(::CPlayer_GetOwnedGames_Response_Game, _has_bits_),
   PROTOBUF_FIELD_OFFSET(::CPlayer_GetOwnedGames_Response_Game, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -3837,6 +3940,104 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_steammessages_5fplayer_2esteam
   ~0u,  // no _extensions_
   ~0u,  // no _oneof_case_
   ~0u,  // no _weak_field_map_
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Request, _has_bits_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Request, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Request, steamid_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Request, appid_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Request, language_),
+  1,
+  2,
+  0,
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_FavoriteBadge, _has_bits_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_FavoriteBadge, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_FavoriteBadge, badgeid_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_FavoriteBadge, appid_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_FavoriteBadge, border_color_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_FavoriteBadge, level_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_FavoriteBadge, xp_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_FavoriteBadge, name_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_FavoriteBadge, icon_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_FavoriteBadge, game_name_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_FavoriteBadge, completion_time_),
+  3,
+  4,
+  5,
+  6,
+  7,
+  0,
+  1,
+  2,
+  8,
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_Playtime, _has_bits_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_Playtime, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_Playtime, playtime_2weeks_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_Playtime, playtime_forever_),
+  0,
+  1,
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_RichPresenceKey, _has_bits_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_RichPresenceKey, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_RichPresenceKey, key_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_RichPresenceKey, value_),
+  0,
+  1,
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_InGame, _has_bits_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_InGame, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_InGame, is_non_steam_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_InGame, name_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_InGame, appid_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_InGame, rich_presence_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_InGame, os_type_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_InGame, gaming_device_type_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response_InGame, device_name_),
+  2,
+  0,
+  3,
+  ~0u,
+  4,
+  5,
+  1,
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response, _has_bits_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response, level_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response, persona_name_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response, avatar_hash_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response, nickname_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response, favorite_badge_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response, playtime_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response, in_game_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response, mini_profile_background_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response, avatar_frame_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response, animated_avatar_),
+  PROTOBUF_FIELD_OFFSET(::CPlayer_GetMiniprofileData_Response, golden_profile_appid_),
+  9,
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  10,
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::CPlayer_LastPlayedTimes_Notification, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -3921,154 +4122,160 @@ static const ::PROTOBUF_NAMESPACE_ID::internal::MigrationSchema schemas[] PROTOB
   { 123, -1, sizeof(::CPlayer_GetMutualFriendsForIncomingInvites_Request)},
   { 128, 135, sizeof(::CPlayer_IncomingInviteMutualFriendList)},
   { 137, -1, sizeof(::CPlayer_GetMutualFriendsForIncomingInvites_Response)},
-  { 143, 157, sizeof(::CPlayer_GetOwnedGames_Request)},
-  { 166, 191, sizeof(::CPlayer_GetOwnedGames_Response_Game)},
-  { 211, 218, sizeof(::CPlayer_GetOwnedGames_Response)},
-  { 220, 227, sizeof(::CPlayer_GetPlayNext_Request)},
-  { 229, 236, sizeof(::CPlayer_GetPlayNext_Response)},
-  { 238, 245, sizeof(::CPlayer_GetFriendsGameplayInfo_Request)},
-  { 247, 255, sizeof(::CPlayer_GetFriendsGameplayInfo_Response_FriendsGameplayInfo)},
-  { 258, 268, sizeof(::CPlayer_GetFriendsGameplayInfo_Response_OwnGameplayInfo)},
-  { 273, 284, sizeof(::CPlayer_GetFriendsGameplayInfo_Response)},
-  { 290, 296, sizeof(::CPlayer_GetGameBadgeLevels_Request)},
-  { 297, 305, sizeof(::CPlayer_GetGameBadgeLevels_Response_Badge)},
-  { 308, 315, sizeof(::CPlayer_GetGameBadgeLevels_Response)},
-  { 317, 324, sizeof(::CPlayer_GetProfileBackground_Request)},
-  { 326, 333, sizeof(::ProfileItem_ProfileColor)},
-  { 335, 356, sizeof(::ProfileItem)},
-  { 372, 378, sizeof(::CPlayer_GetProfileBackground_Response)},
-  { 379, 385, sizeof(::CPlayer_SetProfileBackground_Request)},
-  { 386, -1, sizeof(::CPlayer_SetProfileBackground_Response)},
-  { 391, 398, sizeof(::CPlayer_GetMiniProfileBackground_Request)},
-  { 400, 406, sizeof(::CPlayer_GetMiniProfileBackground_Response)},
-  { 407, 413, sizeof(::CPlayer_SetMiniProfileBackground_Request)},
-  { 414, -1, sizeof(::CPlayer_SetMiniProfileBackground_Response)},
-  { 419, 426, sizeof(::CPlayer_GetAvatarFrame_Request)},
-  { 428, 434, sizeof(::CPlayer_GetAvatarFrame_Response)},
-  { 435, 441, sizeof(::CPlayer_SetAvatarFrame_Request)},
-  { 442, -1, sizeof(::CPlayer_SetAvatarFrame_Response)},
-  { 447, 454, sizeof(::CPlayer_GetAnimatedAvatar_Request)},
-  { 456, 462, sizeof(::CPlayer_GetAnimatedAvatar_Response)},
-  { 463, 469, sizeof(::CPlayer_SetAnimatedAvatar_Request)},
-  { 470, -1, sizeof(::CPlayer_SetAnimatedAvatar_Response)},
-  { 475, 482, sizeof(::CPlayer_GetSteamDeckKeyboardSkin_Request)},
-  { 484, 490, sizeof(::CPlayer_GetSteamDeckKeyboardSkin_Response)},
-  { 491, 497, sizeof(::CPlayer_SetSteamDeckKeyboardSkin_Request)},
-  { 498, -1, sizeof(::CPlayer_SetSteamDeckKeyboardSkin_Response)},
-  { 503, 510, sizeof(::CPlayer_GetProfileItemsOwned_Request)},
-  { 512, -1, sizeof(::CPlayer_GetProfileItemsOwned_Response)},
-  { 524, 531, sizeof(::CPlayer_GetProfileItemsEquipped_Request)},
-  { 533, 544, sizeof(::CPlayer_GetProfileItemsEquipped_Response)},
-  { 550, 557, sizeof(::CPlayer_SetEquippedProfileItemFlags_Request)},
-  { 559, -1, sizeof(::CPlayer_SetEquippedProfileItemFlags_Response)},
-  { 564, -1, sizeof(::CPlayer_GetEmoticonList_Request)},
-  { 569, 580, sizeof(::CPlayer_GetEmoticonList_Response_Emoticon)},
-  { 586, -1, sizeof(::CPlayer_GetEmoticonList_Response)},
-  { 592, 599, sizeof(::CPlayer_GetCommunityBadgeProgress_Request)},
-  { 601, 608, sizeof(::CPlayer_GetCommunityBadgeProgress_Response_Quest)},
-  { 610, -1, sizeof(::CPlayer_GetCommunityBadgeProgress_Response)},
-  { 616, 625, sizeof(::CPlayer_GetTopAchievementsForGames_Request)},
-  { 629, 642, sizeof(::CPlayer_GetTopAchievementsForGames_Response_Achievement)},
-  { 650, 658, sizeof(::CPlayer_GetTopAchievementsForGames_Response_Game)},
-  { 661, -1, sizeof(::CPlayer_GetTopAchievementsForGames_Response)},
-  { 667, 676, sizeof(::CPlayer_GetAchievementsProgress_Request)},
-  { 680, 697, sizeof(::CPlayer_GetAchievementsProgress_Response_AchievementProgress)},
-  { 709, -1, sizeof(::CPlayer_GetAchievementsProgress_Response)},
-  { 715, 723, sizeof(::CPlayer_GetGameAchievements_Request)},
-  { 726, 746, sizeof(::CPlayer_GetGameAchievements_Response_Achievement)},
-  { 761, 775, sizeof(::CPlayer_GetGameAchievements_Response_Group)},
-  { 784, 793, sizeof(::CPlayer_GetGameAchievements_Response)},
-  { 797, 804, sizeof(::CPlayer_GetUserAchievements_Request)},
-  { 806, 816, sizeof(::CPlayer_GetUserAchievements_Response_Achievement)},
-  { 821, 831, sizeof(::CPlayer_GetUserAchievements_Response_Group)},
-  { 836, 845, sizeof(::CPlayer_GetUserAchievements_Response)},
-  { 849, 855, sizeof(::CPlayer_GetGlobalAchievementPercentages_Request)},
-  { 856, 863, sizeof(::CPlayer_GetGlobalAchievementPercentages_Response_Achievement)},
-  { 865, 872, sizeof(::CPlayer_GetGlobalAchievementPercentages_Response_Group)},
-  { 874, -1, sizeof(::CPlayer_GetGlobalAchievementPercentages_Response)},
-  { 881, 892, sizeof(::CPlayer_GetUserStats_Request)},
-  { 898, 905, sizeof(::CPlayer_GetUserStats_Response_Unlock_Time)},
-  { 907, 915, sizeof(::CPlayer_GetUserStats_Response_Stats)},
-  { 918, 928, sizeof(::CPlayer_GetUserStats_Response)},
-  { 933, 939, sizeof(::CPlayer_GetFavoriteBadge_Request)},
-  { 940, 952, sizeof(::CPlayer_GetFavoriteBadge_Response)},
-  { 959, 966, sizeof(::CPlayer_SetFavoriteBadge_Request)},
-  { 968, -1, sizeof(::CPlayer_SetFavoriteBadge_Response)},
-  { 973, 981, sizeof(::CPlayer_GetProfileCustomization_Request)},
-  { 984, 1003, sizeof(::ProfileCustomizationSlot)},
-  { 1017, 1029, sizeof(::ProfileCustomization)},
-  { 1036, 1043, sizeof(::ProfileTheme)},
-  { 1045, 1051, sizeof(::ProfilePreferences)},
-  { 1052, 1060, sizeof(::CPlayer_GetProfileCustomization_Response_PurchasedCustomization)},
-  { 1063, 1073, sizeof(::CPlayer_GetProfileCustomization_Response)},
-  { 1078, 1084, sizeof(::CPlayer_GetPurchasedProfileCustomizations_Request)},
-  { 1085, 1092, sizeof(::CPlayer_GetPurchasedProfileCustomizations_Response_PurchasedCustomization)},
-  { 1094, -1, sizeof(::CPlayer_GetPurchasedProfileCustomizations_Response)},
-  { 1100, 1106, sizeof(::CPlayer_GetPurchasedAndUpgradedProfileCustomizations_Request)},
-  { 1107, 1114, sizeof(::CPlayer_GetPurchasedAndUpgradedProfileCustomizations_Response_PurchasedCustomization)},
-  { 1116, 1123, sizeof(::CPlayer_GetPurchasedAndUpgradedProfileCustomizations_Response_UpgradedCustomization)},
-  { 1125, -1, sizeof(::CPlayer_GetPurchasedAndUpgradedProfileCustomizations_Response)},
-  { 1132, -1, sizeof(::CPlayer_GetProfileThemesAvailable_Request)},
-  { 1137, -1, sizeof(::CPlayer_GetProfileThemesAvailable_Response)},
-  { 1143, 1149, sizeof(::CPlayer_SetProfileTheme_Request)},
-  { 1150, -1, sizeof(::CPlayer_SetProfileTheme_Response)},
-  { 1155, 1161, sizeof(::CPlayer_SetProfilePreferences_Request)},
-  { 1162, -1, sizeof(::CPlayer_SetProfilePreferences_Response)},
-  { 1167, 1174, sizeof(::CPlayer_PostStatusToFriends_Request)},
-  { 1176, -1, sizeof(::CPlayer_PostStatusToFriends_Response)},
-  { 1181, 1188, sizeof(::CPlayer_GetPostedStatus_Request)},
-  { 1190, 1200, sizeof(::CPlayer_GetPostedStatus_Response)},
-  { 1205, 1211, sizeof(::CPlayer_DeletePostedStatus_Request)},
-  { 1212, -1, sizeof(::CPlayer_DeletePostedStatus_Response)},
-  { 1217, 1223, sizeof(::CPlayer_GetLastPlayedTimes_Request)},
-  { 1224, 1247, sizeof(::CPlayer_GetLastPlayedTimes_Response_Game)},
-  { 1265, -1, sizeof(::CPlayer_GetLastPlayedTimes_Response)},
-  { 1271, -1, sizeof(::CPlayer_GetTimeSSAAccepted_Request)},
-  { 1276, 1284, sizeof(::CPlayer_GetTimeSSAAccepted_Response)},
-  { 1287, 1294, sizeof(::CPlayer_AcceptSSA_Request)},
-  { 1296, -1, sizeof(::CPlayer_AcceptSSA_Response)},
-  { 1301, -1, sizeof(::CPlayer_GetNicknameList_Request)},
-  { 1306, 1313, sizeof(::CPlayer_GetNicknameList_Response_PlayerNickname)},
-  { 1315, -1, sizeof(::CPlayer_GetNicknameList_Response)},
-  { 1321, -1, sizeof(::CPlayer_GetPerFriendPreferences_Request)},
-  { 1326, 1340, sizeof(::PerFriendPreferences)},
-  { 1349, -1, sizeof(::CPlayer_GetPerFriendPreferences_Response)},
-  { 1355, 1361, sizeof(::CPlayer_SetPerFriendPreferences_Request)},
-  { 1362, -1, sizeof(::CPlayer_SetPerFriendPreferences_Response)},
-  { 1367, 1373, sizeof(::CPlayer_AddFriend_Request)},
-  { 1374, 1382, sizeof(::CPlayer_AddFriend_Response)},
-  { 1385, 1391, sizeof(::CPlayer_RemoveFriend_Request)},
-  { 1392, 1398, sizeof(::CPlayer_RemoveFriend_Response)},
-  { 1399, 1406, sizeof(::CPlayer_IgnoreFriend_Request)},
-  { 1408, 1414, sizeof(::CPlayer_IgnoreFriend_Response)},
-  { 1415, -1, sizeof(::CPlayer_GetCommunityPreferences_Request)},
-  { 1420, 1430, sizeof(::CPlayer_CommunityPreferences)},
-  { 1435, 1442, sizeof(::CPlayer_GetCommunityPreferences_Response)},
-  { 1444, 1450, sizeof(::CPlayer_SetCommunityPreferences_Request)},
-  { 1451, -1, sizeof(::CPlayer_SetCommunityPreferences_Response)},
-  { 1456, -1, sizeof(::CPlayer_GetTextFilterWords_Request)},
-  { 1461, 1469, sizeof(::CPlayer_TextFilterWords)},
-  { 1472, 1478, sizeof(::CPlayer_GetTextFilterWords_Response)},
-  { 1479, 1485, sizeof(::CPlayer_GetNewSteamAnnouncementState_Request)},
-  { 1486, 1496, sizeof(::CPlayer_GetNewSteamAnnouncementState_Response)},
-  { 1501, 1508, sizeof(::CPlayer_UpdateSteamAnnouncementLastRead_Request)},
-  { 1510, -1, sizeof(::CPlayer_UpdateSteamAnnouncementLastRead_Response)},
-  { 1515, -1, sizeof(::CPlayer_GetPrivacySettings_Request)},
-  { 1520, 1531, sizeof(::CPrivacySettings)},
-  { 1537, 1543, sizeof(::CPlayer_GetPrivacySettings_Response)},
-  { 1544, 1550, sizeof(::CPlayer_GetDurationControl_Request)},
-  { 1551, 1564, sizeof(::CPlayer_GetDurationControl_Response)},
-  { 1572, 1582, sizeof(::CPlayer_RecordDisconnectedPlaytime_Request_PlayHistory)},
-  { 1587, -1, sizeof(::CPlayer_RecordDisconnectedPlaytime_Request)},
-  { 1593, -1, sizeof(::CPlayer_RecordDisconnectedPlaytime_Response)},
-  { 1598, -1, sizeof(::CPlayer_LastPlayedTimes_Notification)},
-  { 1604, 1612, sizeof(::CPlayer_FriendNicknameChanged_Notification)},
-  { 1615, 1621, sizeof(::CPlayer_FriendEquippedProfileItemsChanged_Notification)},
-  { 1622, 1632, sizeof(::CPlayer_NewSteamAnnouncementState_Notification)},
-  { 1637, 1644, sizeof(::CPlayer_CommunityPreferencesChanged_Notification)},
-  { 1646, 1652, sizeof(::CPlayer_TextFilterWordsChanged_Notification)},
-  { 1653, 1660, sizeof(::CPlayer_PerFriendPreferencesChanged_Notification)},
-  { 1662, 1668, sizeof(::CPlayer_PrivacySettingsChanged_Notification)},
+  { 143, 158, sizeof(::CPlayer_GetOwnedGames_Request)},
+  { 168, 193, sizeof(::CPlayer_GetOwnedGames_Response_Game)},
+  { 213, 220, sizeof(::CPlayer_GetOwnedGames_Response)},
+  { 222, 229, sizeof(::CPlayer_GetPlayNext_Request)},
+  { 231, 238, sizeof(::CPlayer_GetPlayNext_Response)},
+  { 240, 247, sizeof(::CPlayer_GetFriendsGameplayInfo_Request)},
+  { 249, 257, sizeof(::CPlayer_GetFriendsGameplayInfo_Response_FriendsGameplayInfo)},
+  { 260, 270, sizeof(::CPlayer_GetFriendsGameplayInfo_Response_OwnGameplayInfo)},
+  { 275, 286, sizeof(::CPlayer_GetFriendsGameplayInfo_Response)},
+  { 292, 298, sizeof(::CPlayer_GetGameBadgeLevels_Request)},
+  { 299, 307, sizeof(::CPlayer_GetGameBadgeLevels_Response_Badge)},
+  { 310, 317, sizeof(::CPlayer_GetGameBadgeLevels_Response)},
+  { 319, 326, sizeof(::CPlayer_GetProfileBackground_Request)},
+  { 328, 335, sizeof(::ProfileItem_ProfileColor)},
+  { 337, 358, sizeof(::ProfileItem)},
+  { 374, 380, sizeof(::CPlayer_GetProfileBackground_Response)},
+  { 381, 387, sizeof(::CPlayer_SetProfileBackground_Request)},
+  { 388, -1, sizeof(::CPlayer_SetProfileBackground_Response)},
+  { 393, 400, sizeof(::CPlayer_GetMiniProfileBackground_Request)},
+  { 402, 408, sizeof(::CPlayer_GetMiniProfileBackground_Response)},
+  { 409, 415, sizeof(::CPlayer_SetMiniProfileBackground_Request)},
+  { 416, -1, sizeof(::CPlayer_SetMiniProfileBackground_Response)},
+  { 421, 428, sizeof(::CPlayer_GetAvatarFrame_Request)},
+  { 430, 436, sizeof(::CPlayer_GetAvatarFrame_Response)},
+  { 437, 443, sizeof(::CPlayer_SetAvatarFrame_Request)},
+  { 444, -1, sizeof(::CPlayer_SetAvatarFrame_Response)},
+  { 449, 456, sizeof(::CPlayer_GetAnimatedAvatar_Request)},
+  { 458, 464, sizeof(::CPlayer_GetAnimatedAvatar_Response)},
+  { 465, 471, sizeof(::CPlayer_SetAnimatedAvatar_Request)},
+  { 472, -1, sizeof(::CPlayer_SetAnimatedAvatar_Response)},
+  { 477, 484, sizeof(::CPlayer_GetSteamDeckKeyboardSkin_Request)},
+  { 486, 492, sizeof(::CPlayer_GetSteamDeckKeyboardSkin_Response)},
+  { 493, 499, sizeof(::CPlayer_SetSteamDeckKeyboardSkin_Request)},
+  { 500, -1, sizeof(::CPlayer_SetSteamDeckKeyboardSkin_Response)},
+  { 505, 512, sizeof(::CPlayer_GetProfileItemsOwned_Request)},
+  { 514, -1, sizeof(::CPlayer_GetProfileItemsOwned_Response)},
+  { 526, 533, sizeof(::CPlayer_GetProfileItemsEquipped_Request)},
+  { 535, 546, sizeof(::CPlayer_GetProfileItemsEquipped_Response)},
+  { 552, 559, sizeof(::CPlayer_SetEquippedProfileItemFlags_Request)},
+  { 561, -1, sizeof(::CPlayer_SetEquippedProfileItemFlags_Response)},
+  { 566, -1, sizeof(::CPlayer_GetEmoticonList_Request)},
+  { 571, 582, sizeof(::CPlayer_GetEmoticonList_Response_Emoticon)},
+  { 588, -1, sizeof(::CPlayer_GetEmoticonList_Response)},
+  { 594, 601, sizeof(::CPlayer_GetCommunityBadgeProgress_Request)},
+  { 603, 610, sizeof(::CPlayer_GetCommunityBadgeProgress_Response_Quest)},
+  { 612, -1, sizeof(::CPlayer_GetCommunityBadgeProgress_Response)},
+  { 618, 627, sizeof(::CPlayer_GetTopAchievementsForGames_Request)},
+  { 631, 644, sizeof(::CPlayer_GetTopAchievementsForGames_Response_Achievement)},
+  { 652, 660, sizeof(::CPlayer_GetTopAchievementsForGames_Response_Game)},
+  { 663, -1, sizeof(::CPlayer_GetTopAchievementsForGames_Response)},
+  { 669, 678, sizeof(::CPlayer_GetAchievementsProgress_Request)},
+  { 682, 699, sizeof(::CPlayer_GetAchievementsProgress_Response_AchievementProgress)},
+  { 711, -1, sizeof(::CPlayer_GetAchievementsProgress_Response)},
+  { 717, 725, sizeof(::CPlayer_GetGameAchievements_Request)},
+  { 728, 748, sizeof(::CPlayer_GetGameAchievements_Response_Achievement)},
+  { 763, 777, sizeof(::CPlayer_GetGameAchievements_Response_Group)},
+  { 786, 795, sizeof(::CPlayer_GetGameAchievements_Response)},
+  { 799, 806, sizeof(::CPlayer_GetUserAchievements_Request)},
+  { 808, 818, sizeof(::CPlayer_GetUserAchievements_Response_Achievement)},
+  { 823, 833, sizeof(::CPlayer_GetUserAchievements_Response_Group)},
+  { 838, 847, sizeof(::CPlayer_GetUserAchievements_Response)},
+  { 851, 857, sizeof(::CPlayer_GetGlobalAchievementPercentages_Request)},
+  { 858, 865, sizeof(::CPlayer_GetGlobalAchievementPercentages_Response_Achievement)},
+  { 867, 874, sizeof(::CPlayer_GetGlobalAchievementPercentages_Response_Group)},
+  { 876, -1, sizeof(::CPlayer_GetGlobalAchievementPercentages_Response)},
+  { 883, 894, sizeof(::CPlayer_GetUserStats_Request)},
+  { 900, 907, sizeof(::CPlayer_GetUserStats_Response_Unlock_Time)},
+  { 909, 917, sizeof(::CPlayer_GetUserStats_Response_Stats)},
+  { 920, 930, sizeof(::CPlayer_GetUserStats_Response)},
+  { 935, 941, sizeof(::CPlayer_GetFavoriteBadge_Request)},
+  { 942, 954, sizeof(::CPlayer_GetFavoriteBadge_Response)},
+  { 961, 968, sizeof(::CPlayer_SetFavoriteBadge_Request)},
+  { 970, -1, sizeof(::CPlayer_SetFavoriteBadge_Response)},
+  { 975, 983, sizeof(::CPlayer_GetProfileCustomization_Request)},
+  { 986, 1005, sizeof(::ProfileCustomizationSlot)},
+  { 1019, 1031, sizeof(::ProfileCustomization)},
+  { 1038, 1045, sizeof(::ProfileTheme)},
+  { 1047, 1053, sizeof(::ProfilePreferences)},
+  { 1054, 1062, sizeof(::CPlayer_GetProfileCustomization_Response_PurchasedCustomization)},
+  { 1065, 1075, sizeof(::CPlayer_GetProfileCustomization_Response)},
+  { 1080, 1086, sizeof(::CPlayer_GetPurchasedProfileCustomizations_Request)},
+  { 1087, 1094, sizeof(::CPlayer_GetPurchasedProfileCustomizations_Response_PurchasedCustomization)},
+  { 1096, -1, sizeof(::CPlayer_GetPurchasedProfileCustomizations_Response)},
+  { 1102, 1108, sizeof(::CPlayer_GetPurchasedAndUpgradedProfileCustomizations_Request)},
+  { 1109, 1116, sizeof(::CPlayer_GetPurchasedAndUpgradedProfileCustomizations_Response_PurchasedCustomization)},
+  { 1118, 1125, sizeof(::CPlayer_GetPurchasedAndUpgradedProfileCustomizations_Response_UpgradedCustomization)},
+  { 1127, -1, sizeof(::CPlayer_GetPurchasedAndUpgradedProfileCustomizations_Response)},
+  { 1134, -1, sizeof(::CPlayer_GetProfileThemesAvailable_Request)},
+  { 1139, -1, sizeof(::CPlayer_GetProfileThemesAvailable_Response)},
+  { 1145, 1151, sizeof(::CPlayer_SetProfileTheme_Request)},
+  { 1152, -1, sizeof(::CPlayer_SetProfileTheme_Response)},
+  { 1157, 1163, sizeof(::CPlayer_SetProfilePreferences_Request)},
+  { 1164, -1, sizeof(::CPlayer_SetProfilePreferences_Response)},
+  { 1169, 1176, sizeof(::CPlayer_PostStatusToFriends_Request)},
+  { 1178, -1, sizeof(::CPlayer_PostStatusToFriends_Response)},
+  { 1183, 1190, sizeof(::CPlayer_GetPostedStatus_Request)},
+  { 1192, 1202, sizeof(::CPlayer_GetPostedStatus_Response)},
+  { 1207, 1213, sizeof(::CPlayer_DeletePostedStatus_Request)},
+  { 1214, -1, sizeof(::CPlayer_DeletePostedStatus_Response)},
+  { 1219, 1225, sizeof(::CPlayer_GetLastPlayedTimes_Request)},
+  { 1226, 1249, sizeof(::CPlayer_GetLastPlayedTimes_Response_Game)},
+  { 1267, -1, sizeof(::CPlayer_GetLastPlayedTimes_Response)},
+  { 1273, -1, sizeof(::CPlayer_GetTimeSSAAccepted_Request)},
+  { 1278, 1286, sizeof(::CPlayer_GetTimeSSAAccepted_Response)},
+  { 1289, 1296, sizeof(::CPlayer_AcceptSSA_Request)},
+  { 1298, -1, sizeof(::CPlayer_AcceptSSA_Response)},
+  { 1303, -1, sizeof(::CPlayer_GetNicknameList_Request)},
+  { 1308, 1315, sizeof(::CPlayer_GetNicknameList_Response_PlayerNickname)},
+  { 1317, -1, sizeof(::CPlayer_GetNicknameList_Response)},
+  { 1323, -1, sizeof(::CPlayer_GetPerFriendPreferences_Request)},
+  { 1328, 1342, sizeof(::PerFriendPreferences)},
+  { 1351, -1, sizeof(::CPlayer_GetPerFriendPreferences_Response)},
+  { 1357, 1363, sizeof(::CPlayer_SetPerFriendPreferences_Request)},
+  { 1364, -1, sizeof(::CPlayer_SetPerFriendPreferences_Response)},
+  { 1369, 1375, sizeof(::CPlayer_AddFriend_Request)},
+  { 1376, 1384, sizeof(::CPlayer_AddFriend_Response)},
+  { 1387, 1393, sizeof(::CPlayer_RemoveFriend_Request)},
+  { 1394, 1400, sizeof(::CPlayer_RemoveFriend_Response)},
+  { 1401, 1408, sizeof(::CPlayer_IgnoreFriend_Request)},
+  { 1410, 1416, sizeof(::CPlayer_IgnoreFriend_Response)},
+  { 1417, -1, sizeof(::CPlayer_GetCommunityPreferences_Request)},
+  { 1422, 1432, sizeof(::CPlayer_CommunityPreferences)},
+  { 1437, 1444, sizeof(::CPlayer_GetCommunityPreferences_Response)},
+  { 1446, 1452, sizeof(::CPlayer_SetCommunityPreferences_Request)},
+  { 1453, -1, sizeof(::CPlayer_SetCommunityPreferences_Response)},
+  { 1458, -1, sizeof(::CPlayer_GetTextFilterWords_Request)},
+  { 1463, 1471, sizeof(::CPlayer_TextFilterWords)},
+  { 1474, 1480, sizeof(::CPlayer_GetTextFilterWords_Response)},
+  { 1481, 1487, sizeof(::CPlayer_GetNewSteamAnnouncementState_Request)},
+  { 1488, 1498, sizeof(::CPlayer_GetNewSteamAnnouncementState_Response)},
+  { 1503, 1510, sizeof(::CPlayer_UpdateSteamAnnouncementLastRead_Request)},
+  { 1512, -1, sizeof(::CPlayer_UpdateSteamAnnouncementLastRead_Response)},
+  { 1517, -1, sizeof(::CPlayer_GetPrivacySettings_Request)},
+  { 1522, 1533, sizeof(::CPrivacySettings)},
+  { 1539, 1545, sizeof(::CPlayer_GetPrivacySettings_Response)},
+  { 1546, 1552, sizeof(::CPlayer_GetDurationControl_Request)},
+  { 1553, 1566, sizeof(::CPlayer_GetDurationControl_Response)},
+  { 1574, 1584, sizeof(::CPlayer_RecordDisconnectedPlaytime_Request_PlayHistory)},
+  { 1589, -1, sizeof(::CPlayer_RecordDisconnectedPlaytime_Request)},
+  { 1595, -1, sizeof(::CPlayer_RecordDisconnectedPlaytime_Response)},
+  { 1600, 1608, sizeof(::CPlayer_GetMiniprofileData_Request)},
+  { 1611, 1625, sizeof(::CPlayer_GetMiniprofileData_Response_FavoriteBadge)},
+  { 1634, 1641, sizeof(::CPlayer_GetMiniprofileData_Response_Playtime)},
+  { 1643, 1650, sizeof(::CPlayer_GetMiniprofileData_Response_RichPresenceKey)},
+  { 1652, 1664, sizeof(::CPlayer_GetMiniprofileData_Response_InGame)},
+  { 1671, 1687, sizeof(::CPlayer_GetMiniprofileData_Response)},
+  { 1698, -1, sizeof(::CPlayer_LastPlayedTimes_Notification)},
+  { 1704, 1712, sizeof(::CPlayer_FriendNicknameChanged_Notification)},
+  { 1715, 1721, sizeof(::CPlayer_FriendEquippedProfileItemsChanged_Notification)},
+  { 1722, 1732, sizeof(::CPlayer_NewSteamAnnouncementState_Notification)},
+  { 1737, 1744, sizeof(::CPlayer_CommunityPreferencesChanged_Notification)},
+  { 1746, 1752, sizeof(::CPlayer_TextFilterWordsChanged_Notification)},
+  { 1753, 1760, sizeof(::CPlayer_PerFriendPreferencesChanged_Notification)},
+  { 1762, 1768, sizeof(::CPlayer_PrivacySettingsChanged_Notification)},
 };
 
 static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] = {
@@ -4223,6 +4430,12 @@ static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] =
   reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::_CPlayer_RecordDisconnectedPlaytime_Request_PlayHistory_default_instance_),
   reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::_CPlayer_RecordDisconnectedPlaytime_Request_default_instance_),
   reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::_CPlayer_RecordDisconnectedPlaytime_Response_default_instance_),
+  reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::_CPlayer_GetMiniprofileData_Request_default_instance_),
+  reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::_CPlayer_GetMiniprofileData_Response_FavoriteBadge_default_instance_),
+  reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::_CPlayer_GetMiniprofileData_Response_Playtime_default_instance_),
+  reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::_CPlayer_GetMiniprofileData_Response_RichPresenceKey_default_instance_),
+  reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::_CPlayer_GetMiniprofileData_Response_InGame_default_instance_),
+  reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::_CPlayer_GetMiniprofileData_Response_default_instance_),
   reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::_CPlayer_LastPlayedTimes_Notification_default_instance_),
   reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::_CPlayer_FriendNicknameChanged_Notification_default_instance_),
   reinterpret_cast<const ::PROTOBUF_NAMESPACE_ID::Message*>(&::_CPlayer_FriendEquippedProfileItemsChanged_Notification_default_instance_),
@@ -4284,633 +4497,662 @@ const char descriptor_table_protodef_steammessages_5fplayer_2esteamclient_2eprot
   "(\r\"\214\001\n3CPlayer_GetMutualFriendsForIncomi"
   "ngInvites_Response\022U\n$incoming_invite_mu"
   "tual_friends_lists\030\001 \003(\0132\'.CPlayer_Incom"
-  "ingInviteMutualFriendList\"\224\002\n\035CPlayer_Ge"
+  "ingInviteMutualFriendList\"\264\002\n\035CPlayer_Ge"
   "tOwnedGames_Request\022\017\n\007steamid\030\001 \001(\004\022\027\n\017"
   "include_appinfo\030\002 \001(\010\022!\n\031include_played_"
   "free_games\030\003 \001(\010\022\025\n\rappids_filter\030\004 \003(\r\022"
   "\030\n\020include_free_sub\030\005 \001(\010\022 \n\022skip_unvett"
   "ed_apps\030\006 \001(\010:\004true\022\020\n\010language\030\007 \001(\t\022 \n"
   "\030include_extended_appinfo\030\010 \001(\010\022\037\n\027inclu"
-  "de_family_licenses\030\t \001(\010\"\354\004\n\036CPlayer_Get"
-  "OwnedGames_Response\022\022\n\ngame_count\030\001 \001(\r\022"
-  "3\n\005games\030\002 \003(\0132$.CPlayer_GetOwnedGames_R"
-  "esponse.Game\032\200\004\n\004Game\022\r\n\005appid\030\001 \001(\005\022\014\n\004"
-  "name\030\002 \001(\t\022\027\n\017playtime_2weeks\030\003 \001(\005\022\030\n\020p"
-  "laytime_forever\030\004 \001(\005\022\024\n\014img_icon_url\030\005 "
-  "\001(\t\022#\n\033has_community_visible_stats\030\007 \001(\010"
-  "\022 \n\030playtime_windows_forever\030\010 \001(\005\022\034\n\024pl"
-  "aytime_mac_forever\030\t \001(\005\022\036\n\026playtime_lin"
-  "ux_forever\030\n \001(\005\022\035\n\025playtime_deck_foreve"
-  "r\030\024 \001(\005\022\031\n\021rtime_last_played\030\013 \001(\r\022\030\n\020ca"
-  "psule_filename\030\014 \001(\t\022\017\n\007sort_as\030\r \001(\t\022\024\n"
-  "\014has_workshop\030\016 \001(\010\022\022\n\nhas_market\030\017 \001(\010\022"
-  "\017\n\007has_dlc\030\020 \001(\010\022\030\n\020has_leaderboards\030\021 \001"
-  "(\010\022\035\n\025content_descriptorids\030\022 \003(\r\022\035\n\025pla"
-  "ytime_disconnected\030\023 \001(\005\022\025\n\rfamily_share"
-  "d\030\025 \001(\010\"M\n\033CPlayer_GetPlayNext_Request\022\027"
-  "\n\017max_age_seconds\030\001 \001(\r\022\025\n\rignore_appids"
-  "\030\002 \003(\r\"H\n\034CPlayer_GetPlayNext_Response\022\030"
-  "\n\020last_update_time\030\001 \001(\r\022\016\n\006appids\030\002 \003(\r"
-  "\"X\n&CPlayer_GetFriendsGameplayInfo_Reque"
-  "st\022\r\n\005appid\030\001 \001(\r\022\037\n\027include_family_lice"
-  "nses\030\002 \001(\010\"\356\005\n\'CPlayer_GetFriendsGamepla"
-  "yInfo_Response\022K\n\tyour_info\030\001 \001(\01328.CPla"
-  "yer_GetFriendsGameplayInfo_Response.OwnG"
-  "ameplayInfo\022M\n\007in_game\030\002 \003(\0132<.CPlayer_G"
-  "etFriendsGameplayInfo_Response.FriendsGa"
-  "meplayInfo\022U\n\017played_recently\030\003 \003(\0132<.CP"
-  "layer_GetFriendsGameplayInfo_Response.Fr"
-  "iendsGameplayInfo\022Q\n\013played_ever\030\004 \003(\0132<"
-  ".CPlayer_GetFriendsGameplayInfo_Response"
-  ".FriendsGameplayInfo\022J\n\004owns\030\005 \003(\0132<.CPl"
-  "ayer_GetFriendsGameplayInfo_Response.Fri"
-  "endsGameplayInfo\022Q\n\013in_wishlist\030\006 \003(\0132<."
-  "CPlayer_GetFriendsGameplayInfo_Response."
-  "FriendsGameplayInfo\032^\n\023FriendsGameplayIn"
-  "fo\022\017\n\007steamid\030\001 \001(\006\022\026\n\016minutes_played\030\002 "
-  "\001(\r\022\036\n\026minutes_played_forever\030\003 \001(\r\032~\n\017O"
-  "wnGameplayInfo\022\017\n\007steamid\030\001 \001(\006\022\026\n\016minut"
-  "es_played\030\002 \001(\r\022\036\n\026minutes_played_foreve"
-  "r\030\003 \001(\r\022\023\n\013in_wishlist\030\004 \001(\010\022\r\n\005owned\030\005 "
-  "\001(\010\"3\n\"CPlayer_GetGameBadgeLevels_Reques"
-  "t\022\r\n\005appid\030\001 \001(\r\"\265\001\n#CPlayer_GetGameBadg"
-  "eLevels_Response\022\024\n\014player_level\030\001 \001(\r\022:"
-  "\n\006badges\030\002 \003(\0132*.CPlayer_GetGameBadgeLev"
-  "els_Response.Badge\032<\n\005Badge\022\r\n\005level\030\001 \001"
-  "(\005\022\016\n\006series\030\002 \001(\005\022\024\n\014border_color\030\003 \001(\r"
-  "\"I\n$CPlayer_GetProfileBackground_Request"
-  "\022\017\n\007steamid\030\001 \001(\006\022\020\n\010language\030\002 \001(\t\"\251\003\n\013"
-  "ProfileItem\022\027\n\017communityitemid\030\001 \001(\004\022\023\n\013"
-  "image_small\030\002 \001(\t\022\023\n\013image_large\030\003 \001(\t\022\014"
-  "\n\004name\030\004 \001(\t\022\022\n\nitem_title\030\005 \001(\t\022\030\n\020item"
-  "_description\030\006 \001(\t\022\r\n\005appid\030\007 \001(\r\022\021\n\tite"
-  "m_type\030\010 \001(\r\022\022\n\nitem_class\030\t \001(\r\022\022\n\nmovi"
-  "e_webm\030\n \001(\t\022\021\n\tmovie_mp4\030\013 \001(\t\022\030\n\020movie"
-  "_webm_small\030\r \001(\t\022\027\n\017movie_mp4_small\030\016 \001"
-  "(\t\022\026\n\016equipped_flags\030\014 \001(\r\0221\n\016profile_co"
-  "lors\030\017 \003(\0132\031.ProfileItem.ProfileColor\022\r\n"
-  "\005tiled\030\020 \001(\010\0321\n\014ProfileColor\022\022\n\nstyle_na"
-  "me\030\001 \001(\t\022\r\n\005color\030\002 \001(\t\"Q\n%CPlayer_GetPr"
-  "ofileBackground_Response\022(\n\022profile_back"
-  "ground\030\001 \001(\0132\014.ProfileItem\"\?\n$CPlayer_Se"
-  "tProfileBackground_Request\022\027\n\017communityi"
-  "temid\030\001 \001(\004\"\'\n%CPlayer_SetProfileBackgro"
-  "und_Response\"M\n(CPlayer_GetMiniProfileBa"
-  "ckground_Request\022\017\n\007steamid\030\001 \001(\006\022\020\n\010lan"
-  "guage\030\002 \001(\t\"U\n)CPlayer_GetMiniProfileBac"
+  "de_family_licenses\030\t \001(\010\022\036\n\026include_all_"
+  "free_games\030\n \001(\010\"\354\004\n\036CPlayer_GetOwnedGam"
+  "es_Response\022\022\n\ngame_count\030\001 \001(\r\0223\n\005games"
+  "\030\002 \003(\0132$.CPlayer_GetOwnedGames_Response."
+  "Game\032\200\004\n\004Game\022\r\n\005appid\030\001 \001(\005\022\014\n\004name\030\002 \001"
+  "(\t\022\027\n\017playtime_2weeks\030\003 \001(\005\022\030\n\020playtime_"
+  "forever\030\004 \001(\005\022\024\n\014img_icon_url\030\005 \001(\t\022#\n\033h"
+  "as_community_visible_stats\030\007 \001(\010\022 \n\030play"
+  "time_windows_forever\030\010 \001(\005\022\034\n\024playtime_m"
+  "ac_forever\030\t \001(\005\022\036\n\026playtime_linux_forev"
+  "er\030\n \001(\005\022\035\n\025playtime_deck_forever\030\024 \001(\005\022"
+  "\031\n\021rtime_last_played\030\013 \001(\r\022\030\n\020capsule_fi"
+  "lename\030\014 \001(\t\022\017\n\007sort_as\030\r \001(\t\022\024\n\014has_wor"
+  "kshop\030\016 \001(\010\022\022\n\nhas_market\030\017 \001(\010\022\017\n\007has_d"
+  "lc\030\020 \001(\010\022\030\n\020has_leaderboards\030\021 \001(\010\022\035\n\025co"
+  "ntent_descriptorids\030\022 \003(\r\022\035\n\025playtime_di"
+  "sconnected\030\023 \001(\005\022\025\n\rfamily_shared\030\025 \001(\010\""
+  "M\n\033CPlayer_GetPlayNext_Request\022\027\n\017max_ag"
+  "e_seconds\030\001 \001(\r\022\025\n\rignore_appids\030\002 \003(\r\"H"
+  "\n\034CPlayer_GetPlayNext_Response\022\030\n\020last_u"
+  "pdate_time\030\001 \001(\r\022\016\n\006appids\030\002 \003(\r\"X\n&CPla"
+  "yer_GetFriendsGameplayInfo_Request\022\r\n\005ap"
+  "pid\030\001 \001(\r\022\037\n\027include_family_licenses\030\002 \001"
+  "(\010\"\356\005\n\'CPlayer_GetFriendsGameplayInfo_Re"
+  "sponse\022K\n\tyour_info\030\001 \001(\01328.CPlayer_GetF"
+  "riendsGameplayInfo_Response.OwnGameplayI"
+  "nfo\022M\n\007in_game\030\002 \003(\0132<.CPlayer_GetFriend"
+  "sGameplayInfo_Response.FriendsGameplayIn"
+  "fo\022U\n\017played_recently\030\003 \003(\0132<.CPlayer_Ge"
+  "tFriendsGameplayInfo_Response.FriendsGam"
+  "eplayInfo\022Q\n\013played_ever\030\004 \003(\0132<.CPlayer"
+  "_GetFriendsGameplayInfo_Response.Friends"
+  "GameplayInfo\022J\n\004owns\030\005 \003(\0132<.CPlayer_Get"
+  "FriendsGameplayInfo_Response.FriendsGame"
+  "playInfo\022Q\n\013in_wishlist\030\006 \003(\0132<.CPlayer_"
+  "GetFriendsGameplayInfo_Response.FriendsG"
+  "ameplayInfo\032^\n\023FriendsGameplayInfo\022\017\n\007st"
+  "eamid\030\001 \001(\006\022\026\n\016minutes_played\030\002 \001(\r\022\036\n\026m"
+  "inutes_played_forever\030\003 \001(\r\032~\n\017OwnGamepl"
+  "ayInfo\022\017\n\007steamid\030\001 \001(\006\022\026\n\016minutes_playe"
+  "d\030\002 \001(\r\022\036\n\026minutes_played_forever\030\003 \001(\r\022"
+  "\023\n\013in_wishlist\030\004 \001(\010\022\r\n\005owned\030\005 \001(\010\"3\n\"C"
+  "Player_GetGameBadgeLevels_Request\022\r\n\005app"
+  "id\030\001 \001(\r\"\265\001\n#CPlayer_GetGameBadgeLevels_"
+  "Response\022\024\n\014player_level\030\001 \001(\r\022:\n\006badges"
+  "\030\002 \003(\0132*.CPlayer_GetGameBadgeLevels_Resp"
+  "onse.Badge\032<\n\005Badge\022\r\n\005level\030\001 \001(\005\022\016\n\006se"
+  "ries\030\002 \001(\005\022\024\n\014border_color\030\003 \001(\r\"I\n$CPla"
+  "yer_GetProfileBackground_Request\022\017\n\007stea"
+  "mid\030\001 \001(\006\022\020\n\010language\030\002 \001(\t\"\251\003\n\013ProfileI"
+  "tem\022\027\n\017communityitemid\030\001 \001(\004\022\023\n\013image_sm"
+  "all\030\002 \001(\t\022\023\n\013image_large\030\003 \001(\t\022\014\n\004name\030\004"
+  " \001(\t\022\022\n\nitem_title\030\005 \001(\t\022\030\n\020item_descrip"
+  "tion\030\006 \001(\t\022\r\n\005appid\030\007 \001(\r\022\021\n\titem_type\030\010"
+  " \001(\r\022\022\n\nitem_class\030\t \001(\r\022\022\n\nmovie_webm\030\n"
+  " \001(\t\022\021\n\tmovie_mp4\030\013 \001(\t\022\030\n\020movie_webm_sm"
+  "all\030\r \001(\t\022\027\n\017movie_mp4_small\030\016 \001(\t\022\026\n\016eq"
+  "uipped_flags\030\014 \001(\r\0221\n\016profile_colors\030\017 \003"
+  "(\0132\031.ProfileItem.ProfileColor\022\r\n\005tiled\030\020"
+  " \001(\010\0321\n\014ProfileColor\022\022\n\nstyle_name\030\001 \001(\t"
+  "\022\r\n\005color\030\002 \001(\t\"Q\n%CPlayer_GetProfileBac"
   "kground_Response\022(\n\022profile_background\030\001"
-  " \001(\0132\014.ProfileItem\"C\n(CPlayer_SetMiniPro"
-  "fileBackground_Request\022\027\n\017communityitemi"
-  "d\030\001 \001(\004\"+\n)CPlayer_SetMiniProfileBackgro"
-  "und_Response\"C\n\036CPlayer_GetAvatarFrame_R"
-  "equest\022\017\n\007steamid\030\001 \001(\006\022\020\n\010language\030\002 \001("
-  "\t\"E\n\037CPlayer_GetAvatarFrame_Response\022\"\n\014"
-  "avatar_frame\030\001 \001(\0132\014.ProfileItem\"9\n\036CPla"
-  "yer_SetAvatarFrame_Request\022\027\n\017communityi"
-  "temid\030\001 \001(\004\"!\n\037CPlayer_SetAvatarFrame_Re"
-  "sponse\"F\n!CPlayer_GetAnimatedAvatar_Requ"
-  "est\022\017\n\007steamid\030\001 \001(\006\022\020\n\010language\030\002 \001(\t\"B"
-  "\n\"CPlayer_GetAnimatedAvatar_Response\022\034\n\006"
-  "avatar\030\001 \001(\0132\014.ProfileItem\"<\n!CPlayer_Se"
-  "tAnimatedAvatar_Request\022\027\n\017communityitem"
-  "id\030\001 \001(\004\"$\n\"CPlayer_SetAnimatedAvatar_Re"
-  "sponse\"M\n(CPlayer_GetSteamDeckKeyboardSk"
-  "in_Request\022\017\n\007steamid\030\001 \001(\006\022\020\n\010language\030"
-  "\002 \001(\t\"[\n)CPlayer_GetSteamDeckKeyboardSki"
-  "n_Response\022.\n\030steam_deck_keyboard_skin\030\001"
-  " \001(\0132\014.ProfileItem\"C\n(CPlayer_SetSteamDe"
-  "ckKeyboardSkin_Request\022\027\n\017communityitemi"
-  "d\030\001 \001(\004\"+\n)CPlayer_SetSteamDeckKeyboardS"
-  "kin_Response\"_\n$CPlayer_GetProfileItemsO"
-  "wned_Request\022\020\n\010language\030\001 \001(\t\022%\n\007filter"
-  "s\030\002 \003(\0162\024.ECommunityItemClass\"\332\002\n%CPlaye"
-  "r_GetProfileItemsOwned_Response\022)\n\023profi"
-  "le_backgrounds\030\001 \003(\0132\014.ProfileItem\022.\n\030mi"
-  "ni_profile_backgrounds\030\002 \003(\0132\014.ProfileIt"
-  "em\022#\n\ravatar_frames\030\003 \003(\0132\014.ProfileItem\022"
-  "&\n\020animated_avatars\030\004 \003(\0132\014.ProfileItem\022"
-  "\'\n\021profile_modifiers\030\005 \003(\0132\014.ProfileItem"
-  "\022/\n\031steam_deck_keyboard_skins\030\006 \003(\0132\014.Pr"
-  "ofileItem\022/\n\031steam_deck_startup_movies\030\007"
-  " \003(\0132\014.ProfileItem\"L\n\'CPlayer_GetProfile"
-  "ItemsEquipped_Request\022\017\n\007steamid\030\001 \001(\006\022\020"
-  "\n\010language\030\002 \001(\t\"\246\002\n(CPlayer_GetProfileI"
-  "temsEquipped_Response\022(\n\022profile_backgro"
-  "und\030\001 \001(\0132\014.ProfileItem\022-\n\027mini_profile_"
-  "background\030\002 \001(\0132\014.ProfileItem\022\"\n\014avatar"
-  "_frame\030\003 \001(\0132\014.ProfileItem\022%\n\017animated_a"
-  "vatar\030\004 \001(\0132\014.ProfileItem\022&\n\020profile_mod"
-  "ifier\030\005 \001(\0132\014.ProfileItem\022.\n\030steam_deck_"
-  "keyboard_skin\030\006 \001(\0132\014.ProfileItem\"U\n+CPl"
-  "ayer_SetEquippedProfileItemFlags_Request"
-  "\022\027\n\017communityitemid\030\001 \001(\004\022\r\n\005flags\030\002 \001(\r"
-  "\".\n,CPlayer_SetEquippedProfileItemFlags_"
-  "Response\"!\n\037CPlayer_GetEmoticonList_Requ"
-  "est\"\333\001\n CPlayer_GetEmoticonList_Response"
-  "\022=\n\temoticons\030\001 \003(\0132*.CPlayer_GetEmotico"
-  "nList_Response.Emoticon\032x\n\010Emoticon\022\014\n\004n"
-  "ame\030\001 \001(\t\022\r\n\005count\030\002 \001(\005\022\026\n\016time_last_us"
-  "ed\030\003 \001(\r\022\021\n\tuse_count\030\004 \001(\r\022\025\n\rtime_rece"
-  "ived\030\005 \001(\r\022\r\n\005appid\030\006 \001(\r\"M\n)CPlayer_Get"
-  "CommunityBadgeProgress_Request\022\017\n\007steami"
-  "d\030\001 \001(\004\022\017\n\007badgeid\030\002 \001(\005\"\234\001\n*CPlayer_Get"
-  "CommunityBadgeProgress_Response\022A\n\006quest"
-  "s\030\001 \003(\01321.CPlayer_GetCommunityBadgeProgr"
-  "ess_Response.Quest\032+\n\005Quest\022\017\n\007questid\030\001"
-  " \001(\r\022\021\n\tcompleted\030\002 \001(\010\"y\n*CPlayer_GetTo"
-  "pAchievementsForGames_Request\022\017\n\007steamid"
-  "\030\001 \001(\004\022\020\n\010language\030\002 \001(\t\022\030\n\020max_achievem"
-  "ents\030\003 \001(\r\022\016\n\006appids\030\004 \003(\r\"\216\003\n+CPlayer_G"
-  "etTopAchievementsForGames_Response\022@\n\005ga"
-  "mes\030\001 \003(\01321.CPlayer_GetTopAchievementsFo"
-  "rGames_Response.Game\032\230\001\n\013Achievement\022\016\n\006"
-  "statid\030\001 \001(\r\022\013\n\003bit\030\002 \001(\r\022\014\n\004name\030\003 \001(\t\022"
-  "\014\n\004desc\030\004 \001(\t\022\014\n\004icon\030\005 \001(\t\022\021\n\ticon_gray"
-  "\030\006 \001(\t\022\016\n\006hidden\030\007 \001(\010\022\037\n\027player_percent"
-  "_unlocked\030\010 \001(\t\032\201\001\n\004Game\022\r\n\005appid\030\001 \001(\r\022"
-  "\032\n\022total_achievements\030\002 \001(\r\022N\n\014achieveme"
-  "nts\030\003 \003(\01328.CPlayer_GetTopAchievementsFo"
-  "rGames_Response.Achievement\"{\n\'CPlayer_G"
-  "etAchievementsProgress_Request\022\017\n\007steami"
-  "d\030\001 \001(\004\022\020\n\010language\030\002 \001(\t\022\016\n\006appids\030\003 \003("
-  "\r\022\035\n\025include_unvetted_apps\030\004 \001(\010\"\250\003\n(CPl"
-  "ayer_GetAchievementsProgress_Response\022[\n"
-  "\024achievement_progress\030\001 \003(\0132=.CPlayer_Ge"
-  "tAchievementsProgress_Response.Achieveme"
-  "ntProgress\032\236\002\n\023AchievementProgress\022\r\n\005ap"
-  "pid\030\001 \001(\r\022\020\n\010unlocked\030\002 \001(\r\022\r\n\005total\030\003 \001"
-  "(\r\022\022\n\npercentage\030\004 \001(\002\022\024\n\014all_unlocked\030\005"
-  " \001(\010\022\022\n\ncache_time\030\006 \001(\r\022\016\n\006vetted\030\007 \001(\010"
-  "\022\035\n\025groups_completed_base\030\010 \001(\r\022\031\n\021group"
-  "s_total_base\030\t \001(\r\022\034\n\024groups_completed_d"
-  "lc\030\n \001(\r\022\030\n\020groups_total_dlc\030\013 \001(\r\022\027\n\017ba"
-  "se_game_total\030\014 \001(\r\"Y\n#CPlayer_GetGameAc"
-  "hievements_Request\022\r\n\005appid\030\001 \001(\r\022\020\n\010lan"
-  "guage\030\002 \001(\t\022\021\n\thash_only\030\003 \001(\010\"\245\006\n$CPlay"
-  "er_GetGameAchievements_Response\022G\n\014achie"
-  "vements\030\001 \003(\01321.CPlayer_GetGameAchieveme"
-  "nts_Response.Achievement\022\026\n\016schema_versi"
-  "on\030\002 \001(\005\022;\n\006groups\030\003 \003(\0132+.CPlayer_GetGa"
-  "meAchievements_Response.Group\022\023\n\013schema_"
-  "hash\030\004 \001(\r\032\375\002\n\013Achievement\022\025\n\rinternal_n"
-  "ame\030\001 \001(\t\022\026\n\016localized_name\030\002 \001(\t\022\026\n\016loc"
-  "alized_desc\030\003 \001(\t\022\014\n\004icon\030\004 \001(\t\022\021\n\ticon_"
-  "gray\030\005 \001(\t\022\016\n\006hidden\030\006 \001(\010\022\037\n\027player_per"
-  "cent_unlocked\030\007 \001(\t\022\024\n\014internal_key\030\010 \001("
-  "\r\022\030\n\020min_progress_int\030\t \001(\005\022\030\n\020max_progr"
-  "ess_int\030\n \001(\005\022\017\n\007groupid\030\013 \001(\r\022\020\n\010archiv"
-  "ed\030\014 \001(\010\0220\n\rprogress_type\030\r \001(\0162\031.EAchie"
-  "vementProgressType\022\032\n\022min_progress_float"
-  "\030\016 \001(\002\022\032\n\022max_progress_float\030\017 \001(\002\032\311\001\n\005G"
-  "roup\022\017\n\007groupid\030\001 \001(\r\022\026\n\016localized_name\030"
-  "\002 \001(\t\022\020\n\010dlcappid\030\003 \001(\r\022\020\n\010archived\030\004 \001("
-  "\010\022\025\n\rdeveloperonly\030\005 \001(\010\022\r\n\005order\030\006 \001(\r\022"
-  "\020\n\010ispublic\030\007 \001(\010\022\032\n\022total_achievements\030"
-  "\010 \001(\r\022\037\n\027completion_achievements\030\t \001(\r\"E"
-  "\n#CPlayer_GetUserAchievements_Request\022\017\n"
-  "\007steamid\030\001 \001(\004\022\r\n\005appid\030\002 \001(\r\"\322\003\n$CPlaye"
-  "r_GetUserAchievements_Response\022G\n\014achiev"
-  "ements\030\001 \003(\01321.CPlayer_GetUserAchievemen"
-  "ts_Response.Achievement\022\026\n\016schema_versio"
-  "n\030\002 \001(\005\022\023\n\013schema_hash\030\003 \001(\r\022;\n\006groups\030\004"
-  " \003(\0132+.CPlayer_GetUserAchievements_Respo"
-  "nse.Group\032x\n\013Achievement\022\024\n\014internal_key"
-  "\030\001 \001(\r\022\020\n\010unlocked\030\002 \001(\010\022\023\n\013unlock_time\030"
-  "\003 \001(\007\022\024\n\014progress_int\030\004 \001(\005\022\026\n\016progress_"
-  "float\030\005 \001(\002\032}\n\005Group\022\017\n\007groupid\030\001 \001(\r\022\025\n"
-  "\ris_achievable\030\002 \001(\010\022\036\n\026completed_achiev"
-  "ements\030\003 \001(\r\022\024\n\014is_completed\030\004 \001(\010\022\026\n\016ti"
-  "me_completed\030\t \001(\007\"@\n/CPlayer_GetGlobalA"
-  "chievementPercentages_Request\022\r\n\005appid\030\001"
-  " \001(\r\"\322\002\n0CPlayer_GetGlobalAchievementPer"
-  "centages_Response\022S\n\014achievements\030\001 \003(\0132"
-  "=.CPlayer_GetGlobalAchievementPercentage"
-  "s_Response.Achievement\022G\n\006groups\030\002 \003(\01327"
-  ".CPlayer_GetGlobalAchievementPercentages"
-  "_Response.Group\032D\n\013Achievement\022\024\n\014intern"
-  "al_key\030\001 \001(\r\022\037\n\027player_percent_unlocked\030"
-  "\002 \001(\002\032:\n\005Group\022\017\n\007groupid\030\001 \001(\r\022 \n\030playe"
-  "r_percent_completed\030\002 \001(\002\"\216\001\n\034CPlayer_Ge"
-  "tUserStats_Request\022\017\n\007steamid\030\001 \001(\004\022\r\n\005a"
-  "ppid\030\002 \001(\r\022\022\n\nsha_schema\030\003 \001(\014\022\021\n\tcrc_st"
-  "ats\030\004 \001(\r\022\022\n\ncrc_schema\030\005 \001(\r\022\023\n\013app_run"
-  "ning\030\006 \001(\010\"\314\002\n\035CPlayer_GetUserStats_Resp"
-  "onse\022\022\n\nsha_schema\030\001 \001(\014\022\021\n\tcrc_stats\030\002 "
-  "\001(\r\022\016\n\006schema\030\003 \001(\014\0223\n\005stats\030\004 \003(\0132$.CPl"
-  "ayer_GetUserStats_Response.Stats\022\022\n\ncrc_"
-  "schema\030\005 \001(\r\032;\n\013Unlock_Time\022\027\n\017achieveme"
-  "nt_bit\030\001 \001(\r\022\023\n\013unlock_time\030\002 \001(\007\032n\n\005Sta"
-  "ts\022\017\n\007stat_id\030\001 \001(\r\022\022\n\nstat_value\030\002 \001(\r\022"
-  "@\n\014unlock_times\030\003 \003(\0132*.CPlayer_GetUserS"
-  "tats_Response.Unlock_Time\"3\n CPlayer_Get"
-  "FavoriteBadge_Request\022\017\n\007steamid\030\001 \001(\004\"\260"
-  "\001\n!CPlayer_GetFavoriteBadge_Response\022\032\n\022"
-  "has_favorite_badge\030\001 \001(\010\022\017\n\007badgeid\030\002 \001("
-  "\r\022\027\n\017communityitemid\030\003 \001(\004\022\021\n\titem_type\030"
-  "\004 \001(\r\022\024\n\014border_color\030\005 \001(\r\022\r\n\005appid\030\006 \001"
-  "(\r\022\r\n\005level\030\007 \001(\r\"L\n CPlayer_SetFavorite"
-  "Badge_Request\022\027\n\017communityitemid\030\001 \001(\004\022\017"
-  "\n\007badgeid\030\002 \001(\r\"#\n!CPlayer_SetFavoriteBa"
-  "dge_Response\"\215\001\n\'CPlayer_GetProfileCusto"
-  "mization_Request\022\017\n\007steamid\030\001 \001(\006\022\'\n\037inc"
-  "lude_inactive_customizations\030\002 \001(\010\022(\n in"
-  "clude_purchased_customizations\030\003 \001(\010\"\315\002\n"
-  "\030ProfileCustomizationSlot\022\014\n\004slot\030\001 \001(\r\022"
-  "\r\n\005appid\030\002 \001(\r\022\027\n\017publishedfileid\030\003 \001(\004\022"
-  "\024\n\014item_assetid\030\004 \001(\004\022\026\n\016item_contextid\030"
-  "\005 \001(\004\022\r\n\005notes\030\006 \001(\t\022\r\n\005title\030\007 \001(\t\022\021\n\ta"
-  "ccountid\030\010 \001(\r\022\017\n\007badgeid\030\t \001(\r\022\024\n\014borde"
-  "r_color\030\n \001(\r\022\024\n\014item_classid\030\013 \001(\004\022\027\n\017i"
-  "tem_instanceid\030\014 \001(\004\0221\n\020ban_check_result"
-  "\030\r \001(\0162\027.EBanContentCheckResult\022\023\n\013repla"
-  "y_year\030\016 \001(\r\"\364\001\n\024ProfileCustomization\0226\n"
-  "\022customization_type\030\001 \001(\0162\032.EProfileCust"
-  "omizationType\022\r\n\005large\030\002 \001(\010\022(\n\005slots\030\003 "
-  "\003(\0132\031.ProfileCustomizationSlot\022\016\n\006active"
-  "\030\004 \001(\010\0228\n\023customization_style\030\005 \001(\0162\033.EP"
-  "rofileCustomizationStyle\022\022\n\npurchaseid\030\006"
-  " \001(\004\022\r\n\005level\030\007 \001(\r\"/\n\014ProfileTheme\022\020\n\010t"
-  "heme_id\030\001 \001(\t\022\r\n\005title\030\002 \001(\t\"1\n\022ProfileP"
-  "references\022\033\n\023hide_profile_awards\030\001 \001(\010\""
-  "\243\003\n(CPlayer_GetProfileCustomization_Resp"
-  "onse\022-\n\016customizations\030\001 \003(\0132\025.ProfileCu"
-  "stomization\022\027\n\017slots_available\030\002 \001(\r\022$\n\r"
-  "profile_theme\030\003 \001(\0132\r.ProfileTheme\022b\n\030pu"
-  "rchased_customizations\030\004 \003(\0132@.CPlayer_G"
-  "etProfileCustomization_Response.Purchase"
-  "dCustomization\0220\n\023profile_preferences\030\005 "
-  "\001(\0132\023.ProfilePreferences\032s\n\026PurchasedCus"
-  "tomization\022\022\n\npurchaseid\030\001 \001(\004\0226\n\022custom"
-  "ization_type\030\002 \001(\0162\032.EProfileCustomizati"
-  "onType\022\r\n\005level\030\003 \001(\r\"D\n1CPlayer_GetPurc"
-  "hasedProfileCustomizations_Request\022\017\n\007st"
-  "eamid\030\001 \001(\006\"\210\002\n2CPlayer_GetPurchasedProf"
-  "ileCustomizations_Response\022l\n\030purchased_"
-  "customizations\030\001 \003(\0132J.CPlayer_GetPurcha"
-  "sedProfileCustomizations_Response.Purcha"
-  "sedCustomization\032d\n\026PurchasedCustomizati"
+  " \001(\0132\014.ProfileItem\"\?\n$CPlayer_SetProfile"
+  "Background_Request\022\027\n\017communityitemid\030\001 "
+  "\001(\004\"\'\n%CPlayer_SetProfileBackground_Resp"
+  "onse\"M\n(CPlayer_GetMiniProfileBackground"
+  "_Request\022\017\n\007steamid\030\001 \001(\006\022\020\n\010language\030\002 "
+  "\001(\t\"U\n)CPlayer_GetMiniProfileBackground_"
+  "Response\022(\n\022profile_background\030\001 \001(\0132\014.P"
+  "rofileItem\"C\n(CPlayer_SetMiniProfileBack"
+  "ground_Request\022\027\n\017communityitemid\030\001 \001(\004\""
+  "+\n)CPlayer_SetMiniProfileBackground_Resp"
+  "onse\"C\n\036CPlayer_GetAvatarFrame_Request\022\017"
+  "\n\007steamid\030\001 \001(\006\022\020\n\010language\030\002 \001(\t\"E\n\037CPl"
+  "ayer_GetAvatarFrame_Response\022\"\n\014avatar_f"
+  "rame\030\001 \001(\0132\014.ProfileItem\"9\n\036CPlayer_SetA"
+  "vatarFrame_Request\022\027\n\017communityitemid\030\001 "
+  "\001(\004\"!\n\037CPlayer_SetAvatarFrame_Response\"F"
+  "\n!CPlayer_GetAnimatedAvatar_Request\022\017\n\007s"
+  "teamid\030\001 \001(\006\022\020\n\010language\030\002 \001(\t\"B\n\"CPlaye"
+  "r_GetAnimatedAvatar_Response\022\034\n\006avatar\030\001"
+  " \001(\0132\014.ProfileItem\"<\n!CPlayer_SetAnimate"
+  "dAvatar_Request\022\027\n\017communityitemid\030\001 \001(\004"
+  "\"$\n\"CPlayer_SetAnimatedAvatar_Response\"M"
+  "\n(CPlayer_GetSteamDeckKeyboardSkin_Reque"
+  "st\022\017\n\007steamid\030\001 \001(\006\022\020\n\010language\030\002 \001(\t\"[\n"
+  ")CPlayer_GetSteamDeckKeyboardSkin_Respon"
+  "se\022.\n\030steam_deck_keyboard_skin\030\001 \001(\0132\014.P"
+  "rofileItem\"C\n(CPlayer_SetSteamDeckKeyboa"
+  "rdSkin_Request\022\027\n\017communityitemid\030\001 \001(\004\""
+  "+\n)CPlayer_SetSteamDeckKeyboardSkin_Resp"
+  "onse\"_\n$CPlayer_GetProfileItemsOwned_Req"
+  "uest\022\020\n\010language\030\001 \001(\t\022%\n\007filters\030\002 \003(\0162"
+  "\024.ECommunityItemClass\"\332\002\n%CPlayer_GetPro"
+  "fileItemsOwned_Response\022)\n\023profile_backg"
+  "rounds\030\001 \003(\0132\014.ProfileItem\022.\n\030mini_profi"
+  "le_backgrounds\030\002 \003(\0132\014.ProfileItem\022#\n\rav"
+  "atar_frames\030\003 \003(\0132\014.ProfileItem\022&\n\020anima"
+  "ted_avatars\030\004 \003(\0132\014.ProfileItem\022\'\n\021profi"
+  "le_modifiers\030\005 \003(\0132\014.ProfileItem\022/\n\031stea"
+  "m_deck_keyboard_skins\030\006 \003(\0132\014.ProfileIte"
+  "m\022/\n\031steam_deck_startup_movies\030\007 \003(\0132\014.P"
+  "rofileItem\"L\n\'CPlayer_GetProfileItemsEqu"
+  "ipped_Request\022\017\n\007steamid\030\001 \001(\006\022\020\n\010langua"
+  "ge\030\002 \001(\t\"\246\002\n(CPlayer_GetProfileItemsEqui"
+  "pped_Response\022(\n\022profile_background\030\001 \001("
+  "\0132\014.ProfileItem\022-\n\027mini_profile_backgrou"
+  "nd\030\002 \001(\0132\014.ProfileItem\022\"\n\014avatar_frame\030\003"
+  " \001(\0132\014.ProfileItem\022%\n\017animated_avatar\030\004 "
+  "\001(\0132\014.ProfileItem\022&\n\020profile_modifier\030\005 "
+  "\001(\0132\014.ProfileItem\022.\n\030steam_deck_keyboard"
+  "_skin\030\006 \001(\0132\014.ProfileItem\"U\n+CPlayer_Set"
+  "EquippedProfileItemFlags_Request\022\027\n\017comm"
+  "unityitemid\030\001 \001(\004\022\r\n\005flags\030\002 \001(\r\".\n,CPla"
+  "yer_SetEquippedProfileItemFlags_Response"
+  "\"!\n\037CPlayer_GetEmoticonList_Request\"\333\001\n "
+  "CPlayer_GetEmoticonList_Response\022=\n\temot"
+  "icons\030\001 \003(\0132*.CPlayer_GetEmoticonList_Re"
+  "sponse.Emoticon\032x\n\010Emoticon\022\014\n\004name\030\001 \001("
+  "\t\022\r\n\005count\030\002 \001(\005\022\026\n\016time_last_used\030\003 \001(\r"
+  "\022\021\n\tuse_count\030\004 \001(\r\022\025\n\rtime_received\030\005 \001"
+  "(\r\022\r\n\005appid\030\006 \001(\r\"M\n)CPlayer_GetCommunit"
+  "yBadgeProgress_Request\022\017\n\007steamid\030\001 \001(\004\022"
+  "\017\n\007badgeid\030\002 \001(\005\"\234\001\n*CPlayer_GetCommunit"
+  "yBadgeProgress_Response\022A\n\006quests\030\001 \003(\0132"
+  "1.CPlayer_GetCommunityBadgeProgress_Resp"
+  "onse.Quest\032+\n\005Quest\022\017\n\007questid\030\001 \001(\r\022\021\n\t"
+  "completed\030\002 \001(\010\"y\n*CPlayer_GetTopAchieve"
+  "mentsForGames_Request\022\017\n\007steamid\030\001 \001(\004\022\020"
+  "\n\010language\030\002 \001(\t\022\030\n\020max_achievements\030\003 \001"
+  "(\r\022\016\n\006appids\030\004 \003(\r\"\216\003\n+CPlayer_GetTopAch"
+  "ievementsForGames_Response\022@\n\005games\030\001 \003("
+  "\01321.CPlayer_GetTopAchievementsForGames_R"
+  "esponse.Game\032\230\001\n\013Achievement\022\016\n\006statid\030\001"
+  " \001(\r\022\013\n\003bit\030\002 \001(\r\022\014\n\004name\030\003 \001(\t\022\014\n\004desc\030"
+  "\004 \001(\t\022\014\n\004icon\030\005 \001(\t\022\021\n\ticon_gray\030\006 \001(\t\022\016"
+  "\n\006hidden\030\007 \001(\010\022\037\n\027player_percent_unlocke"
+  "d\030\010 \001(\t\032\201\001\n\004Game\022\r\n\005appid\030\001 \001(\r\022\032\n\022total"
+  "_achievements\030\002 \001(\r\022N\n\014achievements\030\003 \003("
+  "\01328.CPlayer_GetTopAchievementsForGames_R"
+  "esponse.Achievement\"{\n\'CPlayer_GetAchiev"
+  "ementsProgress_Request\022\017\n\007steamid\030\001 \001(\004\022"
+  "\020\n\010language\030\002 \001(\t\022\016\n\006appids\030\003 \003(\r\022\035\n\025inc"
+  "lude_unvetted_apps\030\004 \001(\010\"\250\003\n(CPlayer_Get"
+  "AchievementsProgress_Response\022[\n\024achieve"
+  "ment_progress\030\001 \003(\0132=.CPlayer_GetAchieve"
+  "mentsProgress_Response.AchievementProgre"
+  "ss\032\236\002\n\023AchievementProgress\022\r\n\005appid\030\001 \001("
+  "\r\022\020\n\010unlocked\030\002 \001(\r\022\r\n\005total\030\003 \001(\r\022\022\n\npe"
+  "rcentage\030\004 \001(\002\022\024\n\014all_unlocked\030\005 \001(\010\022\022\n\n"
+  "cache_time\030\006 \001(\r\022\016\n\006vetted\030\007 \001(\010\022\035\n\025grou"
+  "ps_completed_base\030\010 \001(\r\022\031\n\021groups_total_"
+  "base\030\t \001(\r\022\034\n\024groups_completed_dlc\030\n \001(\r"
+  "\022\030\n\020groups_total_dlc\030\013 \001(\r\022\027\n\017base_game_"
+  "total\030\014 \001(\r\"Y\n#CPlayer_GetGameAchievemen"
+  "ts_Request\022\r\n\005appid\030\001 \001(\r\022\020\n\010language\030\002 "
+  "\001(\t\022\021\n\thash_only\030\003 \001(\010\"\245\006\n$CPlayer_GetGa"
+  "meAchievements_Response\022G\n\014achievements\030"
+  "\001 \003(\01321.CPlayer_GetGameAchievements_Resp"
+  "onse.Achievement\022\026\n\016schema_version\030\002 \001(\005"
+  "\022;\n\006groups\030\003 \003(\0132+.CPlayer_GetGameAchiev"
+  "ements_Response.Group\022\023\n\013schema_hash\030\004 \001"
+  "(\r\032\375\002\n\013Achievement\022\025\n\rinternal_name\030\001 \001("
+  "\t\022\026\n\016localized_name\030\002 \001(\t\022\026\n\016localized_d"
+  "esc\030\003 \001(\t\022\014\n\004icon\030\004 \001(\t\022\021\n\ticon_gray\030\005 \001"
+  "(\t\022\016\n\006hidden\030\006 \001(\010\022\037\n\027player_percent_unl"
+  "ocked\030\007 \001(\t\022\024\n\014internal_key\030\010 \001(\r\022\030\n\020min"
+  "_progress_int\030\t \001(\005\022\030\n\020max_progress_int\030"
+  "\n \001(\005\022\017\n\007groupid\030\013 \001(\r\022\020\n\010archived\030\014 \001(\010"
+  "\0220\n\rprogress_type\030\r \001(\0162\031.EAchievementPr"
+  "ogressType\022\032\n\022min_progress_float\030\016 \001(\002\022\032"
+  "\n\022max_progress_float\030\017 \001(\002\032\311\001\n\005Group\022\017\n\007"
+  "groupid\030\001 \001(\r\022\026\n\016localized_name\030\002 \001(\t\022\020\n"
+  "\010dlcappid\030\003 \001(\r\022\020\n\010archived\030\004 \001(\010\022\025\n\rdev"
+  "eloperonly\030\005 \001(\010\022\r\n\005order\030\006 \001(\r\022\020\n\010ispub"
+  "lic\030\007 \001(\010\022\032\n\022total_achievements\030\010 \001(\r\022\037\n"
+  "\027completion_achievements\030\t \001(\r\"E\n#CPlaye"
+  "r_GetUserAchievements_Request\022\017\n\007steamid"
+  "\030\001 \001(\004\022\r\n\005appid\030\002 \001(\r\"\322\003\n$CPlayer_GetUse"
+  "rAchievements_Response\022G\n\014achievements\030\001"
+  " \003(\01321.CPlayer_GetUserAchievements_Respo"
+  "nse.Achievement\022\026\n\016schema_version\030\002 \001(\005\022"
+  "\023\n\013schema_hash\030\003 \001(\r\022;\n\006groups\030\004 \003(\0132+.C"
+  "Player_GetUserAchievements_Response.Grou"
+  "p\032x\n\013Achievement\022\024\n\014internal_key\030\001 \001(\r\022\020"
+  "\n\010unlocked\030\002 \001(\010\022\023\n\013unlock_time\030\003 \001(\007\022\024\n"
+  "\014progress_int\030\004 \001(\005\022\026\n\016progress_float\030\005 "
+  "\001(\002\032}\n\005Group\022\017\n\007groupid\030\001 \001(\r\022\025\n\ris_achi"
+  "evable\030\002 \001(\010\022\036\n\026completed_achievements\030\003"
+  " \001(\r\022\024\n\014is_completed\030\004 \001(\010\022\026\n\016time_compl"
+  "eted\030\t \001(\007\"@\n/CPlayer_GetGlobalAchieveme"
+  "ntPercentages_Request\022\r\n\005appid\030\001 \001(\r\"\322\002\n"
+  "0CPlayer_GetGlobalAchievementPercentages"
+  "_Response\022S\n\014achievements\030\001 \003(\0132=.CPlaye"
+  "r_GetGlobalAchievementPercentages_Respon"
+  "se.Achievement\022G\n\006groups\030\002 \003(\01327.CPlayer"
+  "_GetGlobalAchievementPercentages_Respons"
+  "e.Group\032D\n\013Achievement\022\024\n\014internal_key\030\001"
+  " \001(\r\022\037\n\027player_percent_unlocked\030\002 \001(\002\032:\n"
+  "\005Group\022\017\n\007groupid\030\001 \001(\r\022 \n\030player_percen"
+  "t_completed\030\002 \001(\002\"\216\001\n\034CPlayer_GetUserSta"
+  "ts_Request\022\017\n\007steamid\030\001 \001(\004\022\r\n\005appid\030\002 \001"
+  "(\r\022\022\n\nsha_schema\030\003 \001(\014\022\021\n\tcrc_stats\030\004 \001("
+  "\r\022\022\n\ncrc_schema\030\005 \001(\r\022\023\n\013app_running\030\006 \001"
+  "(\010\"\314\002\n\035CPlayer_GetUserStats_Response\022\022\n\n"
+  "sha_schema\030\001 \001(\014\022\021\n\tcrc_stats\030\002 \001(\r\022\016\n\006s"
+  "chema\030\003 \001(\014\0223\n\005stats\030\004 \003(\0132$.CPlayer_Get"
+  "UserStats_Response.Stats\022\022\n\ncrc_schema\030\005"
+  " \001(\r\032;\n\013Unlock_Time\022\027\n\017achievement_bit\030\001"
+  " \001(\r\022\023\n\013unlock_time\030\002 \001(\007\032n\n\005Stats\022\017\n\007st"
+  "at_id\030\001 \001(\r\022\022\n\nstat_value\030\002 \001(\r\022@\n\014unloc"
+  "k_times\030\003 \003(\0132*.CPlayer_GetUserStats_Res"
+  "ponse.Unlock_Time\"3\n CPlayer_GetFavorite"
+  "Badge_Request\022\017\n\007steamid\030\001 \001(\004\"\260\001\n!CPlay"
+  "er_GetFavoriteBadge_Response\022\032\n\022has_favo"
+  "rite_badge\030\001 \001(\010\022\017\n\007badgeid\030\002 \001(\r\022\027\n\017com"
+  "munityitemid\030\003 \001(\004\022\021\n\titem_type\030\004 \001(\r\022\024\n"
+  "\014border_color\030\005 \001(\r\022\r\n\005appid\030\006 \001(\r\022\r\n\005le"
+  "vel\030\007 \001(\r\"L\n CPlayer_SetFavoriteBadge_Re"
+  "quest\022\027\n\017communityitemid\030\001 \001(\004\022\017\n\007badgei"
+  "d\030\002 \001(\r\"#\n!CPlayer_SetFavoriteBadge_Resp"
+  "onse\"\215\001\n\'CPlayer_GetProfileCustomization"
+  "_Request\022\017\n\007steamid\030\001 \001(\006\022\'\n\037include_ina"
+  "ctive_customizations\030\002 \001(\010\022(\n include_pu"
+  "rchased_customizations\030\003 \001(\010\"\315\002\n\030Profile"
+  "CustomizationSlot\022\014\n\004slot\030\001 \001(\r\022\r\n\005appid"
+  "\030\002 \001(\r\022\027\n\017publishedfileid\030\003 \001(\004\022\024\n\014item_"
+  "assetid\030\004 \001(\004\022\026\n\016item_contextid\030\005 \001(\004\022\r\n"
+  "\005notes\030\006 \001(\t\022\r\n\005title\030\007 \001(\t\022\021\n\taccountid"
+  "\030\010 \001(\r\022\017\n\007badgeid\030\t \001(\r\022\024\n\014border_color\030"
+  "\n \001(\r\022\024\n\014item_classid\030\013 \001(\004\022\027\n\017item_inst"
+  "anceid\030\014 \001(\004\0221\n\020ban_check_result\030\r \001(\0162\027"
+  ".EBanContentCheckResult\022\023\n\013replay_year\030\016"
+  " \001(\r\"\364\001\n\024ProfileCustomization\0226\n\022customi"
+  "zation_type\030\001 \001(\0162\032.EProfileCustomizatio"
+  "nType\022\r\n\005large\030\002 \001(\010\022(\n\005slots\030\003 \003(\0132\031.Pr"
+  "ofileCustomizationSlot\022\016\n\006active\030\004 \001(\010\0228"
+  "\n\023customization_style\030\005 \001(\0162\033.EProfileCu"
+  "stomizationStyle\022\022\n\npurchaseid\030\006 \001(\004\022\r\n\005"
+  "level\030\007 \001(\r\"/\n\014ProfileTheme\022\020\n\010theme_id\030"
+  "\001 \001(\t\022\r\n\005title\030\002 \001(\t\"1\n\022ProfilePreferenc"
+  "es\022\033\n\023hide_profile_awards\030\001 \001(\010\"\243\003\n(CPla"
+  "yer_GetProfileCustomization_Response\022-\n\016"
+  "customizations\030\001 \003(\0132\025.ProfileCustomizat"
+  "ion\022\027\n\017slots_available\030\002 \001(\r\022$\n\rprofile_"
+  "theme\030\003 \001(\0132\r.ProfileTheme\022b\n\030purchased_"
+  "customizations\030\004 \003(\0132@.CPlayer_GetProfil"
+  "eCustomization_Response.PurchasedCustomi"
+  "zation\0220\n\023profile_preferences\030\005 \001(\0132\023.Pr"
+  "ofilePreferences\032s\n\026PurchasedCustomizati"
   "on\022\022\n\npurchaseid\030\001 \001(\004\0226\n\022customization_"
-  "type\030\002 \001(\0162\032.EProfileCustomizationType\"O"
-  "\n<CPlayer_GetPurchasedAndUpgradedProfile"
-  "Customizations_Request\022\017\n\007steamid\030\001 \001(\006\""
-  "\360\003\n=CPlayer_GetPurchasedAndUpgradedProfi"
-  "leCustomizations_Response\022w\n\030purchased_c"
-  "ustomizations\030\001 \003(\0132U.CPlayer_GetPurchas"
-  "edAndUpgradedProfileCustomizations_Respo"
-  "nse.PurchasedCustomization\022u\n\027upgraded_c"
-  "ustomizations\030\002 \003(\0132T.CPlayer_GetPurchas"
-  "edAndUpgradedProfileCustomizations_Respo"
-  "nse.UpgradedCustomization\032_\n\026PurchasedCu"
-  "stomization\0226\n\022customization_type\030\001 \001(\0162"
-  "\032.EProfileCustomizationType\022\r\n\005count\030\002 \001"
-  "(\r\032^\n\025UpgradedCustomization\0226\n\022customiza"
-  "tion_type\030\001 \001(\0162\032.EProfileCustomizationT"
-  "ype\022\r\n\005level\030\002 \001(\r\"+\n)CPlayer_GetProfile"
-  "ThemesAvailable_Request\"S\n*CPlayer_GetPr"
-  "ofileThemesAvailable_Response\022%\n\016profile"
-  "_themes\030\001 \003(\0132\r.ProfileTheme\"3\n\037CPlayer_"
-  "SetProfileTheme_Request\022\020\n\010theme_id\030\001 \001("
-  "\t\"\"\n CPlayer_SetProfileTheme_Response\"Y\n"
-  "%CPlayer_SetProfilePreferences_Request\0220"
-  "\n\023profile_preferences\030\001 \001(\0132\023.ProfilePre"
-  "ferences\"(\n&CPlayer_SetProfilePreference"
-  "s_Response\"I\n#CPlayer_PostStatusToFriend"
-  "s_Request\022\r\n\005appid\030\001 \001(\r\022\023\n\013status_text\030"
-  "\002 \001(\t\"&\n$CPlayer_PostStatusToFriends_Res"
-  "ponse\"B\n\037CPlayer_GetPostedStatus_Request"
-  "\022\017\n\007steamid\030\001 \001(\004\022\016\n\006postid\030\002 \001(\004\"z\n CPl"
-  "ayer_GetPostedStatus_Response\022\021\n\taccount"
-  "id\030\001 \001(\r\022\016\n\006postid\030\002 \001(\004\022\023\n\013status_text\030"
-  "\003 \001(\t\022\017\n\007deleted\030\004 \001(\010\022\r\n\005appid\030\005 \001(\r\"4\n"
-  "\"CPlayer_DeletePostedStatus_Request\022\016\n\006p"
-  "ostid\030\001 \001(\004\"%\n#CPlayer_DeletePostedStatu"
-  "s_Response\"=\n\"CPlayer_GetLastPlayedTimes"
-  "_Request\022\027\n\017min_last_played\030\001 \001(\r\"\341\004\n#CP"
-  "layer_GetLastPlayedTimes_Response\0228\n\005gam"
-  "es\030\001 \003(\0132).CPlayer_GetLastPlayedTimes_Re"
-  "sponse.Game\032\377\003\n\004Game\022\r\n\005appid\030\001 \001(\005\022\025\n\rl"
-  "ast_playtime\030\002 \001(\r\022\027\n\017playtime_2weeks\030\003 "
-  "\001(\005\022\030\n\020playtime_forever\030\004 \001(\005\022\026\n\016first_p"
-  "laytime\030\005 \001(\r\022 \n\030playtime_windows_foreve"
-  "r\030\006 \001(\005\022\034\n\024playtime_mac_forever\030\007 \001(\005\022\036\n"
-  "\026playtime_linux_forever\030\010 \001(\005\022\035\n\025playtim"
-  "e_deck_forever\030\020 \001(\005\022\036\n\026first_windows_pl"
-  "aytime\030\t \001(\r\022\032\n\022first_mac_playtime\030\n \001(\r"
-  "\022\034\n\024first_linux_playtime\030\013 \001(\r\022\033\n\023first_"
-  "deck_playtime\030\021 \001(\r\022\035\n\025last_windows_play"
-  "time\030\014 \001(\r\022\031\n\021last_mac_playtime\030\r \001(\r\022\033\n"
-  "\023last_linux_playtime\030\016 \001(\r\022\032\n\022last_deck_"
-  "playtime\030\022 \001(\r\022\035\n\025playtime_disconnected\030"
-  "\017 \001(\r\"$\n\"CPlayer_GetTimeSSAAccepted_Requ"
-  "est\"z\n#CPlayer_GetTimeSSAAccepted_Respon"
-  "se\022\031\n\021time_ssa_accepted\030\001 \001(\r\022\030\n\020time_ss"
-  "a_updated\030\002 \001(\r\022\036\n\026time_chinassa_accepte"
-  "d\030\003 \001(\r\"]\n\031CPlayer_AcceptSSA_Request\022\'\n\016"
-  "agreement_type\030\001 \001(\0162\017.EAgreementType\022\027\n"
-  "\017time_signed_utc\030\002 \001(\r\"\034\n\032CPlayer_Accept"
-  "SSA_Response\"!\n\037CPlayer_GetNicknameList_"
-  "Request\"\236\001\n CPlayer_GetNicknameList_Resp"
-  "onse\022C\n\tnicknames\030\001 \003(\01320.CPlayer_GetNic"
-  "knameList_Response.PlayerNickname\0325\n\016Pla"
-  "yerNickname\022\021\n\taccountid\030\001 \001(\007\022\020\n\010nickna"
-  "me\030\002 \001(\t\")\n\'CPlayer_GetPerFriendPreferen"
-  "ces_Request\"\271\003\n\024PerFriendPreferences\022\021\n\t"
-  "accountid\030\001 \001(\007\022\020\n\010nickname\030\002 \001(\t\0227\n\030not"
-  "ifications_showingame\030\003 \001(\0162\025.ENotificat"
-  "ionSetting\0227\n\030notifications_showonline\030\004"
-  " \001(\0162\025.ENotificationSetting\0229\n\032notificat"
-  "ions_showmessages\030\005 \001(\0162\025.ENotificationS"
-  "etting\0220\n\021sounds_showingame\030\006 \001(\0162\025.ENot"
-  "ificationSetting\0220\n\021sounds_showonline\030\007 "
-  "\001(\0162\025.ENotificationSetting\0222\n\023sounds_sho"
-  "wmessages\030\010 \001(\0162\025.ENotificationSetting\0227"
-  "\n\030notifications_sendmobile\030\t \001(\0162\025.ENoti"
-  "ficationSetting\"V\n(CPlayer_GetPerFriendP"
-  "references_Response\022*\n\013preferences\030\001 \003(\013"
-  "2\025.PerFriendPreferences\"U\n\'CPlayer_SetPe"
-  "rFriendPreferences_Request\022*\n\013preference"
-  "s\030\001 \001(\0132\025.PerFriendPreferences\"*\n(CPlaye"
-  "r_SetPerFriendPreferences_Response\",\n\031CP"
-  "layer_AddFriend_Request\022\017\n\007steamid\030\001 \001(\006"
-  "\"^\n\032CPlayer_AddFriend_Response\022\023\n\013invite"
-  "_sent\030\001 \001(\010\022\033\n\023friend_relationship\030\002 \001(\r"
-  "\022\016\n\006result\030\003 \001(\005\"/\n\034CPlayer_RemoveFriend"
-  "_Request\022\017\n\007steamid\030\001 \001(\006\"<\n\035CPlayer_Rem"
-  "oveFriend_Response\022\033\n\023friend_relationshi"
-  "p\030\001 \001(\r\"A\n\034CPlayer_IgnoreFriend_Request\022"
-  "\017\n\007steamid\030\001 \001(\006\022\020\n\010unignore\030\002 \001(\010\"<\n\035CP"
-  "layer_IgnoreFriend_Response\022\033\n\023friend_re"
-  "lationship\030\001 \001(\r\")\n\'CPlayer_GetCommunity"
-  "Preferences_Request\"\340\001\n\034CPlayer_Communit"
-  "yPreferences\022%\n\026parenthesize_nicknames\030\004"
-  " \001(\010:\005false\0220\n\023text_filter_setting\030\005 \001(\016"
-  "2\023.ETextFilterSetting\022(\n\032text_filter_ign"
-  "ore_friends\030\006 \001(\010:\004true\022\"\n\032text_filter_w"
-  "ords_revision\030\007 \001(\r\022\031\n\021timestamp_updated"
-  "\030\003 \001(\r\"\251\001\n(CPlayer_GetCommunityPreferenc"
-  "es_Response\0222\n\013preferences\030\001 \001(\0132\035.CPlay"
-  "er_CommunityPreferences\022I\n\036content_descr"
-  "iptor_preferences\030\002 \001(\0132!.UserContentDes"
-  "criptorPreferences\"]\n\'CPlayer_SetCommuni"
-  "tyPreferences_Request\0222\n\013preferences\030\001 \001"
-  "(\0132\035.CPlayer_CommunityPreferences\"*\n(CPl"
-  "ayer_SetCommunityPreferences_Response\"$\n"
-  "\"CPlayer_GetTextFilterWords_Request\"\216\001\n\027"
-  "CPlayer_TextFilterWords\022\'\n\037text_filter_c"
-  "ustom_banned_words\030\001 \003(\t\022&\n\036text_filter_"
-  "custom_clean_words\030\002 \003(\t\022\"\n\032text_filter_"
-  "words_revision\030\003 \001(\r\"N\n#CPlayer_GetTextF"
-  "ilterWords_Response\022\'\n\005words\030\001 \001(\0132\030.CPl"
-  "ayer_TextFilterWords\"@\n,CPlayer_GetNewSt"
-  "eamAnnouncementState_Request\022\020\n\010language"
-  "\030\001 \001(\005\"\303\001\n-CPlayer_GetNewSteamAnnounceme"
-  "ntState_Response\022*\n\005state\030\001 \001(\0162\033.ENewSt"
-  "eamAnnouncementState\022\035\n\025announcement_hea"
-  "dline\030\002 \001(\t\022\030\n\020announcement_url\030\003 \001(\t\022\023\n"
-  "\013time_posted\030\004 \001(\r\022\030\n\020announcement_gid\030\005"
-  " \001(\004\"`\n/CPlayer_UpdateSteamAnnouncementL"
-  "astRead_Request\022\030\n\020announcement_gid\030\001 \001("
-  "\004\022\023\n\013time_posted\030\002 \001(\r\"2\n0CPlayer_Update"
-  "SteamAnnouncementLastRead_Response\"$\n\"CP"
-  "layer_GetPrivacySettings_Request\"\314\001\n\020CPr"
-  "ivacySettings\022\025\n\rprivacy_state\030\001 \001(\005\022\037\n\027"
-  "privacy_state_inventory\030\002 \001(\005\022\033\n\023privacy"
-  "_state_gifts\030\003 \001(\005\022 \n\030privacy_state_owne"
-  "dgames\030\004 \001(\005\022\036\n\026privacy_state_playtime\030\005"
-  " \001(\005\022!\n\031privacy_state_friendslist\030\006 \001(\005\""
-  "R\n#CPlayer_GetPrivacySettings_Response\022+"
-  "\n\020privacy_settings\030\001 \001(\0132\021.CPrivacySetti"
-  "ngs\"3\n\"CPlayer_GetDurationControl_Reques"
-  "t\022\r\n\005appid\030\001 \001(\r\"\360\001\n#CPlayer_GetDuration"
-  "Control_Response\022\022\n\nis_enabled\030\001 \001(\010\022\017\n\007"
-  "seconds\030\002 \001(\005\022\025\n\rseconds_today\030\003 \001(\005\022\035\n\025"
-  "is_steamchina_account\030\004 \001(\010\022\027\n\017is_age_ve"
-  "rified\030\005 \001(\010\022\035\n\025seconds_allowed_today\030\006 "
-  "\001(\r\022 \n\030age_verification_pending\030\007 \001(\010\022\024\n"
-  "\014block_minors\030\010 \001(\010\"\347\001\n*CPlayer_RecordDi"
-  "sconnectedPlaytime_Request\022N\n\rplay_sessi"
-  "ons\030\003 \003(\01327.CPlayer_RecordDisconnectedPl"
-  "aytime_Request.PlayHistory\032i\n\013PlayHistor"
-  "y\022\r\n\005appid\030\001 \001(\r\022\032\n\022session_time_start\030\002"
-  " \001(\r\022\017\n\007seconds\030\003 \001(\r\022\017\n\007offline\030\004 \001(\010\022\r"
-  "\n\005owner\030\005 \001(\r\"-\n+CPlayer_RecordDisconnec"
-  "tedPlaytime_Response\"`\n$CPlayer_LastPlay"
-  "edTimes_Notification\0228\n\005games\030\001 \003(\0132).CP"
-  "layer_GetLastPlayedTimes_Response.Game\"j"
-  "\n*CPlayer_FriendNicknameChanged_Notifica"
-  "tion\022\021\n\taccountid\030\001 \001(\007\022\020\n\010nickname\030\002 \001("
-  "\t\022\027\n\017is_echo_to_self\030\003 \001(\010\"K\n6CPlayer_Fr"
-  "iendEquippedProfileItemsChanged_Notifica"
-  "tion\022\021\n\taccountid\030\001 \001(\007\"\304\001\n.CPlayer_NewS"
-  "teamAnnouncementState_Notification\022*\n\005st"
-  "ate\030\001 \001(\0162\033.ENewSteamAnnouncementState\022\035"
-  "\n\025announcement_headline\030\002 \001(\t\022\030\n\020announc"
-  "ement_url\030\003 \001(\t\022\023\n\013time_posted\030\004 \001(\r\022\030\n\020"
-  "announcement_gid\030\005 \001(\004\"\261\001\n0CPlayer_Commu"
-  "nityPreferencesChanged_Notification\0222\n\013p"
-  "references\030\001 \001(\0132\035.CPlayer_CommunityPref"
-  "erences\022I\n\036content_descriptor_preference"
-  "s\030\002 \001(\0132!.UserContentDescriptorPreferenc"
-  "es\"V\n+CPlayer_TextFilterWordsChanged_Not"
-  "ification\022\'\n\005words\030\001 \001(\0132\030.CPlayer_TextF"
-  "ilterWords\"q\n0CPlayer_PerFriendPreferenc"
-  "esChanged_Notification\022\021\n\taccountid\030\001 \001("
-  "\007\022*\n\013preferences\030\002 \001(\0132\025.PerFriendPrefer"
-  "ences\"Z\n+CPlayer_PrivacySettingsChanged_"
-  "Notification\022+\n\020privacy_settings\030\001 \001(\0132\021"
-  ".CPrivacySettings*\214\001\n\030EAchievementProgre"
-  "ssType\022&\n\"k_EAchievementProgressType_Inv"
-  "alid\020\000\022\"\n\036k_EAchievementProgressType_Int"
-  "\020\001\022$\n k_EAchievementProgressType_Float\020\002"
-  "*\231\002\n\032EProfileCustomizationStyle\022\'\n#k_EPr"
-  "ofileCustomizationStyleDefault\020\000\022(\n$k_EP"
-  "rofileCustomizationStyleSelected\020\001\022&\n\"k_"
-  "EProfileCustomizationStyleRarest\020\002\022*\n&k_"
-  "EProfileCustomizationStyleMostRecent\020\003\022&"
-  "\n\"k_EProfileCustomizationStyleRandom\020\004\022,"
-  "\n(k_EProfileCustomizationStyleHighestRat"
-  "ed\020\005*v\n\016EAgreementType\022%\n\030k_EAgreementTy"
-  "pe_Invalid\020\377\377\377\377\377\377\377\377\377\001\022\036\n\032k_EAgreementTyp"
-  "e_GlobalSSA\020\000\022\035\n\031k_EAgreementType_ChinaS"
-  "SA\020\001*\205\001\n\024ENotificationSetting\022*\n&k_ENoti"
-  "ficationSettingNotifyUseDefault\020\000\022 \n\034k_E"
-  "NotificationSettingAlways\020\001\022\037\n\033k_ENotifi"
-  "cationSettingNever\020\002*\260\001\n\022ETextFilterSett"
-  "ing\022(\n$k_ETextFilterSettingSteamLabOpted"
-  "Out\020\000\022\037\n\033k_ETextFilterSettingEnabled\020\001\022-"
-  "\n)k_ETextFilterSettingEnabledAllowProfan"
-  "ity\020\002\022 \n\034k_ETextFilterSettingDisabled\020\0032"
-  "\376.\n\006Player\022\216\001\n!GetRecentPlaytimeSessions"
-  "ForChild\0222.CPlayer_GetRecentPlaytimeSess"
-  "ionsForChild_Request\0323.CPlayer_GetRecent"
-  "PlaytimeSessionsForChild_Response\"\000\022g\n\024G"
-  "etPlayerLinkDetails\022%.CPlayer_GetPlayerL"
-  "inkDetails_Request\032&.CPlayer_GetPlayerLi"
-  "nkDetails_Response\"\000\022\221\001\n\"GetMutualFriend"
-  "sForIncomingInvites\0223.CPlayer_GetMutualF"
-  "riendsForIncomingInvites_Request\0324.CPlay"
-  "er_GetMutualFriendsForIncomingInvites_Re"
-  "sponse\"\000\022R\n\rGetOwnedGames\022\036.CPlayer_GetO"
-  "wnedGames_Request\032\037.CPlayer_GetOwnedGame"
-  "s_Response\"\000\022L\n\013GetPlayNext\022\034.CPlayer_Ge"
-  "tPlayNext_Request\032\035.CPlayer_GetPlayNext_"
-  "Response\"\000\022m\n\026GetFriendsGameplayInfo\022\'.C"
-  "Player_GetFriendsGameplayInfo_Request\032(."
-  "CPlayer_GetFriendsGameplayInfo_Response\""
-  "\000\022a\n\022GetGameBadgeLevels\022#.CPlayer_GetGam"
-  "eBadgeLevels_Request\032$.CPlayer_GetGameBa"
-  "dgeLevels_Response\"\000\022g\n\024GetProfileBackgr"
-  "ound\022%.CPlayer_GetProfileBackground_Requ"
-  "est\032&.CPlayer_GetProfileBackground_Respo"
-  "nse\"\000\022g\n\024SetProfileBackground\022%.CPlayer_"
-  "SetProfileBackground_Request\032&.CPlayer_S"
-  "etProfileBackground_Response\"\000\022s\n\030GetMin"
-  "iProfileBackground\022).CPlayer_GetMiniProf"
-  "ileBackground_Request\032*.CPlayer_GetMiniP"
-  "rofileBackground_Response\"\000\022s\n\030SetMiniPr"
-  "ofileBackground\022).CPlayer_SetMiniProfile"
-  "Background_Request\032*.CPlayer_SetMiniProf"
-  "ileBackground_Response\"\000\022U\n\016GetAvatarFra"
-  "me\022\037.CPlayer_GetAvatarFrame_Request\032 .CP"
-  "layer_GetAvatarFrame_Response\"\000\022U\n\016SetAv"
-  "atarFrame\022\037.CPlayer_SetAvatarFrame_Reque"
-  "st\032 .CPlayer_SetAvatarFrame_Response\"\000\022^"
-  "\n\021GetAnimatedAvatar\022\".CPlayer_GetAnimate"
-  "dAvatar_Request\032#.CPlayer_GetAnimatedAva"
-  "tar_Response\"\000\022^\n\021SetAnimatedAvatar\022\".CP"
-  "layer_SetAnimatedAvatar_Request\032#.CPlaye"
-  "r_SetAnimatedAvatar_Response\"\000\022s\n\030GetSte"
-  "amDeckKeyboardSkin\022).CPlayer_GetSteamDec"
-  "kKeyboardSkin_Request\032*.CPlayer_GetSteam"
-  "DeckKeyboardSkin_Response\"\000\022s\n\030SetSteamD"
-  "eckKeyboardSkin\022).CPlayer_SetSteamDeckKe"
-  "yboardSkin_Request\032*.CPlayer_SetSteamDec"
-  "kKeyboardSkin_Response\"\000\022g\n\024GetProfileIt"
-  "emsOwned\022%.CPlayer_GetProfileItemsOwned_"
-  "Request\032&.CPlayer_GetProfileItemsOwned_R"
-  "esponse\"\000\022p\n\027GetProfileItemsEquipped\022(.C"
-  "Player_GetProfileItemsEquipped_Request\032)"
-  ".CPlayer_GetProfileItemsEquipped_Respons"
-  "e\"\000\022|\n\033SetEquippedProfileItemFlags\022,.CPl"
-  "ayer_SetEquippedProfileItemFlags_Request"
-  "\032-.CPlayer_SetEquippedProfileItemFlags_R"
-  "esponse\"\000\022X\n\017GetEmoticonList\022 .CPlayer_G"
-  "etEmoticonList_Request\032!.CPlayer_GetEmot"
-  "iconList_Response\"\000\022v\n\031GetCommunityBadge"
-  "Progress\022*.CPlayer_GetCommunityBadgeProg"
-  "ress_Request\032+.CPlayer_GetCommunityBadge"
-  "Progress_Response\"\000\022y\n\032GetTopAchievement"
-  "sForGames\022+.CPlayer_GetTopAchievementsFo"
-  "rGames_Request\032,.CPlayer_GetTopAchieveme"
-  "ntsForGames_Response\"\000\022p\n\027GetAchievement"
-  "sProgress\022(.CPlayer_GetAchievementsProgr"
-  "ess_Request\032).CPlayer_GetAchievementsPro"
-  "gress_Response\"\000\022d\n\023GetGameAchievements\022"
-  "$.CPlayer_GetGameAchievements_Request\032%."
-  "CPlayer_GetGameAchievements_Response\"\000\022d"
-  "\n\023GetUserAchievements\022$.CPlayer_GetUserA"
-  "chievements_Request\032%.CPlayer_GetUserAch"
-  "ievements_Response\"\000\022\210\001\n\037GetGlobalAchiev"
-  "ementPercentages\0220.CPlayer_GetGlobalAchi"
-  "evementPercentages_Request\0321.CPlayer_Get"
-  "GlobalAchievementPercentages_Response\"\000\022"
-  "O\n\014GetUserStats\022\035.CPlayer_GetUserStats_R"
-  "equest\032\036.CPlayer_GetUserStats_Response\"\000"
-  "\022[\n\020GetFavoriteBadge\022!.CPlayer_GetFavori"
-  "teBadge_Request\032\".CPlayer_GetFavoriteBad"
-  "ge_Response\"\000\022[\n\020SetFavoriteBadge\022!.CPla"
-  "yer_SetFavoriteBadge_Request\032\".CPlayer_S"
-  "etFavoriteBadge_Response\"\000\022p\n\027GetProfile"
-  "Customization\022(.CPlayer_GetProfileCustom"
-  "ization_Request\032).CPlayer_GetProfileCust"
-  "omization_Response\"\000\022\216\001\n!GetPurchasedPro"
-  "fileCustomizations\0222.CPlayer_GetPurchase"
-  "dProfileCustomizations_Request\0323.CPlayer"
-  "_GetPurchasedProfileCustomizations_Respo"
-  "nse\"\000\022\257\001\n,GetPurchasedAndUpgradedProfile"
-  "Customizations\022=.CPlayer_GetPurchasedAnd"
-  "UpgradedProfileCustomizations_Request\032>."
-  "CPlayer_GetPurchasedAndUpgradedProfileCu"
-  "stomizations_Response\"\000\022v\n\031GetProfileThe"
-  "mesAvailable\022*.CPlayer_GetProfileThemesA"
-  "vailable_Request\032+.CPlayer_GetProfileThe"
-  "mesAvailable_Response\"\000\022X\n\017SetProfileThe"
-  "me\022 .CPlayer_SetProfileTheme_Request\032!.C"
-  "Player_SetProfileTheme_Response\"\000\022j\n\025Set"
-  "ProfilePreferences\022&.CPlayer_SetProfileP"
-  "references_Request\032\'.CPlayer_SetProfileP"
-  "references_Response\"\000\022d\n\023PostStatusToFri"
-  "ends\022$.CPlayer_PostStatusToFriends_Reque"
-  "st\032%.CPlayer_PostStatusToFriends_Respons"
-  "e\"\000\022X\n\017GetPostedStatus\022 .CPlayer_GetPost"
-  "edStatus_Request\032!.CPlayer_GetPostedStat"
-  "us_Response\"\000\022a\n\022DeletePostedStatus\022#.CP"
-  "layer_DeletePostedStatus_Request\032$.CPlay"
-  "er_DeletePostedStatus_Response\"\000\022g\n\030Clie"
-  "ntGetLastPlayedTimes\022#.CPlayer_GetLastPl"
-  "ayedTimes_Request\032$.CPlayer_GetLastPlaye"
-  "dTimes_Response\"\000\022a\n\022GetTimeSSAAccepted\022"
-  "#.CPlayer_GetTimeSSAAccepted_Request\032$.C"
-  "Player_GetTimeSSAAccepted_Response\"\000\022F\n\t"
-  "AcceptSSA\022\032.CPlayer_AcceptSSA_Request\032\033."
-  "CPlayer_AcceptSSA_Response\"\000\022X\n\017GetNickn"
-  "ameList\022 .CPlayer_GetNicknameList_Reques"
-  "t\032!.CPlayer_GetNicknameList_Response\"\000\022p"
-  "\n\027GetPerFriendPreferences\022(.CPlayer_GetP"
-  "erFriendPreferences_Request\032).CPlayer_Ge"
-  "tPerFriendPreferences_Response\"\000\022p\n\027SetP"
-  "erFriendPreferences\022(.CPlayer_SetPerFrie"
-  "ndPreferences_Request\032).CPlayer_SetPerFr"
-  "iendPreferences_Response\"\000\022F\n\tAddFriend\022"
-  "\032.CPlayer_AddFriend_Request\032\033.CPlayer_Ad"
-  "dFriend_Response\"\000\022O\n\014RemoveFriend\022\035.CPl"
-  "ayer_RemoveFriend_Request\032\036.CPlayer_Remo"
-  "veFriend_Response\"\000\022O\n\014IgnoreFriend\022\035.CP"
-  "layer_IgnoreFriend_Request\032\036.CPlayer_Ign"
-  "oreFriend_Response\"\000\022p\n\027GetCommunityPref"
-  "erences\022(.CPlayer_GetCommunityPreference"
-  "s_Request\032).CPlayer_GetCommunityPreferen"
-  "ces_Response\"\000\022p\n\027SetCommunityPreference"
-  "s\022(.CPlayer_SetCommunityPreferences_Requ"
-  "est\032).CPlayer_SetCommunityPreferences_Re"
-  "sponse\"\000\022a\n\022GetTextFilterWords\022#.CPlayer"
-  "_GetTextFilterWords_Request\032$.CPlayer_Ge"
-  "tTextFilterWords_Response\"\000\022\177\n\034GetNewSte"
-  "amAnnouncementState\022-.CPlayer_GetNewStea"
-  "mAnnouncementState_Request\032..CPlayer_Get"
-  "NewSteamAnnouncementState_Response\"\000\022\210\001\n"
-  "\037UpdateSteamAnnouncementLastRead\0220.CPlay"
-  "er_UpdateSteamAnnouncementLastRead_Reque"
-  "st\0321.CPlayer_UpdateSteamAnnouncementLast"
-  "Read_Response\"\000\022a\n\022GetPrivacySettings\022#."
-  "CPlayer_GetPrivacySettings_Request\032$.CPl"
-  "ayer_GetPrivacySettings_Response\"\000\022a\n\022Ge"
-  "tDurationControl\022#.CPlayer_GetDurationCo"
-  "ntrol_Request\032$.CPlayer_GetDurationContr"
-  "ol_Response\"\000\022y\n\032RecordDisconnectedPlayt"
-  "ime\022+.CPlayer_RecordDisconnectedPlaytime"
-  "_Request\032,.CPlayer_RecordDisconnectedPla"
-  "ytime_Response\"\0002\235\006\n\014PlayerClient\022M\n\025Not"
-  "ifyLastPlayedTimes\022%.CPlayer_LastPlayedT"
-  "imes_Notification\032\013.NoResponse\"\000\022Y\n\033Noti"
-  "fyFriendNicknameChanged\022+.CPlayer_Friend"
-  "NicknameChanged_Notification\032\013.NoRespons"
-  "e\"\000\022q\n\'NotifyFriendEquippedProfileItemsC"
-  "hanged\0227.CPlayer_FriendEquippedProfileIt"
-  "emsChanged_Notification\032\013.NoResponse\"\000\022a"
-  "\n\037NotifyNewSteamAnnouncementState\022/.CPla"
-  "yer_NewSteamAnnouncementState_Notificati"
-  "on\032\013.NoResponse\"\000\022e\n!NotifyCommunityPref"
-  "erencesChanged\0221.CPlayer_CommunityPrefer"
-  "encesChanged_Notification\032\013.NoResponse\"\000"
-  "\022[\n\034NotifyTextFilterWordsChanged\022,.CPlay"
-  "er_TextFilterWordsChanged_Notification\032\013"
-  ".NoResponse\"\000\022e\n!NotifyPerFriendPreferen"
-  "cesChanged\0221.CPlayer_PerFriendPreference"
-  "sChanged_Notification\032\013.NoResponse\"\000\022b\n#"
-  "NotifyPrivacyPrivacySettingsChanged\022,.CP"
-  "layer_PrivacySettingsChanged_Notificatio"
-  "n\032\013.NoResponse\"\000"
+  "type\030\002 \001(\0162\032.EProfileCustomizationType\022\r"
+  "\n\005level\030\003 \001(\r\"D\n1CPlayer_GetPurchasedPro"
+  "fileCustomizations_Request\022\017\n\007steamid\030\001 "
+  "\001(\006\"\210\002\n2CPlayer_GetPurchasedProfileCusto"
+  "mizations_Response\022l\n\030purchased_customiz"
+  "ations\030\001 \003(\0132J.CPlayer_GetPurchasedProfi"
+  "leCustomizations_Response.PurchasedCusto"
+  "mization\032d\n\026PurchasedCustomization\022\022\n\npu"
+  "rchaseid\030\001 \001(\004\0226\n\022customization_type\030\002 \001"
+  "(\0162\032.EProfileCustomizationType\"O\n<CPlaye"
+  "r_GetPurchasedAndUpgradedProfileCustomiz"
+  "ations_Request\022\017\n\007steamid\030\001 \001(\006\"\360\003\n=CPla"
+  "yer_GetPurchasedAndUpgradedProfileCustom"
+  "izations_Response\022w\n\030purchased_customiza"
+  "tions\030\001 \003(\0132U.CPlayer_GetPurchasedAndUpg"
+  "radedProfileCustomizations_Response.Purc"
+  "hasedCustomization\022u\n\027upgraded_customiza"
+  "tions\030\002 \003(\0132T.CPlayer_GetPurchasedAndUpg"
+  "radedProfileCustomizations_Response.Upgr"
+  "adedCustomization\032_\n\026PurchasedCustomizat"
+  "ion\0226\n\022customization_type\030\001 \001(\0162\032.EProfi"
+  "leCustomizationType\022\r\n\005count\030\002 \001(\r\032^\n\025Up"
+  "gradedCustomization\0226\n\022customization_typ"
+  "e\030\001 \001(\0162\032.EProfileCustomizationType\022\r\n\005l"
+  "evel\030\002 \001(\r\"+\n)CPlayer_GetProfileThemesAv"
+  "ailable_Request\"S\n*CPlayer_GetProfileThe"
+  "mesAvailable_Response\022%\n\016profile_themes\030"
+  "\001 \003(\0132\r.ProfileTheme\"3\n\037CPlayer_SetProfi"
+  "leTheme_Request\022\020\n\010theme_id\030\001 \001(\t\"\"\n CPl"
+  "ayer_SetProfileTheme_Response\"Y\n%CPlayer"
+  "_SetProfilePreferences_Request\0220\n\023profil"
+  "e_preferences\030\001 \001(\0132\023.ProfilePreferences"
+  "\"(\n&CPlayer_SetProfilePreferences_Respon"
+  "se\"I\n#CPlayer_PostStatusToFriends_Reques"
+  "t\022\r\n\005appid\030\001 \001(\r\022\023\n\013status_text\030\002 \001(\t\"&\n"
+  "$CPlayer_PostStatusToFriends_Response\"B\n"
+  "\037CPlayer_GetPostedStatus_Request\022\017\n\007stea"
+  "mid\030\001 \001(\004\022\016\n\006postid\030\002 \001(\004\"z\n CPlayer_Get"
+  "PostedStatus_Response\022\021\n\taccountid\030\001 \001(\r"
+  "\022\016\n\006postid\030\002 \001(\004\022\023\n\013status_text\030\003 \001(\t\022\017\n"
+  "\007deleted\030\004 \001(\010\022\r\n\005appid\030\005 \001(\r\"4\n\"CPlayer"
+  "_DeletePostedStatus_Request\022\016\n\006postid\030\001 "
+  "\001(\004\"%\n#CPlayer_DeletePostedStatus_Respon"
+  "se\"=\n\"CPlayer_GetLastPlayedTimes_Request"
+  "\022\027\n\017min_last_played\030\001 \001(\r\"\341\004\n#CPlayer_Ge"
+  "tLastPlayedTimes_Response\0228\n\005games\030\001 \003(\013"
+  "2).CPlayer_GetLastPlayedTimes_Response.G"
+  "ame\032\377\003\n\004Game\022\r\n\005appid\030\001 \001(\005\022\025\n\rlast_play"
+  "time\030\002 \001(\r\022\027\n\017playtime_2weeks\030\003 \001(\005\022\030\n\020p"
+  "laytime_forever\030\004 \001(\005\022\026\n\016first_playtime\030"
+  "\005 \001(\r\022 \n\030playtime_windows_forever\030\006 \001(\005\022"
+  "\034\n\024playtime_mac_forever\030\007 \001(\005\022\036\n\026playtim"
+  "e_linux_forever\030\010 \001(\005\022\035\n\025playtime_deck_f"
+  "orever\030\020 \001(\005\022\036\n\026first_windows_playtime\030\t"
+  " \001(\r\022\032\n\022first_mac_playtime\030\n \001(\r\022\034\n\024firs"
+  "t_linux_playtime\030\013 \001(\r\022\033\n\023first_deck_pla"
+  "ytime\030\021 \001(\r\022\035\n\025last_windows_playtime\030\014 \001"
+  "(\r\022\031\n\021last_mac_playtime\030\r \001(\r\022\033\n\023last_li"
+  "nux_playtime\030\016 \001(\r\022\032\n\022last_deck_playtime"
+  "\030\022 \001(\r\022\035\n\025playtime_disconnected\030\017 \001(\r\"$\n"
+  "\"CPlayer_GetTimeSSAAccepted_Request\"z\n#C"
+  "Player_GetTimeSSAAccepted_Response\022\031\n\021ti"
+  "me_ssa_accepted\030\001 \001(\r\022\030\n\020time_ssa_update"
+  "d\030\002 \001(\r\022\036\n\026time_chinassa_accepted\030\003 \001(\r\""
+  "]\n\031CPlayer_AcceptSSA_Request\022\'\n\016agreemen"
+  "t_type\030\001 \001(\0162\017.EAgreementType\022\027\n\017time_si"
+  "gned_utc\030\002 \001(\r\"\034\n\032CPlayer_AcceptSSA_Resp"
+  "onse\"!\n\037CPlayer_GetNicknameList_Request\""
+  "\236\001\n CPlayer_GetNicknameList_Response\022C\n\t"
+  "nicknames\030\001 \003(\01320.CPlayer_GetNicknameLis"
+  "t_Response.PlayerNickname\0325\n\016PlayerNickn"
+  "ame\022\021\n\taccountid\030\001 \001(\007\022\020\n\010nickname\030\002 \001(\t"
+  "\")\n\'CPlayer_GetPerFriendPreferences_Requ"
+  "est\"\271\003\n\024PerFriendPreferences\022\021\n\taccounti"
+  "d\030\001 \001(\007\022\020\n\010nickname\030\002 \001(\t\0227\n\030notificatio"
+  "ns_showingame\030\003 \001(\0162\025.ENotificationSetti"
+  "ng\0227\n\030notifications_showonline\030\004 \001(\0162\025.E"
+  "NotificationSetting\0229\n\032notifications_sho"
+  "wmessages\030\005 \001(\0162\025.ENotificationSetting\0220"
+  "\n\021sounds_showingame\030\006 \001(\0162\025.ENotificatio"
+  "nSetting\0220\n\021sounds_showonline\030\007 \001(\0162\025.EN"
+  "otificationSetting\0222\n\023sounds_showmessage"
+  "s\030\010 \001(\0162\025.ENotificationSetting\0227\n\030notifi"
+  "cations_sendmobile\030\t \001(\0162\025.ENotification"
+  "Setting\"V\n(CPlayer_GetPerFriendPreferenc"
+  "es_Response\022*\n\013preferences\030\001 \003(\0132\025.PerFr"
+  "iendPreferences\"U\n\'CPlayer_SetPerFriendP"
+  "references_Request\022*\n\013preferences\030\001 \001(\0132"
+  "\025.PerFriendPreferences\"*\n(CPlayer_SetPer"
+  "FriendPreferences_Response\",\n\031CPlayer_Ad"
+  "dFriend_Request\022\017\n\007steamid\030\001 \001(\006\"^\n\032CPla"
+  "yer_AddFriend_Response\022\023\n\013invite_sent\030\001 "
+  "\001(\010\022\033\n\023friend_relationship\030\002 \001(\r\022\016\n\006resu"
+  "lt\030\003 \001(\005\"/\n\034CPlayer_RemoveFriend_Request"
+  "\022\017\n\007steamid\030\001 \001(\006\"<\n\035CPlayer_RemoveFrien"
+  "d_Response\022\033\n\023friend_relationship\030\001 \001(\r\""
+  "A\n\034CPlayer_IgnoreFriend_Request\022\017\n\007steam"
+  "id\030\001 \001(\006\022\020\n\010unignore\030\002 \001(\010\"<\n\035CPlayer_Ig"
+  "noreFriend_Response\022\033\n\023friend_relationsh"
+  "ip\030\001 \001(\r\")\n\'CPlayer_GetCommunityPreferen"
+  "ces_Request\"\340\001\n\034CPlayer_CommunityPrefere"
+  "nces\022%\n\026parenthesize_nicknames\030\004 \001(\010:\005fa"
+  "lse\0220\n\023text_filter_setting\030\005 \001(\0162\023.EText"
+  "FilterSetting\022(\n\032text_filter_ignore_frie"
+  "nds\030\006 \001(\010:\004true\022\"\n\032text_filter_words_rev"
+  "ision\030\007 \001(\r\022\031\n\021timestamp_updated\030\003 \001(\r\"\251"
+  "\001\n(CPlayer_GetCommunityPreferences_Respo"
+  "nse\0222\n\013preferences\030\001 \001(\0132\035.CPlayer_Commu"
+  "nityPreferences\022I\n\036content_descriptor_pr"
+  "eferences\030\002 \001(\0132!.UserContentDescriptorP"
+  "references\"]\n\'CPlayer_SetCommunityPrefer"
+  "ences_Request\0222\n\013preferences\030\001 \001(\0132\035.CPl"
+  "ayer_CommunityPreferences\"*\n(CPlayer_Set"
+  "CommunityPreferences_Response\"$\n\"CPlayer"
+  "_GetTextFilterWords_Request\"\216\001\n\027CPlayer_"
+  "TextFilterWords\022\'\n\037text_filter_custom_ba"
+  "nned_words\030\001 \003(\t\022&\n\036text_filter_custom_c"
+  "lean_words\030\002 \003(\t\022\"\n\032text_filter_words_re"
+  "vision\030\003 \001(\r\"N\n#CPlayer_GetTextFilterWor"
+  "ds_Response\022\'\n\005words\030\001 \001(\0132\030.CPlayer_Tex"
+  "tFilterWords\"@\n,CPlayer_GetNewSteamAnnou"
+  "ncementState_Request\022\020\n\010language\030\001 \001(\005\"\303"
+  "\001\n-CPlayer_GetNewSteamAnnouncementState_"
+  "Response\022*\n\005state\030\001 \001(\0162\033.ENewSteamAnnou"
+  "ncementState\022\035\n\025announcement_headline\030\002 "
+  "\001(\t\022\030\n\020announcement_url\030\003 \001(\t\022\023\n\013time_po"
+  "sted\030\004 \001(\r\022\030\n\020announcement_gid\030\005 \001(\004\"`\n/"
+  "CPlayer_UpdateSteamAnnouncementLastRead_"
+  "Request\022\030\n\020announcement_gid\030\001 \001(\004\022\023\n\013tim"
+  "e_posted\030\002 \001(\r\"2\n0CPlayer_UpdateSteamAnn"
+  "ouncementLastRead_Response\"$\n\"CPlayer_Ge"
+  "tPrivacySettings_Request\"\314\001\n\020CPrivacySet"
+  "tings\022\025\n\rprivacy_state\030\001 \001(\005\022\037\n\027privacy_"
+  "state_inventory\030\002 \001(\005\022\033\n\023privacy_state_g"
+  "ifts\030\003 \001(\005\022 \n\030privacy_state_ownedgames\030\004"
+  " \001(\005\022\036\n\026privacy_state_playtime\030\005 \001(\005\022!\n\031"
+  "privacy_state_friendslist\030\006 \001(\005\"R\n#CPlay"
+  "er_GetPrivacySettings_Response\022+\n\020privac"
+  "y_settings\030\001 \001(\0132\021.CPrivacySettings\"3\n\"C"
+  "Player_GetDurationControl_Request\022\r\n\005app"
+  "id\030\001 \001(\r\"\360\001\n#CPlayer_GetDurationControl_"
+  "Response\022\022\n\nis_enabled\030\001 \001(\010\022\017\n\007seconds\030"
+  "\002 \001(\005\022\025\n\rseconds_today\030\003 \001(\005\022\035\n\025is_steam"
+  "china_account\030\004 \001(\010\022\027\n\017is_age_verified\030\005"
+  " \001(\010\022\035\n\025seconds_allowed_today\030\006 \001(\r\022 \n\030a"
+  "ge_verification_pending\030\007 \001(\010\022\024\n\014block_m"
+  "inors\030\010 \001(\010\"\347\001\n*CPlayer_RecordDisconnect"
+  "edPlaytime_Request\022N\n\rplay_sessions\030\003 \003("
+  "\01327.CPlayer_RecordDisconnectedPlaytime_R"
+  "equest.PlayHistory\032i\n\013PlayHistory\022\r\n\005app"
+  "id\030\001 \001(\r\022\032\n\022session_time_start\030\002 \001(\r\022\017\n\007"
+  "seconds\030\003 \001(\r\022\017\n\007offline\030\004 \001(\010\022\r\n\005owner\030"
+  "\005 \001(\r\"-\n+CPlayer_RecordDisconnectedPlayt"
+  "ime_Response\"V\n\"CPlayer_GetMiniprofileDa"
+  "ta_Request\022\017\n\007steamid\030\001 \001(\006\022\r\n\005appid\030\002 \001"
+  "(\r\022\020\n\010language\030\003 \001(\t\"\272\007\n#CPlayer_GetMini"
+  "profileData_Response\022\r\n\005level\030\001 \001(\r\022\024\n\014p"
+  "ersona_name\030\002 \001(\t\022\023\n\013avatar_hash\030\003 \001(\t\022\020"
+  "\n\010nickname\030\004 \001(\t\022J\n\016favorite_badge\030\005 \001(\013"
+  "22.CPlayer_GetMiniprofileData_Response.F"
+  "avoriteBadge\022\?\n\010playtime\030\006 \001(\0132-.CPlayer"
+  "_GetMiniprofileData_Response.Playtime\022<\n"
+  "\007in_game\030\007 \001(\0132+.CPlayer_GetMiniprofileD"
+  "ata_Response.InGame\022-\n\027mini_profile_back"
+  "ground\030\010 \001(\0132\014.ProfileItem\022\"\n\014avatar_fra"
+  "me\030\t \001(\0132\014.ProfileItem\022%\n\017animated_avata"
+  "r\030\n \001(\0132\014.ProfileItem\022\034\n\024golden_profile_"
+  "appid\030\013 \001(\r\032\250\001\n\rFavoriteBadge\022\017\n\007badgeid"
+  "\030\001 \001(\r\022\r\n\005appid\030\002 \001(\r\022\024\n\014border_color\030\003 "
+  "\001(\r\022\r\n\005level\030\004 \001(\r\022\n\n\002xp\030\005 \001(\r\022\014\n\004name\030\006"
+  " \001(\t\022\014\n\004icon\030\007 \001(\t\022\021\n\tgame_name\030\010 \001(\t\022\027\n"
+  "\017completion_time\030\t \001(\r\032=\n\010Playtime\022\027\n\017pl"
+  "aytime_2weeks\030\001 \001(\005\022\030\n\020playtime_forever\030"
+  "\002 \001(\005\032-\n\017RichPresenceKey\022\013\n\003key\030\001 \001(\t\022\r\n"
+  "\005value\030\002 \001(\t\032\312\001\n\006InGame\022\024\n\014is_non_steam\030"
+  "\001 \001(\010\022\014\n\004name\030\002 \001(\t\022\r\n\005appid\030\003 \001(\r\022K\n\rri"
+  "ch_presence\030\004 \003(\01324.CPlayer_GetMiniprofi"
+  "leData_Response.RichPresenceKey\022\017\n\007os_ty"
+  "pe\030\005 \001(\005\022\032\n\022gaming_device_type\030\006 \001(\005\022\023\n\013"
+  "device_name\030\007 \001(\t\"`\n$CPlayer_LastPlayedT"
+  "imes_Notification\0228\n\005games\030\001 \003(\0132).CPlay"
+  "er_GetLastPlayedTimes_Response.Game\"j\n*C"
+  "Player_FriendNicknameChanged_Notificatio"
+  "n\022\021\n\taccountid\030\001 \001(\007\022\020\n\010nickname\030\002 \001(\t\022\027"
+  "\n\017is_echo_to_self\030\003 \001(\010\"K\n6CPlayer_Frien"
+  "dEquippedProfileItemsChanged_Notificatio"
+  "n\022\021\n\taccountid\030\001 \001(\007\"\304\001\n.CPlayer_NewStea"
+  "mAnnouncementState_Notification\022*\n\005state"
+  "\030\001 \001(\0162\033.ENewSteamAnnouncementState\022\035\n\025a"
+  "nnouncement_headline\030\002 \001(\t\022\030\n\020announceme"
+  "nt_url\030\003 \001(\t\022\023\n\013time_posted\030\004 \001(\r\022\030\n\020ann"
+  "ouncement_gid\030\005 \001(\004\"\261\001\n0CPlayer_Communit"
+  "yPreferencesChanged_Notification\0222\n\013pref"
+  "erences\030\001 \001(\0132\035.CPlayer_CommunityPrefere"
+  "nces\022I\n\036content_descriptor_preferences\030\002"
+  " \001(\0132!.UserContentDescriptorPreferences\""
+  "V\n+CPlayer_TextFilterWordsChanged_Notifi"
+  "cation\022\'\n\005words\030\001 \001(\0132\030.CPlayer_TextFilt"
+  "erWords\"q\n0CPlayer_PerFriendPreferencesC"
+  "hanged_Notification\022\021\n\taccountid\030\001 \001(\007\022*"
+  "\n\013preferences\030\002 \001(\0132\025.PerFriendPreferenc"
+  "es\"Z\n+CPlayer_PrivacySettingsChanged_Not"
+  "ification\022+\n\020privacy_settings\030\001 \001(\0132\021.CP"
+  "rivacySettings*\214\001\n\030EAchievementProgressT"
+  "ype\022&\n\"k_EAchievementProgressType_Invali"
+  "d\020\000\022\"\n\036k_EAchievementProgressType_Int\020\001\022"
+  "$\n k_EAchievementProgressType_Float\020\002*\231\002"
+  "\n\032EProfileCustomizationStyle\022\'\n#k_EProfi"
+  "leCustomizationStyleDefault\020\000\022(\n$k_EProf"
+  "ileCustomizationStyleSelected\020\001\022&\n\"k_EPr"
+  "ofileCustomizationStyleRarest\020\002\022*\n&k_EPr"
+  "ofileCustomizationStyleMostRecent\020\003\022&\n\"k"
+  "_EProfileCustomizationStyleRandom\020\004\022,\n(k"
+  "_EProfileCustomizationStyleHighestRated\020"
+  "\005*v\n\016EAgreementType\022%\n\030k_EAgreementType_"
+  "Invalid\020\377\377\377\377\377\377\377\377\377\001\022\036\n\032k_EAgreementType_G"
+  "lobalSSA\020\000\022\035\n\031k_EAgreementType_ChinaSSA\020"
+  "\001*\205\001\n\024ENotificationSetting\022*\n&k_ENotific"
+  "ationSettingNotifyUseDefault\020\000\022 \n\034k_ENot"
+  "ificationSettingAlways\020\001\022\037\n\033k_ENotificat"
+  "ionSettingNever\020\002*\260\001\n\022ETextFilterSetting"
+  "\022(\n$k_ETextFilterSettingSteamLabOptedOut"
+  "\020\000\022\037\n\033k_ETextFilterSettingEnabled\020\001\022-\n)k"
+  "_ETextFilterSettingEnabledAllowProfanity"
+  "\020\002\022 \n\034k_ETextFilterSettingDisabled\020\0032\341/\n"
+  "\006Player\022\216\001\n!GetRecentPlaytimeSessionsFor"
+  "Child\0222.CPlayer_GetRecentPlaytimeSession"
+  "sForChild_Request\0323.CPlayer_GetRecentPla"
+  "ytimeSessionsForChild_Response\"\000\022g\n\024GetP"
+  "layerLinkDetails\022%.CPlayer_GetPlayerLink"
+  "Details_Request\032&.CPlayer_GetPlayerLinkD"
+  "etails_Response\"\000\022\221\001\n\"GetMutualFriendsFo"
+  "rIncomingInvites\0223.CPlayer_GetMutualFrie"
+  "ndsForIncomingInvites_Request\0324.CPlayer_"
+  "GetMutualFriendsForIncomingInvites_Respo"
+  "nse\"\000\022R\n\rGetOwnedGames\022\036.CPlayer_GetOwne"
+  "dGames_Request\032\037.CPlayer_GetOwnedGames_R"
+  "esponse\"\000\022L\n\013GetPlayNext\022\034.CPlayer_GetPl"
+  "ayNext_Request\032\035.CPlayer_GetPlayNext_Res"
+  "ponse\"\000\022m\n\026GetFriendsGameplayInfo\022\'.CPla"
+  "yer_GetFriendsGameplayInfo_Request\032(.CPl"
+  "ayer_GetFriendsGameplayInfo_Response\"\000\022a"
+  "\n\022GetGameBadgeLevels\022#.CPlayer_GetGameBa"
+  "dgeLevels_Request\032$.CPlayer_GetGameBadge"
+  "Levels_Response\"\000\022g\n\024GetProfileBackgroun"
+  "d\022%.CPlayer_GetProfileBackground_Request"
+  "\032&.CPlayer_GetProfileBackground_Response"
+  "\"\000\022g\n\024SetProfileBackground\022%.CPlayer_Set"
+  "ProfileBackground_Request\032&.CPlayer_SetP"
+  "rofileBackground_Response\"\000\022s\n\030GetMiniPr"
+  "ofileBackground\022).CPlayer_GetMiniProfile"
+  "Background_Request\032*.CPlayer_GetMiniProf"
+  "ileBackground_Response\"\000\022s\n\030SetMiniProfi"
+  "leBackground\022).CPlayer_SetMiniProfileBac"
+  "kground_Request\032*.CPlayer_SetMiniProfile"
+  "Background_Response\"\000\022U\n\016GetAvatarFrame\022"
+  "\037.CPlayer_GetAvatarFrame_Request\032 .CPlay"
+  "er_GetAvatarFrame_Response\"\000\022U\n\016SetAvata"
+  "rFrame\022\037.CPlayer_SetAvatarFrame_Request\032"
+  " .CPlayer_SetAvatarFrame_Response\"\000\022^\n\021G"
+  "etAnimatedAvatar\022\".CPlayer_GetAnimatedAv"
+  "atar_Request\032#.CPlayer_GetAnimatedAvatar"
+  "_Response\"\000\022^\n\021SetAnimatedAvatar\022\".CPlay"
+  "er_SetAnimatedAvatar_Request\032#.CPlayer_S"
+  "etAnimatedAvatar_Response\"\000\022s\n\030GetSteamD"
+  "eckKeyboardSkin\022).CPlayer_GetSteamDeckKe"
+  "yboardSkin_Request\032*.CPlayer_GetSteamDec"
+  "kKeyboardSkin_Response\"\000\022s\n\030SetSteamDeck"
+  "KeyboardSkin\022).CPlayer_SetSteamDeckKeybo"
+  "ardSkin_Request\032*.CPlayer_SetSteamDeckKe"
+  "yboardSkin_Response\"\000\022g\n\024GetProfileItems"
+  "Owned\022%.CPlayer_GetProfileItemsOwned_Req"
+  "uest\032&.CPlayer_GetProfileItemsOwned_Resp"
+  "onse\"\000\022p\n\027GetProfileItemsEquipped\022(.CPla"
+  "yer_GetProfileItemsEquipped_Request\032).CP"
+  "layer_GetProfileItemsEquipped_Response\"\000"
+  "\022|\n\033SetEquippedProfileItemFlags\022,.CPlaye"
+  "r_SetEquippedProfileItemFlags_Request\032-."
+  "CPlayer_SetEquippedProfileItemFlags_Resp"
+  "onse\"\000\022X\n\017GetEmoticonList\022 .CPlayer_GetE"
+  "moticonList_Request\032!.CPlayer_GetEmotico"
+  "nList_Response\"\000\022v\n\031GetCommunityBadgePro"
+  "gress\022*.CPlayer_GetCommunityBadgeProgres"
+  "s_Request\032+.CPlayer_GetCommunityBadgePro"
+  "gress_Response\"\000\022y\n\032GetTopAchievementsFo"
+  "rGames\022+.CPlayer_GetTopAchievementsForGa"
+  "mes_Request\032,.CPlayer_GetTopAchievements"
+  "ForGames_Response\"\000\022p\n\027GetAchievementsPr"
+  "ogress\022(.CPlayer_GetAchievementsProgress"
+  "_Request\032).CPlayer_GetAchievementsProgre"
+  "ss_Response\"\000\022d\n\023GetGameAchievements\022$.C"
+  "Player_GetGameAchievements_Request\032%.CPl"
+  "ayer_GetGameAchievements_Response\"\000\022d\n\023G"
+  "etUserAchievements\022$.CPlayer_GetUserAchi"
+  "evements_Request\032%.CPlayer_GetUserAchiev"
+  "ements_Response\"\000\022\210\001\n\037GetGlobalAchieveme"
+  "ntPercentages\0220.CPlayer_GetGlobalAchieve"
+  "mentPercentages_Request\0321.CPlayer_GetGlo"
+  "balAchievementPercentages_Response\"\000\022O\n\014"
+  "GetUserStats\022\035.CPlayer_GetUserStats_Requ"
+  "est\032\036.CPlayer_GetUserStats_Response\"\000\022[\n"
+  "\020GetFavoriteBadge\022!.CPlayer_GetFavoriteB"
+  "adge_Request\032\".CPlayer_GetFavoriteBadge_"
+  "Response\"\000\022[\n\020SetFavoriteBadge\022!.CPlayer"
+  "_SetFavoriteBadge_Request\032\".CPlayer_SetF"
+  "avoriteBadge_Response\"\000\022p\n\027GetProfileCus"
+  "tomization\022(.CPlayer_GetProfileCustomiza"
+  "tion_Request\032).CPlayer_GetProfileCustomi"
+  "zation_Response\"\000\022\216\001\n!GetPurchasedProfil"
+  "eCustomizations\0222.CPlayer_GetPurchasedPr"
+  "ofileCustomizations_Request\0323.CPlayer_Ge"
+  "tPurchasedProfileCustomizations_Response"
+  "\"\000\022\257\001\n,GetPurchasedAndUpgradedProfileCus"
+  "tomizations\022=.CPlayer_GetPurchasedAndUpg"
+  "radedProfileCustomizations_Request\032>.CPl"
+  "ayer_GetPurchasedAndUpgradedProfileCusto"
+  "mizations_Response\"\000\022v\n\031GetProfileThemes"
+  "Available\022*.CPlayer_GetProfileThemesAvai"
+  "lable_Request\032+.CPlayer_GetProfileThemes"
+  "Available_Response\"\000\022X\n\017SetProfileTheme\022"
+  " .CPlayer_SetProfileTheme_Request\032!.CPla"
+  "yer_SetProfileTheme_Response\"\000\022j\n\025SetPro"
+  "filePreferences\022&.CPlayer_SetProfilePref"
+  "erences_Request\032\'.CPlayer_SetProfilePref"
+  "erences_Response\"\000\022d\n\023PostStatusToFriend"
+  "s\022$.CPlayer_PostStatusToFriends_Request\032"
+  "%.CPlayer_PostStatusToFriends_Response\"\000"
+  "\022X\n\017GetPostedStatus\022 .CPlayer_GetPostedS"
+  "tatus_Request\032!.CPlayer_GetPostedStatus_"
+  "Response\"\000\022a\n\022DeletePostedStatus\022#.CPlay"
+  "er_DeletePostedStatus_Request\032$.CPlayer_"
+  "DeletePostedStatus_Response\"\000\022g\n\030ClientG"
+  "etLastPlayedTimes\022#.CPlayer_GetLastPlaye"
+  "dTimes_Request\032$.CPlayer_GetLastPlayedTi"
+  "mes_Response\"\000\022a\n\022GetTimeSSAAccepted\022#.C"
+  "Player_GetTimeSSAAccepted_Request\032$.CPla"
+  "yer_GetTimeSSAAccepted_Response\"\000\022F\n\tAcc"
+  "eptSSA\022\032.CPlayer_AcceptSSA_Request\032\033.CPl"
+  "ayer_AcceptSSA_Response\"\000\022X\n\017GetNickname"
+  "List\022 .CPlayer_GetNicknameList_Request\032!"
+  ".CPlayer_GetNicknameList_Response\"\000\022p\n\027G"
+  "etPerFriendPreferences\022(.CPlayer_GetPerF"
+  "riendPreferences_Request\032).CPlayer_GetPe"
+  "rFriendPreferences_Response\"\000\022p\n\027SetPerF"
+  "riendPreferences\022(.CPlayer_SetPerFriendP"
+  "references_Request\032).CPlayer_SetPerFrien"
+  "dPreferences_Response\"\000\022F\n\tAddFriend\022\032.C"
+  "Player_AddFriend_Request\032\033.CPlayer_AddFr"
+  "iend_Response\"\000\022O\n\014RemoveFriend\022\035.CPlaye"
+  "r_RemoveFriend_Request\032\036.CPlayer_RemoveF"
+  "riend_Response\"\000\022O\n\014IgnoreFriend\022\035.CPlay"
+  "er_IgnoreFriend_Request\032\036.CPlayer_Ignore"
+  "Friend_Response\"\000\022p\n\027GetCommunityPrefere"
+  "nces\022(.CPlayer_GetCommunityPreferences_R"
+  "equest\032).CPlayer_GetCommunityPreferences"
+  "_Response\"\000\022p\n\027SetCommunityPreferences\022("
+  ".CPlayer_SetCommunityPreferences_Request"
+  "\032).CPlayer_SetCommunityPreferences_Respo"
+  "nse\"\000\022a\n\022GetTextFilterWords\022#.CPlayer_Ge"
+  "tTextFilterWords_Request\032$.CPlayer_GetTe"
+  "xtFilterWords_Response\"\000\022\177\n\034GetNewSteamA"
+  "nnouncementState\022-.CPlayer_GetNewSteamAn"
+  "nouncementState_Request\032..CPlayer_GetNew"
+  "SteamAnnouncementState_Response\"\000\022\210\001\n\037Up"
+  "dateSteamAnnouncementLastRead\0220.CPlayer_"
+  "UpdateSteamAnnouncementLastRead_Request\032"
+  "1.CPlayer_UpdateSteamAnnouncementLastRea"
+  "d_Response\"\000\022a\n\022GetPrivacySettings\022#.CPl"
+  "ayer_GetPrivacySettings_Request\032$.CPlaye"
+  "r_GetPrivacySettings_Response\"\000\022a\n\022GetDu"
+  "rationControl\022#.CPlayer_GetDurationContr"
+  "ol_Request\032$.CPlayer_GetDurationControl_"
+  "Response\"\000\022y\n\032RecordDisconnectedPlaytime"
+  "\022+.CPlayer_RecordDisconnectedPlaytime_Re"
+  "quest\032,.CPlayer_RecordDisconnectedPlayti"
+  "me_Response\"\000\022a\n\022GetMiniprofileData\022#.CP"
+  "layer_GetMiniprofileData_Request\032$.CPlay"
+  "er_GetMiniprofileData_Response\"\0002\235\006\n\014Pla"
+  "yerClient\022M\n\025NotifyLastPlayedTimes\022%.CPl"
+  "ayer_LastPlayedTimes_Notification\032\013.NoRe"
+  "sponse\"\000\022Y\n\033NotifyFriendNicknameChanged\022"
+  "+.CPlayer_FriendNicknameChanged_Notifica"
+  "tion\032\013.NoResponse\"\000\022q\n\'NotifyFriendEquip"
+  "pedProfileItemsChanged\0227.CPlayer_FriendE"
+  "quippedProfileItemsChanged_Notification\032"
+  "\013.NoResponse\"\000\022a\n\037NotifyNewSteamAnnounce"
+  "mentState\022/.CPlayer_NewSteamAnnouncement"
+  "State_Notification\032\013.NoResponse\"\000\022e\n!Not"
+  "ifyCommunityPreferencesChanged\0221.CPlayer"
+  "_CommunityPreferencesChanged_Notificatio"
+  "n\032\013.NoResponse\"\000\022[\n\034NotifyTextFilterWord"
+  "sChanged\022,.CPlayer_TextFilterWordsChange"
+  "d_Notification\032\013.NoResponse\"\000\022e\n!NotifyP"
+  "erFriendPreferencesChanged\0221.CPlayer_Per"
+  "FriendPreferencesChanged_Notification\032\013."
+  "NoResponse\"\000\022b\n#NotifyPrivacyPrivacySett"
+  "ingsChanged\022,.CPlayer_PrivacySettingsCha"
+  "nged_Notification\032\013.NoResponse\"\000"
   ;
 static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_steammessages_5fplayer_2esteamclient_2eproto_deps[3] = {
   &::descriptor_table_enums_2eproto,
@@ -4919,8 +5161,8 @@ static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_steammessages_5fplayer_2esteamclient_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_steammessages_5fplayer_2esteamclient_2eproto = {
-  false, false, 27056, descriptor_table_protodef_steammessages_5fplayer_2esteamclient_2eproto, "steammessages_player.steamclient.proto", 
-  &descriptor_table_steammessages_5fplayer_2esteamclient_2eproto_once, descriptor_table_steammessages_5fplayer_2esteamclient_2eproto_deps, 3, 159,
+  false, false, 28232, descriptor_table_protodef_steammessages_5fplayer_2esteamclient_2eproto, "steammessages_player.steamclient.proto", 
+  &descriptor_table_steammessages_5fplayer_2esteamclient_2eproto_once, descriptor_table_steammessages_5fplayer_2esteamclient_2eproto_deps, 3, 165,
   schemas, file_default_instances, TableStruct_steammessages_5fplayer_2esteamclient_2eproto::offsets,
   file_level_metadata_steammessages_5fplayer_2esteamclient_2eproto, file_level_enum_descriptors_steammessages_5fplayer_2esteamclient_2eproto, file_level_service_descriptors_steammessages_5fplayer_2esteamclient_2eproto,
 };
@@ -8423,7 +8665,7 @@ class CPlayer_GetOwnedGames_Request::_Internal {
     (*has_bits)[0] |= 16u;
   }
   static void set_has_skip_unvetted_apps(HasBits* has_bits) {
-    (*has_bits)[0] |= 128u;
+    (*has_bits)[0] |= 256u;
   }
   static void set_has_language(HasBits* has_bits) {
     (*has_bits)[0] |= 1u;
@@ -8433,6 +8675,9 @@ class CPlayer_GetOwnedGames_Request::_Internal {
   }
   static void set_has_include_family_licenses(HasBits* has_bits) {
     (*has_bits)[0] |= 64u;
+  }
+  static void set_has_include_all_free_games(HasBits* has_bits) {
+    (*has_bits)[0] |= 128u;
   }
 };
 
@@ -8463,8 +8708,8 @@ void CPlayer_GetOwnedGames_Request::SharedCtor() {
 language_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
 ::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
     reinterpret_cast<char*>(&steamid_) - reinterpret_cast<char*>(this)),
-    0, static_cast<size_t>(reinterpret_cast<char*>(&include_family_licenses_) -
-    reinterpret_cast<char*>(&steamid_)) + sizeof(include_family_licenses_));
+    0, static_cast<size_t>(reinterpret_cast<char*>(&include_all_free_games_) -
+    reinterpret_cast<char*>(&steamid_)) + sizeof(include_all_free_games_));
 skip_unvetted_apps_ = true;
 }
 
@@ -8502,10 +8747,10 @@ void CPlayer_GetOwnedGames_Request::Clear() {
   }
   if (cached_has_bits & 0x000000feu) {
     ::memset(&steamid_, 0, static_cast<size_t>(
-        reinterpret_cast<char*>(&include_family_licenses_) -
-        reinterpret_cast<char*>(&steamid_)) + sizeof(include_family_licenses_));
-    skip_unvetted_apps_ = true;
+        reinterpret_cast<char*>(&include_all_free_games_) -
+        reinterpret_cast<char*>(&steamid_)) + sizeof(include_all_free_games_));
   }
+  skip_unvetted_apps_ = true;
   _has_bits_.Clear();
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
@@ -8600,6 +8845,14 @@ const char* CPlayer_GetOwnedGames_Request::_InternalParse(const char* ptr, ::PRO
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
+      // optional bool include_all_free_games = 10;
+      case 10:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 80)) {
+          _Internal::set_has_include_all_free_games(&has_bits);
+          include_all_free_games_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
       default: {
       handle_unusual:
         if ((tag & 7) == 4 || tag == 0) {
@@ -8661,7 +8914,7 @@ failure:
   }
 
   // optional bool skip_unvetted_apps = 6 [default = true];
-  if (cached_has_bits & 0x00000080u) {
+  if (cached_has_bits & 0x00000100u) {
     target = stream->EnsureSpace(target);
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteBoolToArray(6, this->_internal_skip_unvetted_apps(), target);
   }
@@ -8686,6 +8939,12 @@ failure:
   if (cached_has_bits & 0x00000040u) {
     target = stream->EnsureSpace(target);
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteBoolToArray(9, this->_internal_include_family_licenses(), target);
+  }
+
+  // optional bool include_all_free_games = 10;
+  if (cached_has_bits & 0x00000080u) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteBoolToArray(10, this->_internal_include_all_free_games(), target);
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -8754,12 +9013,17 @@ size_t CPlayer_GetOwnedGames_Request::ByteSizeLong() const {
       total_size += 1 + 1;
     }
 
-    // optional bool skip_unvetted_apps = 6 [default = true];
+    // optional bool include_all_free_games = 10;
     if (cached_has_bits & 0x00000080u) {
       total_size += 1 + 1;
     }
 
   }
+  // optional bool skip_unvetted_apps = 6 [default = true];
+  if (cached_has_bits & 0x00000100u) {
+    total_size += 1 + 1;
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     return ::PROTOBUF_NAMESPACE_ID::internal::ComputeUnknownFieldsSize(
         _internal_metadata_, total_size, &_cached_size_);
@@ -8816,9 +9080,12 @@ void CPlayer_GetOwnedGames_Request::MergeFrom(const CPlayer_GetOwnedGames_Reques
       include_family_licenses_ = from.include_family_licenses_;
     }
     if (cached_has_bits & 0x00000080u) {
-      skip_unvetted_apps_ = from.skip_unvetted_apps_;
+      include_all_free_games_ = from.include_all_free_games_;
     }
     _has_bits_[0] |= cached_has_bits;
+  }
+  if (cached_has_bits & 0x00000100u) {
+    _internal_set_skip_unvetted_apps(from._internal_skip_unvetted_apps());
   }
 }
 
@@ -8847,8 +9114,8 @@ void CPlayer_GetOwnedGames_Request::InternalSwap(CPlayer_GetOwnedGames_Request* 
   appids_filter_.InternalSwap(&other->appids_filter_);
   language_.Swap(&other->language_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(CPlayer_GetOwnedGames_Request, include_family_licenses_)
-      + sizeof(CPlayer_GetOwnedGames_Request::include_family_licenses_)
+      PROTOBUF_FIELD_OFFSET(CPlayer_GetOwnedGames_Request, include_all_free_games_)
+      + sizeof(CPlayer_GetOwnedGames_Request::include_all_free_games_)
       - PROTOBUF_FIELD_OFFSET(CPlayer_GetOwnedGames_Request, steamid_)>(
           reinterpret_cast<char*>(&steamid_),
           reinterpret_cast<char*>(&other->steamid_));
@@ -45454,6 +45721,2383 @@ void CPlayer_RecordDisconnectedPlaytime_Response::InternalSwap(CPlayer_RecordDis
 
 // ===================================================================
 
+class CPlayer_GetMiniprofileData_Request::_Internal {
+ public:
+  using HasBits = decltype(std::declval<CPlayer_GetMiniprofileData_Request>()._has_bits_);
+  static void set_has_steamid(HasBits* has_bits) {
+    (*has_bits)[0] |= 2u;
+  }
+  static void set_has_appid(HasBits* has_bits) {
+    (*has_bits)[0] |= 4u;
+  }
+  static void set_has_language(HasBits* has_bits) {
+    (*has_bits)[0] |= 1u;
+  }
+};
+
+CPlayer_GetMiniprofileData_Request::CPlayer_GetMiniprofileData_Request(::PROTOBUF_NAMESPACE_ID::Arena* arena)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena) {
+  SharedCtor();
+  RegisterArenaDtor(arena);
+  // @@protoc_insertion_point(arena_constructor:CPlayer_GetMiniprofileData_Request)
+}
+CPlayer_GetMiniprofileData_Request::CPlayer_GetMiniprofileData_Request(const CPlayer_GetMiniprofileData_Request& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message(),
+      _has_bits_(from._has_bits_) {
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  language_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (from._internal_has_language()) {
+    language_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, from._internal_language(), 
+      GetArena());
+  }
+  ::memcpy(&steamid_, &from.steamid_,
+    static_cast<size_t>(reinterpret_cast<char*>(&appid_) -
+    reinterpret_cast<char*>(&steamid_)) + sizeof(appid_));
+  // @@protoc_insertion_point(copy_constructor:CPlayer_GetMiniprofileData_Request)
+}
+
+void CPlayer_GetMiniprofileData_Request::SharedCtor() {
+language_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
+    reinterpret_cast<char*>(&steamid_) - reinterpret_cast<char*>(this)),
+    0, static_cast<size_t>(reinterpret_cast<char*>(&appid_) -
+    reinterpret_cast<char*>(&steamid_)) + sizeof(appid_));
+}
+
+CPlayer_GetMiniprofileData_Request::~CPlayer_GetMiniprofileData_Request() {
+  // @@protoc_insertion_point(destructor:CPlayer_GetMiniprofileData_Request)
+  SharedDtor();
+  _internal_metadata_.Delete<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+void CPlayer_GetMiniprofileData_Request::SharedDtor() {
+  GOOGLE_DCHECK(GetArena() == nullptr);
+  language_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+}
+
+void CPlayer_GetMiniprofileData_Request::ArenaDtor(void* object) {
+  CPlayer_GetMiniprofileData_Request* _this = reinterpret_cast< CPlayer_GetMiniprofileData_Request* >(object);
+  (void)_this;
+}
+void CPlayer_GetMiniprofileData_Request::RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena*) {
+}
+void CPlayer_GetMiniprofileData_Request::SetCachedSize(int size) const {
+  _cached_size_.Set(size);
+}
+
+void CPlayer_GetMiniprofileData_Request::Clear() {
+// @@protoc_insertion_point(message_clear_start:CPlayer_GetMiniprofileData_Request)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _has_bits_[0];
+  if (cached_has_bits & 0x00000001u) {
+    language_.ClearNonDefaultToEmpty();
+  }
+  if (cached_has_bits & 0x00000006u) {
+    ::memset(&steamid_, 0, static_cast<size_t>(
+        reinterpret_cast<char*>(&appid_) -
+        reinterpret_cast<char*>(&steamid_)) + sizeof(appid_));
+  }
+  _has_bits_.Clear();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* CPlayer_GetMiniprofileData_Request::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  _Internal::HasBits has_bits{};
+  while (!ctx->Done(&ptr)) {
+    ::PROTOBUF_NAMESPACE_ID::uint32 tag;
+    ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
+    CHK_(ptr);
+    switch (tag >> 3) {
+      // optional fixed64 steamid = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 9)) {
+          _Internal::set_has_steamid(&has_bits);
+          steamid_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<::PROTOBUF_NAMESPACE_ID::uint64>(ptr);
+          ptr += sizeof(::PROTOBUF_NAMESPACE_ID::uint64);
+        } else goto handle_unusual;
+        continue;
+      // optional uint32 appid = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 16)) {
+          _Internal::set_has_appid(&has_bits);
+          appid_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // optional string language = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 26)) {
+          auto str = _internal_mutable_language();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          #ifndef NDEBUG
+          ::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "CPlayer_GetMiniprofileData_Request.language");
+          #endif  // !NDEBUG
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      default: {
+      handle_unusual:
+        if ((tag & 7) == 4 || tag == 0) {
+          ctx->SetLastTag(tag);
+          goto success;
+        }
+        ptr = UnknownFieldParse(tag,
+            _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+            ptr, ctx);
+        CHK_(ptr != nullptr);
+        continue;
+      }
+    }  // switch
+  }  // while
+success:
+  _has_bits_.Or(has_bits);
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto success;
+#undef CHK_
+}
+
+::PROTOBUF_NAMESPACE_ID::uint8* CPlayer_GetMiniprofileData_Request::_InternalSerialize(
+    ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:CPlayer_GetMiniprofileData_Request)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = _has_bits_[0];
+  // optional fixed64 steamid = 1;
+  if (cached_has_bits & 0x00000002u) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteFixed64ToArray(1, this->_internal_steamid(), target);
+  }
+
+  // optional uint32 appid = 2;
+  if (cached_has_bits & 0x00000004u) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt32ToArray(2, this->_internal_appid(), target);
+  }
+
+  // optional string language = 3;
+  if (cached_has_bits & 0x00000001u) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->_internal_language().data(), static_cast<int>(this->_internal_language().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::SERIALIZE,
+      "CPlayer_GetMiniprofileData_Request.language");
+    target = stream->WriteStringMaybeAliased(
+        3, this->_internal_language(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:CPlayer_GetMiniprofileData_Request)
+  return target;
+}
+
+size_t CPlayer_GetMiniprofileData_Request::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:CPlayer_GetMiniprofileData_Request)
+  size_t total_size = 0;
+
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _has_bits_[0];
+  if (cached_has_bits & 0x00000007u) {
+    // optional string language = 3;
+    if (cached_has_bits & 0x00000001u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+          this->_internal_language());
+    }
+
+    // optional fixed64 steamid = 1;
+    if (cached_has_bits & 0x00000002u) {
+      total_size += 1 + 8;
+    }
+
+    // optional uint32 appid = 2;
+    if (cached_has_bits & 0x00000004u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt32Size(
+          this->_internal_appid());
+    }
+
+  }
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    return ::PROTOBUF_NAMESPACE_ID::internal::ComputeUnknownFieldsSize(
+        _internal_metadata_, total_size, &_cached_size_);
+  }
+  int cached_size = ::PROTOBUF_NAMESPACE_ID::internal::ToCachedSize(total_size);
+  SetCachedSize(cached_size);
+  return total_size;
+}
+
+void CPlayer_GetMiniprofileData_Request::MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) {
+// @@protoc_insertion_point(generalized_merge_from_start:CPlayer_GetMiniprofileData_Request)
+  GOOGLE_DCHECK_NE(&from, this);
+  const CPlayer_GetMiniprofileData_Request* source =
+      ::PROTOBUF_NAMESPACE_ID::DynamicCastToGenerated<CPlayer_GetMiniprofileData_Request>(
+          &from);
+  if (source == nullptr) {
+  // @@protoc_insertion_point(generalized_merge_from_cast_fail:CPlayer_GetMiniprofileData_Request)
+    ::PROTOBUF_NAMESPACE_ID::internal::ReflectionOps::Merge(from, this);
+  } else {
+  // @@protoc_insertion_point(generalized_merge_from_cast_success:CPlayer_GetMiniprofileData_Request)
+    MergeFrom(*source);
+  }
+}
+
+void CPlayer_GetMiniprofileData_Request::MergeFrom(const CPlayer_GetMiniprofileData_Request& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:CPlayer_GetMiniprofileData_Request)
+  GOOGLE_DCHECK_NE(&from, this);
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = from._has_bits_[0];
+  if (cached_has_bits & 0x00000007u) {
+    if (cached_has_bits & 0x00000001u) {
+      _internal_set_language(from._internal_language());
+    }
+    if (cached_has_bits & 0x00000002u) {
+      steamid_ = from.steamid_;
+    }
+    if (cached_has_bits & 0x00000004u) {
+      appid_ = from.appid_;
+    }
+    _has_bits_[0] |= cached_has_bits;
+  }
+}
+
+void CPlayer_GetMiniprofileData_Request::CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) {
+// @@protoc_insertion_point(generalized_copy_from_start:CPlayer_GetMiniprofileData_Request)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+void CPlayer_GetMiniprofileData_Request::CopyFrom(const CPlayer_GetMiniprofileData_Request& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:CPlayer_GetMiniprofileData_Request)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool CPlayer_GetMiniprofileData_Request::IsInitialized() const {
+  return true;
+}
+
+void CPlayer_GetMiniprofileData_Request::InternalSwap(CPlayer_GetMiniprofileData_Request* other) {
+  using std::swap;
+  _internal_metadata_.Swap<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(&other->_internal_metadata_);
+  swap(_has_bits_[0], other->_has_bits_[0]);
+  language_.Swap(&other->language_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(CPlayer_GetMiniprofileData_Request, appid_)
+      + sizeof(CPlayer_GetMiniprofileData_Request::appid_)
+      - PROTOBUF_FIELD_OFFSET(CPlayer_GetMiniprofileData_Request, steamid_)>(
+          reinterpret_cast<char*>(&steamid_),
+          reinterpret_cast<char*>(&other->steamid_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata CPlayer_GetMiniprofileData_Request::GetMetadata() const {
+  return GetMetadataStatic();
+}
+
+
+// ===================================================================
+
+class CPlayer_GetMiniprofileData_Response_FavoriteBadge::_Internal {
+ public:
+  using HasBits = decltype(std::declval<CPlayer_GetMiniprofileData_Response_FavoriteBadge>()._has_bits_);
+  static void set_has_badgeid(HasBits* has_bits) {
+    (*has_bits)[0] |= 8u;
+  }
+  static void set_has_appid(HasBits* has_bits) {
+    (*has_bits)[0] |= 16u;
+  }
+  static void set_has_border_color(HasBits* has_bits) {
+    (*has_bits)[0] |= 32u;
+  }
+  static void set_has_level(HasBits* has_bits) {
+    (*has_bits)[0] |= 64u;
+  }
+  static void set_has_xp(HasBits* has_bits) {
+    (*has_bits)[0] |= 128u;
+  }
+  static void set_has_name(HasBits* has_bits) {
+    (*has_bits)[0] |= 1u;
+  }
+  static void set_has_icon(HasBits* has_bits) {
+    (*has_bits)[0] |= 2u;
+  }
+  static void set_has_game_name(HasBits* has_bits) {
+    (*has_bits)[0] |= 4u;
+  }
+  static void set_has_completion_time(HasBits* has_bits) {
+    (*has_bits)[0] |= 256u;
+  }
+};
+
+CPlayer_GetMiniprofileData_Response_FavoriteBadge::CPlayer_GetMiniprofileData_Response_FavoriteBadge(::PROTOBUF_NAMESPACE_ID::Arena* arena)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena) {
+  SharedCtor();
+  RegisterArenaDtor(arena);
+  // @@protoc_insertion_point(arena_constructor:CPlayer_GetMiniprofileData_Response.FavoriteBadge)
+}
+CPlayer_GetMiniprofileData_Response_FavoriteBadge::CPlayer_GetMiniprofileData_Response_FavoriteBadge(const CPlayer_GetMiniprofileData_Response_FavoriteBadge& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message(),
+      _has_bits_(from._has_bits_) {
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  name_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (from._internal_has_name()) {
+    name_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, from._internal_name(), 
+      GetArena());
+  }
+  icon_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (from._internal_has_icon()) {
+    icon_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, from._internal_icon(), 
+      GetArena());
+  }
+  game_name_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (from._internal_has_game_name()) {
+    game_name_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, from._internal_game_name(), 
+      GetArena());
+  }
+  ::memcpy(&badgeid_, &from.badgeid_,
+    static_cast<size_t>(reinterpret_cast<char*>(&completion_time_) -
+    reinterpret_cast<char*>(&badgeid_)) + sizeof(completion_time_));
+  // @@protoc_insertion_point(copy_constructor:CPlayer_GetMiniprofileData_Response.FavoriteBadge)
+}
+
+void CPlayer_GetMiniprofileData_Response_FavoriteBadge::SharedCtor() {
+name_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+icon_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+game_name_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
+    reinterpret_cast<char*>(&badgeid_) - reinterpret_cast<char*>(this)),
+    0, static_cast<size_t>(reinterpret_cast<char*>(&completion_time_) -
+    reinterpret_cast<char*>(&badgeid_)) + sizeof(completion_time_));
+}
+
+CPlayer_GetMiniprofileData_Response_FavoriteBadge::~CPlayer_GetMiniprofileData_Response_FavoriteBadge() {
+  // @@protoc_insertion_point(destructor:CPlayer_GetMiniprofileData_Response.FavoriteBadge)
+  SharedDtor();
+  _internal_metadata_.Delete<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+void CPlayer_GetMiniprofileData_Response_FavoriteBadge::SharedDtor() {
+  GOOGLE_DCHECK(GetArena() == nullptr);
+  name_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  icon_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  game_name_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+}
+
+void CPlayer_GetMiniprofileData_Response_FavoriteBadge::ArenaDtor(void* object) {
+  CPlayer_GetMiniprofileData_Response_FavoriteBadge* _this = reinterpret_cast< CPlayer_GetMiniprofileData_Response_FavoriteBadge* >(object);
+  (void)_this;
+}
+void CPlayer_GetMiniprofileData_Response_FavoriteBadge::RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena*) {
+}
+void CPlayer_GetMiniprofileData_Response_FavoriteBadge::SetCachedSize(int size) const {
+  _cached_size_.Set(size);
+}
+
+void CPlayer_GetMiniprofileData_Response_FavoriteBadge::Clear() {
+// @@protoc_insertion_point(message_clear_start:CPlayer_GetMiniprofileData_Response.FavoriteBadge)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _has_bits_[0];
+  if (cached_has_bits & 0x00000007u) {
+    if (cached_has_bits & 0x00000001u) {
+      name_.ClearNonDefaultToEmpty();
+    }
+    if (cached_has_bits & 0x00000002u) {
+      icon_.ClearNonDefaultToEmpty();
+    }
+    if (cached_has_bits & 0x00000004u) {
+      game_name_.ClearNonDefaultToEmpty();
+    }
+  }
+  if (cached_has_bits & 0x000000f8u) {
+    ::memset(&badgeid_, 0, static_cast<size_t>(
+        reinterpret_cast<char*>(&xp_) -
+        reinterpret_cast<char*>(&badgeid_)) + sizeof(xp_));
+  }
+  completion_time_ = 0u;
+  _has_bits_.Clear();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* CPlayer_GetMiniprofileData_Response_FavoriteBadge::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  _Internal::HasBits has_bits{};
+  while (!ctx->Done(&ptr)) {
+    ::PROTOBUF_NAMESPACE_ID::uint32 tag;
+    ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
+    CHK_(ptr);
+    switch (tag >> 3) {
+      // optional uint32 badgeid = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 8)) {
+          _Internal::set_has_badgeid(&has_bits);
+          badgeid_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // optional uint32 appid = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 16)) {
+          _Internal::set_has_appid(&has_bits);
+          appid_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // optional uint32 border_color = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 24)) {
+          _Internal::set_has_border_color(&has_bits);
+          border_color_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // optional uint32 level = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 32)) {
+          _Internal::set_has_level(&has_bits);
+          level_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // optional uint32 xp = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 40)) {
+          _Internal::set_has_xp(&has_bits);
+          xp_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // optional string name = 6;
+      case 6:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 50)) {
+          auto str = _internal_mutable_name();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          #ifndef NDEBUG
+          ::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "CPlayer_GetMiniprofileData_Response.FavoriteBadge.name");
+          #endif  // !NDEBUG
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // optional string icon = 7;
+      case 7:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 58)) {
+          auto str = _internal_mutable_icon();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          #ifndef NDEBUG
+          ::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "CPlayer_GetMiniprofileData_Response.FavoriteBadge.icon");
+          #endif  // !NDEBUG
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // optional string game_name = 8;
+      case 8:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 66)) {
+          auto str = _internal_mutable_game_name();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          #ifndef NDEBUG
+          ::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "CPlayer_GetMiniprofileData_Response.FavoriteBadge.game_name");
+          #endif  // !NDEBUG
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // optional uint32 completion_time = 9;
+      case 9:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 72)) {
+          _Internal::set_has_completion_time(&has_bits);
+          completion_time_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      default: {
+      handle_unusual:
+        if ((tag & 7) == 4 || tag == 0) {
+          ctx->SetLastTag(tag);
+          goto success;
+        }
+        ptr = UnknownFieldParse(tag,
+            _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+            ptr, ctx);
+        CHK_(ptr != nullptr);
+        continue;
+      }
+    }  // switch
+  }  // while
+success:
+  _has_bits_.Or(has_bits);
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto success;
+#undef CHK_
+}
+
+::PROTOBUF_NAMESPACE_ID::uint8* CPlayer_GetMiniprofileData_Response_FavoriteBadge::_InternalSerialize(
+    ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:CPlayer_GetMiniprofileData_Response.FavoriteBadge)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = _has_bits_[0];
+  // optional uint32 badgeid = 1;
+  if (cached_has_bits & 0x00000008u) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt32ToArray(1, this->_internal_badgeid(), target);
+  }
+
+  // optional uint32 appid = 2;
+  if (cached_has_bits & 0x00000010u) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt32ToArray(2, this->_internal_appid(), target);
+  }
+
+  // optional uint32 border_color = 3;
+  if (cached_has_bits & 0x00000020u) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt32ToArray(3, this->_internal_border_color(), target);
+  }
+
+  // optional uint32 level = 4;
+  if (cached_has_bits & 0x00000040u) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt32ToArray(4, this->_internal_level(), target);
+  }
+
+  // optional uint32 xp = 5;
+  if (cached_has_bits & 0x00000080u) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt32ToArray(5, this->_internal_xp(), target);
+  }
+
+  // optional string name = 6;
+  if (cached_has_bits & 0x00000001u) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->_internal_name().data(), static_cast<int>(this->_internal_name().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::SERIALIZE,
+      "CPlayer_GetMiniprofileData_Response.FavoriteBadge.name");
+    target = stream->WriteStringMaybeAliased(
+        6, this->_internal_name(), target);
+  }
+
+  // optional string icon = 7;
+  if (cached_has_bits & 0x00000002u) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->_internal_icon().data(), static_cast<int>(this->_internal_icon().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::SERIALIZE,
+      "CPlayer_GetMiniprofileData_Response.FavoriteBadge.icon");
+    target = stream->WriteStringMaybeAliased(
+        7, this->_internal_icon(), target);
+  }
+
+  // optional string game_name = 8;
+  if (cached_has_bits & 0x00000004u) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->_internal_game_name().data(), static_cast<int>(this->_internal_game_name().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::SERIALIZE,
+      "CPlayer_GetMiniprofileData_Response.FavoriteBadge.game_name");
+    target = stream->WriteStringMaybeAliased(
+        8, this->_internal_game_name(), target);
+  }
+
+  // optional uint32 completion_time = 9;
+  if (cached_has_bits & 0x00000100u) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt32ToArray(9, this->_internal_completion_time(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:CPlayer_GetMiniprofileData_Response.FavoriteBadge)
+  return target;
+}
+
+size_t CPlayer_GetMiniprofileData_Response_FavoriteBadge::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:CPlayer_GetMiniprofileData_Response.FavoriteBadge)
+  size_t total_size = 0;
+
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _has_bits_[0];
+  if (cached_has_bits & 0x000000ffu) {
+    // optional string name = 6;
+    if (cached_has_bits & 0x00000001u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+          this->_internal_name());
+    }
+
+    // optional string icon = 7;
+    if (cached_has_bits & 0x00000002u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+          this->_internal_icon());
+    }
+
+    // optional string game_name = 8;
+    if (cached_has_bits & 0x00000004u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+          this->_internal_game_name());
+    }
+
+    // optional uint32 badgeid = 1;
+    if (cached_has_bits & 0x00000008u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt32Size(
+          this->_internal_badgeid());
+    }
+
+    // optional uint32 appid = 2;
+    if (cached_has_bits & 0x00000010u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt32Size(
+          this->_internal_appid());
+    }
+
+    // optional uint32 border_color = 3;
+    if (cached_has_bits & 0x00000020u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt32Size(
+          this->_internal_border_color());
+    }
+
+    // optional uint32 level = 4;
+    if (cached_has_bits & 0x00000040u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt32Size(
+          this->_internal_level());
+    }
+
+    // optional uint32 xp = 5;
+    if (cached_has_bits & 0x00000080u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt32Size(
+          this->_internal_xp());
+    }
+
+  }
+  // optional uint32 completion_time = 9;
+  if (cached_has_bits & 0x00000100u) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt32Size(
+        this->_internal_completion_time());
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    return ::PROTOBUF_NAMESPACE_ID::internal::ComputeUnknownFieldsSize(
+        _internal_metadata_, total_size, &_cached_size_);
+  }
+  int cached_size = ::PROTOBUF_NAMESPACE_ID::internal::ToCachedSize(total_size);
+  SetCachedSize(cached_size);
+  return total_size;
+}
+
+void CPlayer_GetMiniprofileData_Response_FavoriteBadge::MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) {
+// @@protoc_insertion_point(generalized_merge_from_start:CPlayer_GetMiniprofileData_Response.FavoriteBadge)
+  GOOGLE_DCHECK_NE(&from, this);
+  const CPlayer_GetMiniprofileData_Response_FavoriteBadge* source =
+      ::PROTOBUF_NAMESPACE_ID::DynamicCastToGenerated<CPlayer_GetMiniprofileData_Response_FavoriteBadge>(
+          &from);
+  if (source == nullptr) {
+  // @@protoc_insertion_point(generalized_merge_from_cast_fail:CPlayer_GetMiniprofileData_Response.FavoriteBadge)
+    ::PROTOBUF_NAMESPACE_ID::internal::ReflectionOps::Merge(from, this);
+  } else {
+  // @@protoc_insertion_point(generalized_merge_from_cast_success:CPlayer_GetMiniprofileData_Response.FavoriteBadge)
+    MergeFrom(*source);
+  }
+}
+
+void CPlayer_GetMiniprofileData_Response_FavoriteBadge::MergeFrom(const CPlayer_GetMiniprofileData_Response_FavoriteBadge& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:CPlayer_GetMiniprofileData_Response.FavoriteBadge)
+  GOOGLE_DCHECK_NE(&from, this);
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = from._has_bits_[0];
+  if (cached_has_bits & 0x000000ffu) {
+    if (cached_has_bits & 0x00000001u) {
+      _internal_set_name(from._internal_name());
+    }
+    if (cached_has_bits & 0x00000002u) {
+      _internal_set_icon(from._internal_icon());
+    }
+    if (cached_has_bits & 0x00000004u) {
+      _internal_set_game_name(from._internal_game_name());
+    }
+    if (cached_has_bits & 0x00000008u) {
+      badgeid_ = from.badgeid_;
+    }
+    if (cached_has_bits & 0x00000010u) {
+      appid_ = from.appid_;
+    }
+    if (cached_has_bits & 0x00000020u) {
+      border_color_ = from.border_color_;
+    }
+    if (cached_has_bits & 0x00000040u) {
+      level_ = from.level_;
+    }
+    if (cached_has_bits & 0x00000080u) {
+      xp_ = from.xp_;
+    }
+    _has_bits_[0] |= cached_has_bits;
+  }
+  if (cached_has_bits & 0x00000100u) {
+    _internal_set_completion_time(from._internal_completion_time());
+  }
+}
+
+void CPlayer_GetMiniprofileData_Response_FavoriteBadge::CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) {
+// @@protoc_insertion_point(generalized_copy_from_start:CPlayer_GetMiniprofileData_Response.FavoriteBadge)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+void CPlayer_GetMiniprofileData_Response_FavoriteBadge::CopyFrom(const CPlayer_GetMiniprofileData_Response_FavoriteBadge& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:CPlayer_GetMiniprofileData_Response.FavoriteBadge)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool CPlayer_GetMiniprofileData_Response_FavoriteBadge::IsInitialized() const {
+  return true;
+}
+
+void CPlayer_GetMiniprofileData_Response_FavoriteBadge::InternalSwap(CPlayer_GetMiniprofileData_Response_FavoriteBadge* other) {
+  using std::swap;
+  _internal_metadata_.Swap<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(&other->_internal_metadata_);
+  swap(_has_bits_[0], other->_has_bits_[0]);
+  name_.Swap(&other->name_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  icon_.Swap(&other->icon_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  game_name_.Swap(&other->game_name_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(CPlayer_GetMiniprofileData_Response_FavoriteBadge, completion_time_)
+      + sizeof(CPlayer_GetMiniprofileData_Response_FavoriteBadge::completion_time_)
+      - PROTOBUF_FIELD_OFFSET(CPlayer_GetMiniprofileData_Response_FavoriteBadge, badgeid_)>(
+          reinterpret_cast<char*>(&badgeid_),
+          reinterpret_cast<char*>(&other->badgeid_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata CPlayer_GetMiniprofileData_Response_FavoriteBadge::GetMetadata() const {
+  return GetMetadataStatic();
+}
+
+
+// ===================================================================
+
+class CPlayer_GetMiniprofileData_Response_Playtime::_Internal {
+ public:
+  using HasBits = decltype(std::declval<CPlayer_GetMiniprofileData_Response_Playtime>()._has_bits_);
+  static void set_has_playtime_2weeks(HasBits* has_bits) {
+    (*has_bits)[0] |= 1u;
+  }
+  static void set_has_playtime_forever(HasBits* has_bits) {
+    (*has_bits)[0] |= 2u;
+  }
+};
+
+CPlayer_GetMiniprofileData_Response_Playtime::CPlayer_GetMiniprofileData_Response_Playtime(::PROTOBUF_NAMESPACE_ID::Arena* arena)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena) {
+  SharedCtor();
+  RegisterArenaDtor(arena);
+  // @@protoc_insertion_point(arena_constructor:CPlayer_GetMiniprofileData_Response.Playtime)
+}
+CPlayer_GetMiniprofileData_Response_Playtime::CPlayer_GetMiniprofileData_Response_Playtime(const CPlayer_GetMiniprofileData_Response_Playtime& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message(),
+      _has_bits_(from._has_bits_) {
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  ::memcpy(&playtime_2weeks_, &from.playtime_2weeks_,
+    static_cast<size_t>(reinterpret_cast<char*>(&playtime_forever_) -
+    reinterpret_cast<char*>(&playtime_2weeks_)) + sizeof(playtime_forever_));
+  // @@protoc_insertion_point(copy_constructor:CPlayer_GetMiniprofileData_Response.Playtime)
+}
+
+void CPlayer_GetMiniprofileData_Response_Playtime::SharedCtor() {
+::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
+    reinterpret_cast<char*>(&playtime_2weeks_) - reinterpret_cast<char*>(this)),
+    0, static_cast<size_t>(reinterpret_cast<char*>(&playtime_forever_) -
+    reinterpret_cast<char*>(&playtime_2weeks_)) + sizeof(playtime_forever_));
+}
+
+CPlayer_GetMiniprofileData_Response_Playtime::~CPlayer_GetMiniprofileData_Response_Playtime() {
+  // @@protoc_insertion_point(destructor:CPlayer_GetMiniprofileData_Response.Playtime)
+  SharedDtor();
+  _internal_metadata_.Delete<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+void CPlayer_GetMiniprofileData_Response_Playtime::SharedDtor() {
+  GOOGLE_DCHECK(GetArena() == nullptr);
+}
+
+void CPlayer_GetMiniprofileData_Response_Playtime::ArenaDtor(void* object) {
+  CPlayer_GetMiniprofileData_Response_Playtime* _this = reinterpret_cast< CPlayer_GetMiniprofileData_Response_Playtime* >(object);
+  (void)_this;
+}
+void CPlayer_GetMiniprofileData_Response_Playtime::RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena*) {
+}
+void CPlayer_GetMiniprofileData_Response_Playtime::SetCachedSize(int size) const {
+  _cached_size_.Set(size);
+}
+
+void CPlayer_GetMiniprofileData_Response_Playtime::Clear() {
+// @@protoc_insertion_point(message_clear_start:CPlayer_GetMiniprofileData_Response.Playtime)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    ::memset(&playtime_2weeks_, 0, static_cast<size_t>(
+        reinterpret_cast<char*>(&playtime_forever_) -
+        reinterpret_cast<char*>(&playtime_2weeks_)) + sizeof(playtime_forever_));
+  }
+  _has_bits_.Clear();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* CPlayer_GetMiniprofileData_Response_Playtime::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  _Internal::HasBits has_bits{};
+  while (!ctx->Done(&ptr)) {
+    ::PROTOBUF_NAMESPACE_ID::uint32 tag;
+    ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
+    CHK_(ptr);
+    switch (tag >> 3) {
+      // optional int32 playtime_2weeks = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 8)) {
+          _Internal::set_has_playtime_2weeks(&has_bits);
+          playtime_2weeks_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // optional int32 playtime_forever = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 16)) {
+          _Internal::set_has_playtime_forever(&has_bits);
+          playtime_forever_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      default: {
+      handle_unusual:
+        if ((tag & 7) == 4 || tag == 0) {
+          ctx->SetLastTag(tag);
+          goto success;
+        }
+        ptr = UnknownFieldParse(tag,
+            _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+            ptr, ctx);
+        CHK_(ptr != nullptr);
+        continue;
+      }
+    }  // switch
+  }  // while
+success:
+  _has_bits_.Or(has_bits);
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto success;
+#undef CHK_
+}
+
+::PROTOBUF_NAMESPACE_ID::uint8* CPlayer_GetMiniprofileData_Response_Playtime::_InternalSerialize(
+    ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:CPlayer_GetMiniprofileData_Response.Playtime)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = _has_bits_[0];
+  // optional int32 playtime_2weeks = 1;
+  if (cached_has_bits & 0x00000001u) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteInt32ToArray(1, this->_internal_playtime_2weeks(), target);
+  }
+
+  // optional int32 playtime_forever = 2;
+  if (cached_has_bits & 0x00000002u) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteInt32ToArray(2, this->_internal_playtime_forever(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:CPlayer_GetMiniprofileData_Response.Playtime)
+  return target;
+}
+
+size_t CPlayer_GetMiniprofileData_Response_Playtime::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:CPlayer_GetMiniprofileData_Response.Playtime)
+  size_t total_size = 0;
+
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    // optional int32 playtime_2weeks = 1;
+    if (cached_has_bits & 0x00000001u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
+          this->_internal_playtime_2weeks());
+    }
+
+    // optional int32 playtime_forever = 2;
+    if (cached_has_bits & 0x00000002u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
+          this->_internal_playtime_forever());
+    }
+
+  }
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    return ::PROTOBUF_NAMESPACE_ID::internal::ComputeUnknownFieldsSize(
+        _internal_metadata_, total_size, &_cached_size_);
+  }
+  int cached_size = ::PROTOBUF_NAMESPACE_ID::internal::ToCachedSize(total_size);
+  SetCachedSize(cached_size);
+  return total_size;
+}
+
+void CPlayer_GetMiniprofileData_Response_Playtime::MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) {
+// @@protoc_insertion_point(generalized_merge_from_start:CPlayer_GetMiniprofileData_Response.Playtime)
+  GOOGLE_DCHECK_NE(&from, this);
+  const CPlayer_GetMiniprofileData_Response_Playtime* source =
+      ::PROTOBUF_NAMESPACE_ID::DynamicCastToGenerated<CPlayer_GetMiniprofileData_Response_Playtime>(
+          &from);
+  if (source == nullptr) {
+  // @@protoc_insertion_point(generalized_merge_from_cast_fail:CPlayer_GetMiniprofileData_Response.Playtime)
+    ::PROTOBUF_NAMESPACE_ID::internal::ReflectionOps::Merge(from, this);
+  } else {
+  // @@protoc_insertion_point(generalized_merge_from_cast_success:CPlayer_GetMiniprofileData_Response.Playtime)
+    MergeFrom(*source);
+  }
+}
+
+void CPlayer_GetMiniprofileData_Response_Playtime::MergeFrom(const CPlayer_GetMiniprofileData_Response_Playtime& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:CPlayer_GetMiniprofileData_Response.Playtime)
+  GOOGLE_DCHECK_NE(&from, this);
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = from._has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    if (cached_has_bits & 0x00000001u) {
+      playtime_2weeks_ = from.playtime_2weeks_;
+    }
+    if (cached_has_bits & 0x00000002u) {
+      playtime_forever_ = from.playtime_forever_;
+    }
+    _has_bits_[0] |= cached_has_bits;
+  }
+}
+
+void CPlayer_GetMiniprofileData_Response_Playtime::CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) {
+// @@protoc_insertion_point(generalized_copy_from_start:CPlayer_GetMiniprofileData_Response.Playtime)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+void CPlayer_GetMiniprofileData_Response_Playtime::CopyFrom(const CPlayer_GetMiniprofileData_Response_Playtime& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:CPlayer_GetMiniprofileData_Response.Playtime)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool CPlayer_GetMiniprofileData_Response_Playtime::IsInitialized() const {
+  return true;
+}
+
+void CPlayer_GetMiniprofileData_Response_Playtime::InternalSwap(CPlayer_GetMiniprofileData_Response_Playtime* other) {
+  using std::swap;
+  _internal_metadata_.Swap<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(&other->_internal_metadata_);
+  swap(_has_bits_[0], other->_has_bits_[0]);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(CPlayer_GetMiniprofileData_Response_Playtime, playtime_forever_)
+      + sizeof(CPlayer_GetMiniprofileData_Response_Playtime::playtime_forever_)
+      - PROTOBUF_FIELD_OFFSET(CPlayer_GetMiniprofileData_Response_Playtime, playtime_2weeks_)>(
+          reinterpret_cast<char*>(&playtime_2weeks_),
+          reinterpret_cast<char*>(&other->playtime_2weeks_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata CPlayer_GetMiniprofileData_Response_Playtime::GetMetadata() const {
+  return GetMetadataStatic();
+}
+
+
+// ===================================================================
+
+class CPlayer_GetMiniprofileData_Response_RichPresenceKey::_Internal {
+ public:
+  using HasBits = decltype(std::declval<CPlayer_GetMiniprofileData_Response_RichPresenceKey>()._has_bits_);
+  static void set_has_key(HasBits* has_bits) {
+    (*has_bits)[0] |= 1u;
+  }
+  static void set_has_value(HasBits* has_bits) {
+    (*has_bits)[0] |= 2u;
+  }
+};
+
+CPlayer_GetMiniprofileData_Response_RichPresenceKey::CPlayer_GetMiniprofileData_Response_RichPresenceKey(::PROTOBUF_NAMESPACE_ID::Arena* arena)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena) {
+  SharedCtor();
+  RegisterArenaDtor(arena);
+  // @@protoc_insertion_point(arena_constructor:CPlayer_GetMiniprofileData_Response.RichPresenceKey)
+}
+CPlayer_GetMiniprofileData_Response_RichPresenceKey::CPlayer_GetMiniprofileData_Response_RichPresenceKey(const CPlayer_GetMiniprofileData_Response_RichPresenceKey& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message(),
+      _has_bits_(from._has_bits_) {
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  key_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (from._internal_has_key()) {
+    key_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, from._internal_key(), 
+      GetArena());
+  }
+  value_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (from._internal_has_value()) {
+    value_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, from._internal_value(), 
+      GetArena());
+  }
+  // @@protoc_insertion_point(copy_constructor:CPlayer_GetMiniprofileData_Response.RichPresenceKey)
+}
+
+void CPlayer_GetMiniprofileData_Response_RichPresenceKey::SharedCtor() {
+key_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+value_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+}
+
+CPlayer_GetMiniprofileData_Response_RichPresenceKey::~CPlayer_GetMiniprofileData_Response_RichPresenceKey() {
+  // @@protoc_insertion_point(destructor:CPlayer_GetMiniprofileData_Response.RichPresenceKey)
+  SharedDtor();
+  _internal_metadata_.Delete<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+void CPlayer_GetMiniprofileData_Response_RichPresenceKey::SharedDtor() {
+  GOOGLE_DCHECK(GetArena() == nullptr);
+  key_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  value_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+}
+
+void CPlayer_GetMiniprofileData_Response_RichPresenceKey::ArenaDtor(void* object) {
+  CPlayer_GetMiniprofileData_Response_RichPresenceKey* _this = reinterpret_cast< CPlayer_GetMiniprofileData_Response_RichPresenceKey* >(object);
+  (void)_this;
+}
+void CPlayer_GetMiniprofileData_Response_RichPresenceKey::RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena*) {
+}
+void CPlayer_GetMiniprofileData_Response_RichPresenceKey::SetCachedSize(int size) const {
+  _cached_size_.Set(size);
+}
+
+void CPlayer_GetMiniprofileData_Response_RichPresenceKey::Clear() {
+// @@protoc_insertion_point(message_clear_start:CPlayer_GetMiniprofileData_Response.RichPresenceKey)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    if (cached_has_bits & 0x00000001u) {
+      key_.ClearNonDefaultToEmpty();
+    }
+    if (cached_has_bits & 0x00000002u) {
+      value_.ClearNonDefaultToEmpty();
+    }
+  }
+  _has_bits_.Clear();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* CPlayer_GetMiniprofileData_Response_RichPresenceKey::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  _Internal::HasBits has_bits{};
+  while (!ctx->Done(&ptr)) {
+    ::PROTOBUF_NAMESPACE_ID::uint32 tag;
+    ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
+    CHK_(ptr);
+    switch (tag >> 3) {
+      // optional string key = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 10)) {
+          auto str = _internal_mutable_key();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          #ifndef NDEBUG
+          ::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "CPlayer_GetMiniprofileData_Response.RichPresenceKey.key");
+          #endif  // !NDEBUG
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // optional string value = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 18)) {
+          auto str = _internal_mutable_value();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          #ifndef NDEBUG
+          ::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "CPlayer_GetMiniprofileData_Response.RichPresenceKey.value");
+          #endif  // !NDEBUG
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      default: {
+      handle_unusual:
+        if ((tag & 7) == 4 || tag == 0) {
+          ctx->SetLastTag(tag);
+          goto success;
+        }
+        ptr = UnknownFieldParse(tag,
+            _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+            ptr, ctx);
+        CHK_(ptr != nullptr);
+        continue;
+      }
+    }  // switch
+  }  // while
+success:
+  _has_bits_.Or(has_bits);
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto success;
+#undef CHK_
+}
+
+::PROTOBUF_NAMESPACE_ID::uint8* CPlayer_GetMiniprofileData_Response_RichPresenceKey::_InternalSerialize(
+    ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:CPlayer_GetMiniprofileData_Response.RichPresenceKey)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = _has_bits_[0];
+  // optional string key = 1;
+  if (cached_has_bits & 0x00000001u) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->_internal_key().data(), static_cast<int>(this->_internal_key().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::SERIALIZE,
+      "CPlayer_GetMiniprofileData_Response.RichPresenceKey.key");
+    target = stream->WriteStringMaybeAliased(
+        1, this->_internal_key(), target);
+  }
+
+  // optional string value = 2;
+  if (cached_has_bits & 0x00000002u) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->_internal_value().data(), static_cast<int>(this->_internal_value().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::SERIALIZE,
+      "CPlayer_GetMiniprofileData_Response.RichPresenceKey.value");
+    target = stream->WriteStringMaybeAliased(
+        2, this->_internal_value(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:CPlayer_GetMiniprofileData_Response.RichPresenceKey)
+  return target;
+}
+
+size_t CPlayer_GetMiniprofileData_Response_RichPresenceKey::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:CPlayer_GetMiniprofileData_Response.RichPresenceKey)
+  size_t total_size = 0;
+
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    // optional string key = 1;
+    if (cached_has_bits & 0x00000001u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+          this->_internal_key());
+    }
+
+    // optional string value = 2;
+    if (cached_has_bits & 0x00000002u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+          this->_internal_value());
+    }
+
+  }
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    return ::PROTOBUF_NAMESPACE_ID::internal::ComputeUnknownFieldsSize(
+        _internal_metadata_, total_size, &_cached_size_);
+  }
+  int cached_size = ::PROTOBUF_NAMESPACE_ID::internal::ToCachedSize(total_size);
+  SetCachedSize(cached_size);
+  return total_size;
+}
+
+void CPlayer_GetMiniprofileData_Response_RichPresenceKey::MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) {
+// @@protoc_insertion_point(generalized_merge_from_start:CPlayer_GetMiniprofileData_Response.RichPresenceKey)
+  GOOGLE_DCHECK_NE(&from, this);
+  const CPlayer_GetMiniprofileData_Response_RichPresenceKey* source =
+      ::PROTOBUF_NAMESPACE_ID::DynamicCastToGenerated<CPlayer_GetMiniprofileData_Response_RichPresenceKey>(
+          &from);
+  if (source == nullptr) {
+  // @@protoc_insertion_point(generalized_merge_from_cast_fail:CPlayer_GetMiniprofileData_Response.RichPresenceKey)
+    ::PROTOBUF_NAMESPACE_ID::internal::ReflectionOps::Merge(from, this);
+  } else {
+  // @@protoc_insertion_point(generalized_merge_from_cast_success:CPlayer_GetMiniprofileData_Response.RichPresenceKey)
+    MergeFrom(*source);
+  }
+}
+
+void CPlayer_GetMiniprofileData_Response_RichPresenceKey::MergeFrom(const CPlayer_GetMiniprofileData_Response_RichPresenceKey& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:CPlayer_GetMiniprofileData_Response.RichPresenceKey)
+  GOOGLE_DCHECK_NE(&from, this);
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = from._has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    if (cached_has_bits & 0x00000001u) {
+      _internal_set_key(from._internal_key());
+    }
+    if (cached_has_bits & 0x00000002u) {
+      _internal_set_value(from._internal_value());
+    }
+  }
+}
+
+void CPlayer_GetMiniprofileData_Response_RichPresenceKey::CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) {
+// @@protoc_insertion_point(generalized_copy_from_start:CPlayer_GetMiniprofileData_Response.RichPresenceKey)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+void CPlayer_GetMiniprofileData_Response_RichPresenceKey::CopyFrom(const CPlayer_GetMiniprofileData_Response_RichPresenceKey& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:CPlayer_GetMiniprofileData_Response.RichPresenceKey)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool CPlayer_GetMiniprofileData_Response_RichPresenceKey::IsInitialized() const {
+  return true;
+}
+
+void CPlayer_GetMiniprofileData_Response_RichPresenceKey::InternalSwap(CPlayer_GetMiniprofileData_Response_RichPresenceKey* other) {
+  using std::swap;
+  _internal_metadata_.Swap<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(&other->_internal_metadata_);
+  swap(_has_bits_[0], other->_has_bits_[0]);
+  key_.Swap(&other->key_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  value_.Swap(&other->value_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata CPlayer_GetMiniprofileData_Response_RichPresenceKey::GetMetadata() const {
+  return GetMetadataStatic();
+}
+
+
+// ===================================================================
+
+class CPlayer_GetMiniprofileData_Response_InGame::_Internal {
+ public:
+  using HasBits = decltype(std::declval<CPlayer_GetMiniprofileData_Response_InGame>()._has_bits_);
+  static void set_has_is_non_steam(HasBits* has_bits) {
+    (*has_bits)[0] |= 4u;
+  }
+  static void set_has_name(HasBits* has_bits) {
+    (*has_bits)[0] |= 1u;
+  }
+  static void set_has_appid(HasBits* has_bits) {
+    (*has_bits)[0] |= 8u;
+  }
+  static void set_has_os_type(HasBits* has_bits) {
+    (*has_bits)[0] |= 16u;
+  }
+  static void set_has_gaming_device_type(HasBits* has_bits) {
+    (*has_bits)[0] |= 32u;
+  }
+  static void set_has_device_name(HasBits* has_bits) {
+    (*has_bits)[0] |= 2u;
+  }
+};
+
+CPlayer_GetMiniprofileData_Response_InGame::CPlayer_GetMiniprofileData_Response_InGame(::PROTOBUF_NAMESPACE_ID::Arena* arena)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena),
+  rich_presence_(arena) {
+  SharedCtor();
+  RegisterArenaDtor(arena);
+  // @@protoc_insertion_point(arena_constructor:CPlayer_GetMiniprofileData_Response.InGame)
+}
+CPlayer_GetMiniprofileData_Response_InGame::CPlayer_GetMiniprofileData_Response_InGame(const CPlayer_GetMiniprofileData_Response_InGame& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message(),
+      _has_bits_(from._has_bits_),
+      rich_presence_(from.rich_presence_) {
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  name_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (from._internal_has_name()) {
+    name_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, from._internal_name(), 
+      GetArena());
+  }
+  device_name_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (from._internal_has_device_name()) {
+    device_name_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, from._internal_device_name(), 
+      GetArena());
+  }
+  ::memcpy(&is_non_steam_, &from.is_non_steam_,
+    static_cast<size_t>(reinterpret_cast<char*>(&gaming_device_type_) -
+    reinterpret_cast<char*>(&is_non_steam_)) + sizeof(gaming_device_type_));
+  // @@protoc_insertion_point(copy_constructor:CPlayer_GetMiniprofileData_Response.InGame)
+}
+
+void CPlayer_GetMiniprofileData_Response_InGame::SharedCtor() {
+name_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+device_name_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
+    reinterpret_cast<char*>(&is_non_steam_) - reinterpret_cast<char*>(this)),
+    0, static_cast<size_t>(reinterpret_cast<char*>(&gaming_device_type_) -
+    reinterpret_cast<char*>(&is_non_steam_)) + sizeof(gaming_device_type_));
+}
+
+CPlayer_GetMiniprofileData_Response_InGame::~CPlayer_GetMiniprofileData_Response_InGame() {
+  // @@protoc_insertion_point(destructor:CPlayer_GetMiniprofileData_Response.InGame)
+  SharedDtor();
+  _internal_metadata_.Delete<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+void CPlayer_GetMiniprofileData_Response_InGame::SharedDtor() {
+  GOOGLE_DCHECK(GetArena() == nullptr);
+  name_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  device_name_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+}
+
+void CPlayer_GetMiniprofileData_Response_InGame::ArenaDtor(void* object) {
+  CPlayer_GetMiniprofileData_Response_InGame* _this = reinterpret_cast< CPlayer_GetMiniprofileData_Response_InGame* >(object);
+  (void)_this;
+}
+void CPlayer_GetMiniprofileData_Response_InGame::RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena*) {
+}
+void CPlayer_GetMiniprofileData_Response_InGame::SetCachedSize(int size) const {
+  _cached_size_.Set(size);
+}
+
+void CPlayer_GetMiniprofileData_Response_InGame::Clear() {
+// @@protoc_insertion_point(message_clear_start:CPlayer_GetMiniprofileData_Response.InGame)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  rich_presence_.Clear();
+  cached_has_bits = _has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    if (cached_has_bits & 0x00000001u) {
+      name_.ClearNonDefaultToEmpty();
+    }
+    if (cached_has_bits & 0x00000002u) {
+      device_name_.ClearNonDefaultToEmpty();
+    }
+  }
+  if (cached_has_bits & 0x0000003cu) {
+    ::memset(&is_non_steam_, 0, static_cast<size_t>(
+        reinterpret_cast<char*>(&gaming_device_type_) -
+        reinterpret_cast<char*>(&is_non_steam_)) + sizeof(gaming_device_type_));
+  }
+  _has_bits_.Clear();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* CPlayer_GetMiniprofileData_Response_InGame::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  _Internal::HasBits has_bits{};
+  while (!ctx->Done(&ptr)) {
+    ::PROTOBUF_NAMESPACE_ID::uint32 tag;
+    ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
+    CHK_(ptr);
+    switch (tag >> 3) {
+      // optional bool is_non_steam = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 8)) {
+          _Internal::set_has_is_non_steam(&has_bits);
+          is_non_steam_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // optional string name = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 18)) {
+          auto str = _internal_mutable_name();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          #ifndef NDEBUG
+          ::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "CPlayer_GetMiniprofileData_Response.InGame.name");
+          #endif  // !NDEBUG
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // optional uint32 appid = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 24)) {
+          _Internal::set_has_appid(&has_bits);
+          appid_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // repeated .CPlayer_GetMiniprofileData_Response.RichPresenceKey rich_presence = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 34)) {
+          ptr -= 1;
+          do {
+            ptr += 1;
+            ptr = ctx->ParseMessage(_internal_add_rich_presence(), ptr);
+            CHK_(ptr);
+            if (!ctx->DataAvailable(ptr)) break;
+          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<34>(ptr));
+        } else goto handle_unusual;
+        continue;
+      // optional int32 os_type = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 40)) {
+          _Internal::set_has_os_type(&has_bits);
+          os_type_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // optional int32 gaming_device_type = 6;
+      case 6:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 48)) {
+          _Internal::set_has_gaming_device_type(&has_bits);
+          gaming_device_type_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // optional string device_name = 7;
+      case 7:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 58)) {
+          auto str = _internal_mutable_device_name();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          #ifndef NDEBUG
+          ::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "CPlayer_GetMiniprofileData_Response.InGame.device_name");
+          #endif  // !NDEBUG
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      default: {
+      handle_unusual:
+        if ((tag & 7) == 4 || tag == 0) {
+          ctx->SetLastTag(tag);
+          goto success;
+        }
+        ptr = UnknownFieldParse(tag,
+            _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+            ptr, ctx);
+        CHK_(ptr != nullptr);
+        continue;
+      }
+    }  // switch
+  }  // while
+success:
+  _has_bits_.Or(has_bits);
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto success;
+#undef CHK_
+}
+
+::PROTOBUF_NAMESPACE_ID::uint8* CPlayer_GetMiniprofileData_Response_InGame::_InternalSerialize(
+    ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:CPlayer_GetMiniprofileData_Response.InGame)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = _has_bits_[0];
+  // optional bool is_non_steam = 1;
+  if (cached_has_bits & 0x00000004u) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteBoolToArray(1, this->_internal_is_non_steam(), target);
+  }
+
+  // optional string name = 2;
+  if (cached_has_bits & 0x00000001u) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->_internal_name().data(), static_cast<int>(this->_internal_name().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::SERIALIZE,
+      "CPlayer_GetMiniprofileData_Response.InGame.name");
+    target = stream->WriteStringMaybeAliased(
+        2, this->_internal_name(), target);
+  }
+
+  // optional uint32 appid = 3;
+  if (cached_has_bits & 0x00000008u) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt32ToArray(3, this->_internal_appid(), target);
+  }
+
+  // repeated .CPlayer_GetMiniprofileData_Response.RichPresenceKey rich_presence = 4;
+  for (unsigned int i = 0,
+      n = static_cast<unsigned int>(this->_internal_rich_presence_size()); i < n; i++) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(4, this->_internal_rich_presence(i), target, stream);
+  }
+
+  // optional int32 os_type = 5;
+  if (cached_has_bits & 0x00000010u) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteInt32ToArray(5, this->_internal_os_type(), target);
+  }
+
+  // optional int32 gaming_device_type = 6;
+  if (cached_has_bits & 0x00000020u) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteInt32ToArray(6, this->_internal_gaming_device_type(), target);
+  }
+
+  // optional string device_name = 7;
+  if (cached_has_bits & 0x00000002u) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->_internal_device_name().data(), static_cast<int>(this->_internal_device_name().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::SERIALIZE,
+      "CPlayer_GetMiniprofileData_Response.InGame.device_name");
+    target = stream->WriteStringMaybeAliased(
+        7, this->_internal_device_name(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:CPlayer_GetMiniprofileData_Response.InGame)
+  return target;
+}
+
+size_t CPlayer_GetMiniprofileData_Response_InGame::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:CPlayer_GetMiniprofileData_Response.InGame)
+  size_t total_size = 0;
+
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // repeated .CPlayer_GetMiniprofileData_Response.RichPresenceKey rich_presence = 4;
+  total_size += 1UL * this->_internal_rich_presence_size();
+  for (const auto& msg : this->rich_presence_) {
+    total_size +=
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
+  }
+
+  cached_has_bits = _has_bits_[0];
+  if (cached_has_bits & 0x0000003fu) {
+    // optional string name = 2;
+    if (cached_has_bits & 0x00000001u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+          this->_internal_name());
+    }
+
+    // optional string device_name = 7;
+    if (cached_has_bits & 0x00000002u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+          this->_internal_device_name());
+    }
+
+    // optional bool is_non_steam = 1;
+    if (cached_has_bits & 0x00000004u) {
+      total_size += 1 + 1;
+    }
+
+    // optional uint32 appid = 3;
+    if (cached_has_bits & 0x00000008u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt32Size(
+          this->_internal_appid());
+    }
+
+    // optional int32 os_type = 5;
+    if (cached_has_bits & 0x00000010u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
+          this->_internal_os_type());
+    }
+
+    // optional int32 gaming_device_type = 6;
+    if (cached_has_bits & 0x00000020u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
+          this->_internal_gaming_device_type());
+    }
+
+  }
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    return ::PROTOBUF_NAMESPACE_ID::internal::ComputeUnknownFieldsSize(
+        _internal_metadata_, total_size, &_cached_size_);
+  }
+  int cached_size = ::PROTOBUF_NAMESPACE_ID::internal::ToCachedSize(total_size);
+  SetCachedSize(cached_size);
+  return total_size;
+}
+
+void CPlayer_GetMiniprofileData_Response_InGame::MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) {
+// @@protoc_insertion_point(generalized_merge_from_start:CPlayer_GetMiniprofileData_Response.InGame)
+  GOOGLE_DCHECK_NE(&from, this);
+  const CPlayer_GetMiniprofileData_Response_InGame* source =
+      ::PROTOBUF_NAMESPACE_ID::DynamicCastToGenerated<CPlayer_GetMiniprofileData_Response_InGame>(
+          &from);
+  if (source == nullptr) {
+  // @@protoc_insertion_point(generalized_merge_from_cast_fail:CPlayer_GetMiniprofileData_Response.InGame)
+    ::PROTOBUF_NAMESPACE_ID::internal::ReflectionOps::Merge(from, this);
+  } else {
+  // @@protoc_insertion_point(generalized_merge_from_cast_success:CPlayer_GetMiniprofileData_Response.InGame)
+    MergeFrom(*source);
+  }
+}
+
+void CPlayer_GetMiniprofileData_Response_InGame::MergeFrom(const CPlayer_GetMiniprofileData_Response_InGame& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:CPlayer_GetMiniprofileData_Response.InGame)
+  GOOGLE_DCHECK_NE(&from, this);
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  rich_presence_.MergeFrom(from.rich_presence_);
+  cached_has_bits = from._has_bits_[0];
+  if (cached_has_bits & 0x0000003fu) {
+    if (cached_has_bits & 0x00000001u) {
+      _internal_set_name(from._internal_name());
+    }
+    if (cached_has_bits & 0x00000002u) {
+      _internal_set_device_name(from._internal_device_name());
+    }
+    if (cached_has_bits & 0x00000004u) {
+      is_non_steam_ = from.is_non_steam_;
+    }
+    if (cached_has_bits & 0x00000008u) {
+      appid_ = from.appid_;
+    }
+    if (cached_has_bits & 0x00000010u) {
+      os_type_ = from.os_type_;
+    }
+    if (cached_has_bits & 0x00000020u) {
+      gaming_device_type_ = from.gaming_device_type_;
+    }
+    _has_bits_[0] |= cached_has_bits;
+  }
+}
+
+void CPlayer_GetMiniprofileData_Response_InGame::CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) {
+// @@protoc_insertion_point(generalized_copy_from_start:CPlayer_GetMiniprofileData_Response.InGame)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+void CPlayer_GetMiniprofileData_Response_InGame::CopyFrom(const CPlayer_GetMiniprofileData_Response_InGame& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:CPlayer_GetMiniprofileData_Response.InGame)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool CPlayer_GetMiniprofileData_Response_InGame::IsInitialized() const {
+  return true;
+}
+
+void CPlayer_GetMiniprofileData_Response_InGame::InternalSwap(CPlayer_GetMiniprofileData_Response_InGame* other) {
+  using std::swap;
+  _internal_metadata_.Swap<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(&other->_internal_metadata_);
+  swap(_has_bits_[0], other->_has_bits_[0]);
+  rich_presence_.InternalSwap(&other->rich_presence_);
+  name_.Swap(&other->name_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  device_name_.Swap(&other->device_name_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(CPlayer_GetMiniprofileData_Response_InGame, gaming_device_type_)
+      + sizeof(CPlayer_GetMiniprofileData_Response_InGame::gaming_device_type_)
+      - PROTOBUF_FIELD_OFFSET(CPlayer_GetMiniprofileData_Response_InGame, is_non_steam_)>(
+          reinterpret_cast<char*>(&is_non_steam_),
+          reinterpret_cast<char*>(&other->is_non_steam_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata CPlayer_GetMiniprofileData_Response_InGame::GetMetadata() const {
+  return GetMetadataStatic();
+}
+
+
+// ===================================================================
+
+class CPlayer_GetMiniprofileData_Response::_Internal {
+ public:
+  using HasBits = decltype(std::declval<CPlayer_GetMiniprofileData_Response>()._has_bits_);
+  static void set_has_level(HasBits* has_bits) {
+    (*has_bits)[0] |= 512u;
+  }
+  static void set_has_persona_name(HasBits* has_bits) {
+    (*has_bits)[0] |= 1u;
+  }
+  static void set_has_avatar_hash(HasBits* has_bits) {
+    (*has_bits)[0] |= 2u;
+  }
+  static void set_has_nickname(HasBits* has_bits) {
+    (*has_bits)[0] |= 4u;
+  }
+  static const ::CPlayer_GetMiniprofileData_Response_FavoriteBadge& favorite_badge(const CPlayer_GetMiniprofileData_Response* msg);
+  static void set_has_favorite_badge(HasBits* has_bits) {
+    (*has_bits)[0] |= 8u;
+  }
+  static const ::CPlayer_GetMiniprofileData_Response_Playtime& playtime(const CPlayer_GetMiniprofileData_Response* msg);
+  static void set_has_playtime(HasBits* has_bits) {
+    (*has_bits)[0] |= 16u;
+  }
+  static const ::CPlayer_GetMiniprofileData_Response_InGame& in_game(const CPlayer_GetMiniprofileData_Response* msg);
+  static void set_has_in_game(HasBits* has_bits) {
+    (*has_bits)[0] |= 32u;
+  }
+  static const ::ProfileItem& mini_profile_background(const CPlayer_GetMiniprofileData_Response* msg);
+  static void set_has_mini_profile_background(HasBits* has_bits) {
+    (*has_bits)[0] |= 64u;
+  }
+  static const ::ProfileItem& avatar_frame(const CPlayer_GetMiniprofileData_Response* msg);
+  static void set_has_avatar_frame(HasBits* has_bits) {
+    (*has_bits)[0] |= 128u;
+  }
+  static const ::ProfileItem& animated_avatar(const CPlayer_GetMiniprofileData_Response* msg);
+  static void set_has_animated_avatar(HasBits* has_bits) {
+    (*has_bits)[0] |= 256u;
+  }
+  static void set_has_golden_profile_appid(HasBits* has_bits) {
+    (*has_bits)[0] |= 1024u;
+  }
+};
+
+const ::CPlayer_GetMiniprofileData_Response_FavoriteBadge&
+CPlayer_GetMiniprofileData_Response::_Internal::favorite_badge(const CPlayer_GetMiniprofileData_Response* msg) {
+  return *msg->favorite_badge_;
+}
+const ::CPlayer_GetMiniprofileData_Response_Playtime&
+CPlayer_GetMiniprofileData_Response::_Internal::playtime(const CPlayer_GetMiniprofileData_Response* msg) {
+  return *msg->playtime_;
+}
+const ::CPlayer_GetMiniprofileData_Response_InGame&
+CPlayer_GetMiniprofileData_Response::_Internal::in_game(const CPlayer_GetMiniprofileData_Response* msg) {
+  return *msg->in_game_;
+}
+const ::ProfileItem&
+CPlayer_GetMiniprofileData_Response::_Internal::mini_profile_background(const CPlayer_GetMiniprofileData_Response* msg) {
+  return *msg->mini_profile_background_;
+}
+const ::ProfileItem&
+CPlayer_GetMiniprofileData_Response::_Internal::avatar_frame(const CPlayer_GetMiniprofileData_Response* msg) {
+  return *msg->avatar_frame_;
+}
+const ::ProfileItem&
+CPlayer_GetMiniprofileData_Response::_Internal::animated_avatar(const CPlayer_GetMiniprofileData_Response* msg) {
+  return *msg->animated_avatar_;
+}
+CPlayer_GetMiniprofileData_Response::CPlayer_GetMiniprofileData_Response(::PROTOBUF_NAMESPACE_ID::Arena* arena)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena) {
+  SharedCtor();
+  RegisterArenaDtor(arena);
+  // @@protoc_insertion_point(arena_constructor:CPlayer_GetMiniprofileData_Response)
+}
+CPlayer_GetMiniprofileData_Response::CPlayer_GetMiniprofileData_Response(const CPlayer_GetMiniprofileData_Response& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message(),
+      _has_bits_(from._has_bits_) {
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  persona_name_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (from._internal_has_persona_name()) {
+    persona_name_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, from._internal_persona_name(), 
+      GetArena());
+  }
+  avatar_hash_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (from._internal_has_avatar_hash()) {
+    avatar_hash_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, from._internal_avatar_hash(), 
+      GetArena());
+  }
+  nickname_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (from._internal_has_nickname()) {
+    nickname_.Set(::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::EmptyDefault{}, from._internal_nickname(), 
+      GetArena());
+  }
+  if (from._internal_has_favorite_badge()) {
+    favorite_badge_ = new ::CPlayer_GetMiniprofileData_Response_FavoriteBadge(*from.favorite_badge_);
+  } else {
+    favorite_badge_ = nullptr;
+  }
+  if (from._internal_has_playtime()) {
+    playtime_ = new ::CPlayer_GetMiniprofileData_Response_Playtime(*from.playtime_);
+  } else {
+    playtime_ = nullptr;
+  }
+  if (from._internal_has_in_game()) {
+    in_game_ = new ::CPlayer_GetMiniprofileData_Response_InGame(*from.in_game_);
+  } else {
+    in_game_ = nullptr;
+  }
+  if (from._internal_has_mini_profile_background()) {
+    mini_profile_background_ = new ::ProfileItem(*from.mini_profile_background_);
+  } else {
+    mini_profile_background_ = nullptr;
+  }
+  if (from._internal_has_avatar_frame()) {
+    avatar_frame_ = new ::ProfileItem(*from.avatar_frame_);
+  } else {
+    avatar_frame_ = nullptr;
+  }
+  if (from._internal_has_animated_avatar()) {
+    animated_avatar_ = new ::ProfileItem(*from.animated_avatar_);
+  } else {
+    animated_avatar_ = nullptr;
+  }
+  ::memcpy(&level_, &from.level_,
+    static_cast<size_t>(reinterpret_cast<char*>(&golden_profile_appid_) -
+    reinterpret_cast<char*>(&level_)) + sizeof(golden_profile_appid_));
+  // @@protoc_insertion_point(copy_constructor:CPlayer_GetMiniprofileData_Response)
+}
+
+void CPlayer_GetMiniprofileData_Response::SharedCtor() {
+persona_name_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+avatar_hash_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+nickname_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+::memset(reinterpret_cast<char*>(this) + static_cast<size_t>(
+    reinterpret_cast<char*>(&favorite_badge_) - reinterpret_cast<char*>(this)),
+    0, static_cast<size_t>(reinterpret_cast<char*>(&golden_profile_appid_) -
+    reinterpret_cast<char*>(&favorite_badge_)) + sizeof(golden_profile_appid_));
+}
+
+CPlayer_GetMiniprofileData_Response::~CPlayer_GetMiniprofileData_Response() {
+  // @@protoc_insertion_point(destructor:CPlayer_GetMiniprofileData_Response)
+  SharedDtor();
+  _internal_metadata_.Delete<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+void CPlayer_GetMiniprofileData_Response::SharedDtor() {
+  GOOGLE_DCHECK(GetArena() == nullptr);
+  persona_name_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  avatar_hash_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  nickname_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (this != internal_default_instance()) delete favorite_badge_;
+  if (this != internal_default_instance()) delete playtime_;
+  if (this != internal_default_instance()) delete in_game_;
+  if (this != internal_default_instance()) delete mini_profile_background_;
+  if (this != internal_default_instance()) delete avatar_frame_;
+  if (this != internal_default_instance()) delete animated_avatar_;
+}
+
+void CPlayer_GetMiniprofileData_Response::ArenaDtor(void* object) {
+  CPlayer_GetMiniprofileData_Response* _this = reinterpret_cast< CPlayer_GetMiniprofileData_Response* >(object);
+  (void)_this;
+}
+void CPlayer_GetMiniprofileData_Response::RegisterArenaDtor(::PROTOBUF_NAMESPACE_ID::Arena*) {
+}
+void CPlayer_GetMiniprofileData_Response::SetCachedSize(int size) const {
+  _cached_size_.Set(size);
+}
+
+void CPlayer_GetMiniprofileData_Response::Clear() {
+// @@protoc_insertion_point(message_clear_start:CPlayer_GetMiniprofileData_Response)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _has_bits_[0];
+  if (cached_has_bits & 0x000000ffu) {
+    if (cached_has_bits & 0x00000001u) {
+      persona_name_.ClearNonDefaultToEmpty();
+    }
+    if (cached_has_bits & 0x00000002u) {
+      avatar_hash_.ClearNonDefaultToEmpty();
+    }
+    if (cached_has_bits & 0x00000004u) {
+      nickname_.ClearNonDefaultToEmpty();
+    }
+    if (cached_has_bits & 0x00000008u) {
+      GOOGLE_DCHECK(favorite_badge_ != nullptr);
+      favorite_badge_->Clear();
+    }
+    if (cached_has_bits & 0x00000010u) {
+      GOOGLE_DCHECK(playtime_ != nullptr);
+      playtime_->Clear();
+    }
+    if (cached_has_bits & 0x00000020u) {
+      GOOGLE_DCHECK(in_game_ != nullptr);
+      in_game_->Clear();
+    }
+    if (cached_has_bits & 0x00000040u) {
+      GOOGLE_DCHECK(mini_profile_background_ != nullptr);
+      mini_profile_background_->Clear();
+    }
+    if (cached_has_bits & 0x00000080u) {
+      GOOGLE_DCHECK(avatar_frame_ != nullptr);
+      avatar_frame_->Clear();
+    }
+  }
+  if (cached_has_bits & 0x00000100u) {
+    GOOGLE_DCHECK(animated_avatar_ != nullptr);
+    animated_avatar_->Clear();
+  }
+  if (cached_has_bits & 0x00000600u) {
+    ::memset(&level_, 0, static_cast<size_t>(
+        reinterpret_cast<char*>(&golden_profile_appid_) -
+        reinterpret_cast<char*>(&level_)) + sizeof(golden_profile_appid_));
+  }
+  _has_bits_.Clear();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* CPlayer_GetMiniprofileData_Response::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  _Internal::HasBits has_bits{};
+  while (!ctx->Done(&ptr)) {
+    ::PROTOBUF_NAMESPACE_ID::uint32 tag;
+    ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
+    CHK_(ptr);
+    switch (tag >> 3) {
+      // optional uint32 level = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 8)) {
+          _Internal::set_has_level(&has_bits);
+          level_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // optional string persona_name = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 18)) {
+          auto str = _internal_mutable_persona_name();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          #ifndef NDEBUG
+          ::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "CPlayer_GetMiniprofileData_Response.persona_name");
+          #endif  // !NDEBUG
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // optional string avatar_hash = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 26)) {
+          auto str = _internal_mutable_avatar_hash();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          #ifndef NDEBUG
+          ::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "CPlayer_GetMiniprofileData_Response.avatar_hash");
+          #endif  // !NDEBUG
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // optional string nickname = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 34)) {
+          auto str = _internal_mutable_nickname();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          #ifndef NDEBUG
+          ::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "CPlayer_GetMiniprofileData_Response.nickname");
+          #endif  // !NDEBUG
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // optional .CPlayer_GetMiniprofileData_Response.FavoriteBadge favorite_badge = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 42)) {
+          ptr = ctx->ParseMessage(_internal_mutable_favorite_badge(), ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // optional .CPlayer_GetMiniprofileData_Response.Playtime playtime = 6;
+      case 6:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 50)) {
+          ptr = ctx->ParseMessage(_internal_mutable_playtime(), ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // optional .CPlayer_GetMiniprofileData_Response.InGame in_game = 7;
+      case 7:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 58)) {
+          ptr = ctx->ParseMessage(_internal_mutable_in_game(), ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // optional .ProfileItem mini_profile_background = 8;
+      case 8:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 66)) {
+          ptr = ctx->ParseMessage(_internal_mutable_mini_profile_background(), ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // optional .ProfileItem avatar_frame = 9;
+      case 9:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 74)) {
+          ptr = ctx->ParseMessage(_internal_mutable_avatar_frame(), ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // optional .ProfileItem animated_avatar = 10;
+      case 10:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 82)) {
+          ptr = ctx->ParseMessage(_internal_mutable_animated_avatar(), ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      // optional uint32 golden_profile_appid = 11;
+      case 11:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 88)) {
+          _Internal::set_has_golden_profile_appid(&has_bits);
+          golden_profile_appid_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
+      default: {
+      handle_unusual:
+        if ((tag & 7) == 4 || tag == 0) {
+          ctx->SetLastTag(tag);
+          goto success;
+        }
+        ptr = UnknownFieldParse(tag,
+            _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+            ptr, ctx);
+        CHK_(ptr != nullptr);
+        continue;
+      }
+    }  // switch
+  }  // while
+success:
+  _has_bits_.Or(has_bits);
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto success;
+#undef CHK_
+}
+
+::PROTOBUF_NAMESPACE_ID::uint8* CPlayer_GetMiniprofileData_Response::_InternalSerialize(
+    ::PROTOBUF_NAMESPACE_ID::uint8* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:CPlayer_GetMiniprofileData_Response)
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = _has_bits_[0];
+  // optional uint32 level = 1;
+  if (cached_has_bits & 0x00000200u) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt32ToArray(1, this->_internal_level(), target);
+  }
+
+  // optional string persona_name = 2;
+  if (cached_has_bits & 0x00000001u) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->_internal_persona_name().data(), static_cast<int>(this->_internal_persona_name().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::SERIALIZE,
+      "CPlayer_GetMiniprofileData_Response.persona_name");
+    target = stream->WriteStringMaybeAliased(
+        2, this->_internal_persona_name(), target);
+  }
+
+  // optional string avatar_hash = 3;
+  if (cached_has_bits & 0x00000002u) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->_internal_avatar_hash().data(), static_cast<int>(this->_internal_avatar_hash().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::SERIALIZE,
+      "CPlayer_GetMiniprofileData_Response.avatar_hash");
+    target = stream->WriteStringMaybeAliased(
+        3, this->_internal_avatar_hash(), target);
+  }
+
+  // optional string nickname = 4;
+  if (cached_has_bits & 0x00000004u) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::VerifyUTF8StringNamedField(
+      this->_internal_nickname().data(), static_cast<int>(this->_internal_nickname().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::SERIALIZE,
+      "CPlayer_GetMiniprofileData_Response.nickname");
+    target = stream->WriteStringMaybeAliased(
+        4, this->_internal_nickname(), target);
+  }
+
+  // optional .CPlayer_GetMiniprofileData_Response.FavoriteBadge favorite_badge = 5;
+  if (cached_has_bits & 0x00000008u) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(
+        5, _Internal::favorite_badge(this), target, stream);
+  }
+
+  // optional .CPlayer_GetMiniprofileData_Response.Playtime playtime = 6;
+  if (cached_has_bits & 0x00000010u) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(
+        6, _Internal::playtime(this), target, stream);
+  }
+
+  // optional .CPlayer_GetMiniprofileData_Response.InGame in_game = 7;
+  if (cached_has_bits & 0x00000020u) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(
+        7, _Internal::in_game(this), target, stream);
+  }
+
+  // optional .ProfileItem mini_profile_background = 8;
+  if (cached_has_bits & 0x00000040u) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(
+        8, _Internal::mini_profile_background(this), target, stream);
+  }
+
+  // optional .ProfileItem avatar_frame = 9;
+  if (cached_has_bits & 0x00000080u) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(
+        9, _Internal::avatar_frame(this), target, stream);
+  }
+
+  // optional .ProfileItem animated_avatar = 10;
+  if (cached_has_bits & 0x00000100u) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(
+        10, _Internal::animated_avatar(this), target, stream);
+  }
+
+  // optional uint32 golden_profile_appid = 11;
+  if (cached_has_bits & 0x00000400u) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteUInt32ToArray(11, this->_internal_golden_profile_appid(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:CPlayer_GetMiniprofileData_Response)
+  return target;
+}
+
+size_t CPlayer_GetMiniprofileData_Response::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:CPlayer_GetMiniprofileData_Response)
+  size_t total_size = 0;
+
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _has_bits_[0];
+  if (cached_has_bits & 0x000000ffu) {
+    // optional string persona_name = 2;
+    if (cached_has_bits & 0x00000001u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+          this->_internal_persona_name());
+    }
+
+    // optional string avatar_hash = 3;
+    if (cached_has_bits & 0x00000002u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+          this->_internal_avatar_hash());
+    }
+
+    // optional string nickname = 4;
+    if (cached_has_bits & 0x00000004u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+          this->_internal_nickname());
+    }
+
+    // optional .CPlayer_GetMiniprofileData_Response.FavoriteBadge favorite_badge = 5;
+    if (cached_has_bits & 0x00000008u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+          *favorite_badge_);
+    }
+
+    // optional .CPlayer_GetMiniprofileData_Response.Playtime playtime = 6;
+    if (cached_has_bits & 0x00000010u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+          *playtime_);
+    }
+
+    // optional .CPlayer_GetMiniprofileData_Response.InGame in_game = 7;
+    if (cached_has_bits & 0x00000020u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+          *in_game_);
+    }
+
+    // optional .ProfileItem mini_profile_background = 8;
+    if (cached_has_bits & 0x00000040u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+          *mini_profile_background_);
+    }
+
+    // optional .ProfileItem avatar_frame = 9;
+    if (cached_has_bits & 0x00000080u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+          *avatar_frame_);
+    }
+
+  }
+  if (cached_has_bits & 0x00000700u) {
+    // optional .ProfileItem animated_avatar = 10;
+    if (cached_has_bits & 0x00000100u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+          *animated_avatar_);
+    }
+
+    // optional uint32 level = 1;
+    if (cached_has_bits & 0x00000200u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt32Size(
+          this->_internal_level());
+    }
+
+    // optional uint32 golden_profile_appid = 11;
+    if (cached_has_bits & 0x00000400u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::UInt32Size(
+          this->_internal_golden_profile_appid());
+    }
+
+  }
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    return ::PROTOBUF_NAMESPACE_ID::internal::ComputeUnknownFieldsSize(
+        _internal_metadata_, total_size, &_cached_size_);
+  }
+  int cached_size = ::PROTOBUF_NAMESPACE_ID::internal::ToCachedSize(total_size);
+  SetCachedSize(cached_size);
+  return total_size;
+}
+
+void CPlayer_GetMiniprofileData_Response::MergeFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) {
+// @@protoc_insertion_point(generalized_merge_from_start:CPlayer_GetMiniprofileData_Response)
+  GOOGLE_DCHECK_NE(&from, this);
+  const CPlayer_GetMiniprofileData_Response* source =
+      ::PROTOBUF_NAMESPACE_ID::DynamicCastToGenerated<CPlayer_GetMiniprofileData_Response>(
+          &from);
+  if (source == nullptr) {
+  // @@protoc_insertion_point(generalized_merge_from_cast_fail:CPlayer_GetMiniprofileData_Response)
+    ::PROTOBUF_NAMESPACE_ID::internal::ReflectionOps::Merge(from, this);
+  } else {
+  // @@protoc_insertion_point(generalized_merge_from_cast_success:CPlayer_GetMiniprofileData_Response)
+    MergeFrom(*source);
+  }
+}
+
+void CPlayer_GetMiniprofileData_Response::MergeFrom(const CPlayer_GetMiniprofileData_Response& from) {
+// @@protoc_insertion_point(class_specific_merge_from_start:CPlayer_GetMiniprofileData_Response)
+  GOOGLE_DCHECK_NE(&from, this);
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  cached_has_bits = from._has_bits_[0];
+  if (cached_has_bits & 0x000000ffu) {
+    if (cached_has_bits & 0x00000001u) {
+      _internal_set_persona_name(from._internal_persona_name());
+    }
+    if (cached_has_bits & 0x00000002u) {
+      _internal_set_avatar_hash(from._internal_avatar_hash());
+    }
+    if (cached_has_bits & 0x00000004u) {
+      _internal_set_nickname(from._internal_nickname());
+    }
+    if (cached_has_bits & 0x00000008u) {
+      _internal_mutable_favorite_badge()->::CPlayer_GetMiniprofileData_Response_FavoriteBadge::MergeFrom(from._internal_favorite_badge());
+    }
+    if (cached_has_bits & 0x00000010u) {
+      _internal_mutable_playtime()->::CPlayer_GetMiniprofileData_Response_Playtime::MergeFrom(from._internal_playtime());
+    }
+    if (cached_has_bits & 0x00000020u) {
+      _internal_mutable_in_game()->::CPlayer_GetMiniprofileData_Response_InGame::MergeFrom(from._internal_in_game());
+    }
+    if (cached_has_bits & 0x00000040u) {
+      _internal_mutable_mini_profile_background()->::ProfileItem::MergeFrom(from._internal_mini_profile_background());
+    }
+    if (cached_has_bits & 0x00000080u) {
+      _internal_mutable_avatar_frame()->::ProfileItem::MergeFrom(from._internal_avatar_frame());
+    }
+  }
+  if (cached_has_bits & 0x00000700u) {
+    if (cached_has_bits & 0x00000100u) {
+      _internal_mutable_animated_avatar()->::ProfileItem::MergeFrom(from._internal_animated_avatar());
+    }
+    if (cached_has_bits & 0x00000200u) {
+      level_ = from.level_;
+    }
+    if (cached_has_bits & 0x00000400u) {
+      golden_profile_appid_ = from.golden_profile_appid_;
+    }
+    _has_bits_[0] |= cached_has_bits;
+  }
+}
+
+void CPlayer_GetMiniprofileData_Response::CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) {
+// @@protoc_insertion_point(generalized_copy_from_start:CPlayer_GetMiniprofileData_Response)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+void CPlayer_GetMiniprofileData_Response::CopyFrom(const CPlayer_GetMiniprofileData_Response& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:CPlayer_GetMiniprofileData_Response)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool CPlayer_GetMiniprofileData_Response::IsInitialized() const {
+  return true;
+}
+
+void CPlayer_GetMiniprofileData_Response::InternalSwap(CPlayer_GetMiniprofileData_Response* other) {
+  using std::swap;
+  _internal_metadata_.Swap<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(&other->_internal_metadata_);
+  swap(_has_bits_[0], other->_has_bits_[0]);
+  persona_name_.Swap(&other->persona_name_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  avatar_hash_.Swap(&other->avatar_hash_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  nickname_.Swap(&other->nickname_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(CPlayer_GetMiniprofileData_Response, golden_profile_appid_)
+      + sizeof(CPlayer_GetMiniprofileData_Response::golden_profile_appid_)
+      - PROTOBUF_FIELD_OFFSET(CPlayer_GetMiniprofileData_Response, favorite_badge_)>(
+          reinterpret_cast<char*>(&favorite_badge_),
+          reinterpret_cast<char*>(&other->favorite_badge_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata CPlayer_GetMiniprofileData_Response::GetMetadata() const {
+  return GetMetadataStatic();
+}
+
+
+// ===================================================================
+
 class CPlayer_LastPlayedTimes_Notification::_Internal {
  public:
 };
@@ -47928,6 +50572,24 @@ template<> PROTOBUF_NOINLINE ::CPlayer_RecordDisconnectedPlaytime_Request* Arena
 }
 template<> PROTOBUF_NOINLINE ::CPlayer_RecordDisconnectedPlaytime_Response* Arena::CreateMaybeMessage< ::CPlayer_RecordDisconnectedPlaytime_Response >(Arena* arena) {
   return Arena::CreateMessageInternal< ::CPlayer_RecordDisconnectedPlaytime_Response >(arena);
+}
+template<> PROTOBUF_NOINLINE ::CPlayer_GetMiniprofileData_Request* Arena::CreateMaybeMessage< ::CPlayer_GetMiniprofileData_Request >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::CPlayer_GetMiniprofileData_Request >(arena);
+}
+template<> PROTOBUF_NOINLINE ::CPlayer_GetMiniprofileData_Response_FavoriteBadge* Arena::CreateMaybeMessage< ::CPlayer_GetMiniprofileData_Response_FavoriteBadge >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::CPlayer_GetMiniprofileData_Response_FavoriteBadge >(arena);
+}
+template<> PROTOBUF_NOINLINE ::CPlayer_GetMiniprofileData_Response_Playtime* Arena::CreateMaybeMessage< ::CPlayer_GetMiniprofileData_Response_Playtime >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::CPlayer_GetMiniprofileData_Response_Playtime >(arena);
+}
+template<> PROTOBUF_NOINLINE ::CPlayer_GetMiniprofileData_Response_RichPresenceKey* Arena::CreateMaybeMessage< ::CPlayer_GetMiniprofileData_Response_RichPresenceKey >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::CPlayer_GetMiniprofileData_Response_RichPresenceKey >(arena);
+}
+template<> PROTOBUF_NOINLINE ::CPlayer_GetMiniprofileData_Response_InGame* Arena::CreateMaybeMessage< ::CPlayer_GetMiniprofileData_Response_InGame >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::CPlayer_GetMiniprofileData_Response_InGame >(arena);
+}
+template<> PROTOBUF_NOINLINE ::CPlayer_GetMiniprofileData_Response* Arena::CreateMaybeMessage< ::CPlayer_GetMiniprofileData_Response >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::CPlayer_GetMiniprofileData_Response >(arena);
 }
 template<> PROTOBUF_NOINLINE ::CPlayer_LastPlayedTimes_Notification* Arena::CreateMaybeMessage< ::CPlayer_LastPlayedTimes_Notification >(Arena* arena) {
   return Arena::CreateMessageInternal< ::CPlayer_LastPlayedTimes_Notification >(arena);

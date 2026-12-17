@@ -2223,6 +2223,7 @@ class CMsgClientLogonResponse PROTOBUF_FINAL :
     kCountDisconnectsToMigrateFieldNumber = 25,
     kOgsDataReportTimeWindowFieldNumber = 26,
     kClientInstanceIdFieldNumber = 27,
+    kLoginCredentialTypeFieldNumber = 32,
     kTokenIdFieldNumber = 30,
     kFamilyGroupIdFieldNumber = 31,
     kEresultFieldNumber = 1,
@@ -2600,6 +2601,19 @@ class CMsgClientLogonResponse PROTOBUF_FINAL :
   void _internal_set_client_instance_id(::PROTOBUF_NAMESPACE_ID::uint64 value);
   public:
 
+  // optional int32 login_credential_type = 32;
+  bool has_login_credential_type() const;
+  private:
+  bool _internal_has_login_credential_type() const;
+  public:
+  void clear_login_credential_type();
+  ::PROTOBUF_NAMESPACE_ID::int32 login_credential_type() const;
+  void set_login_credential_type(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_login_credential_type() const;
+  void _internal_set_login_credential_type(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
   // optional uint64 token_id = 30;
   bool has_token_id() const;
   private:
@@ -2672,6 +2686,7 @@ class CMsgClientLogonResponse PROTOBUF_FINAL :
   ::PROTOBUF_NAMESPACE_ID::int32 count_disconnects_to_migrate_;
   ::PROTOBUF_NAMESPACE_ID::int32 ogs_data_report_time_window_;
   ::PROTOBUF_NAMESPACE_ID::uint64 client_instance_id_;
+  ::PROTOBUF_NAMESPACE_ID::int32 login_credential_type_;
   ::PROTOBUF_NAMESPACE_ID::uint64 token_id_;
   ::PROTOBUF_NAMESPACE_ID::uint64 family_group_id_;
   ::PROTOBUF_NAMESPACE_ID::int32 eresult_;
@@ -7249,7 +7264,7 @@ inline void CMsgClientLogon::set_gaming_device_type(::PROTOBUF_NAMESPACE_ID::uin
 
 // optional int32 eresult = 1 [default = 2];
 inline bool CMsgClientLogonResponse::_internal_has_eresult() const {
-  bool value = (_has_bits_[0] & 0x04000000u) != 0;
+  bool value = (_has_bits_[0] & 0x08000000u) != 0;
   return value;
 }
 inline bool CMsgClientLogonResponse::has_eresult() const {
@@ -7257,7 +7272,7 @@ inline bool CMsgClientLogonResponse::has_eresult() const {
 }
 inline void CMsgClientLogonResponse::clear_eresult() {
   eresult_ = 2;
-  _has_bits_[0] &= ~0x04000000u;
+  _has_bits_[0] &= ~0x08000000u;
 }
 inline ::PROTOBUF_NAMESPACE_ID::int32 CMsgClientLogonResponse::_internal_eresult() const {
   return eresult_;
@@ -7267,7 +7282,7 @@ inline ::PROTOBUF_NAMESPACE_ID::int32 CMsgClientLogonResponse::eresult() const {
   return _internal_eresult();
 }
 inline void CMsgClientLogonResponse::_internal_set_eresult(::PROTOBUF_NAMESPACE_ID::int32 value) {
-  _has_bits_[0] |= 0x04000000u;
+  _has_bits_[0] |= 0x08000000u;
   eresult_ = value;
 }
 inline void CMsgClientLogonResponse::set_eresult(::PROTOBUF_NAMESPACE_ID::int32 value) {
@@ -8360,7 +8375,7 @@ inline void CMsgClientLogonResponse::set_allocated_agreement_session_url(std::st
 
 // optional uint64 token_id = 30;
 inline bool CMsgClientLogonResponse::_internal_has_token_id() const {
-  bool value = (_has_bits_[0] & 0x01000000u) != 0;
+  bool value = (_has_bits_[0] & 0x02000000u) != 0;
   return value;
 }
 inline bool CMsgClientLogonResponse::has_token_id() const {
@@ -8368,7 +8383,7 @@ inline bool CMsgClientLogonResponse::has_token_id() const {
 }
 inline void CMsgClientLogonResponse::clear_token_id() {
   token_id_ = PROTOBUF_ULONGLONG(0);
-  _has_bits_[0] &= ~0x01000000u;
+  _has_bits_[0] &= ~0x02000000u;
 }
 inline ::PROTOBUF_NAMESPACE_ID::uint64 CMsgClientLogonResponse::_internal_token_id() const {
   return token_id_;
@@ -8378,7 +8393,7 @@ inline ::PROTOBUF_NAMESPACE_ID::uint64 CMsgClientLogonResponse::token_id() const
   return _internal_token_id();
 }
 inline void CMsgClientLogonResponse::_internal_set_token_id(::PROTOBUF_NAMESPACE_ID::uint64 value) {
-  _has_bits_[0] |= 0x01000000u;
+  _has_bits_[0] |= 0x02000000u;
   token_id_ = value;
 }
 inline void CMsgClientLogonResponse::set_token_id(::PROTOBUF_NAMESPACE_ID::uint64 value) {
@@ -8388,7 +8403,7 @@ inline void CMsgClientLogonResponse::set_token_id(::PROTOBUF_NAMESPACE_ID::uint6
 
 // optional uint64 family_group_id = 31;
 inline bool CMsgClientLogonResponse::_internal_has_family_group_id() const {
-  bool value = (_has_bits_[0] & 0x02000000u) != 0;
+  bool value = (_has_bits_[0] & 0x04000000u) != 0;
   return value;
 }
 inline bool CMsgClientLogonResponse::has_family_group_id() const {
@@ -8396,7 +8411,7 @@ inline bool CMsgClientLogonResponse::has_family_group_id() const {
 }
 inline void CMsgClientLogonResponse::clear_family_group_id() {
   family_group_id_ = PROTOBUF_ULONGLONG(0);
-  _has_bits_[0] &= ~0x02000000u;
+  _has_bits_[0] &= ~0x04000000u;
 }
 inline ::PROTOBUF_NAMESPACE_ID::uint64 CMsgClientLogonResponse::_internal_family_group_id() const {
   return family_group_id_;
@@ -8406,12 +8421,40 @@ inline ::PROTOBUF_NAMESPACE_ID::uint64 CMsgClientLogonResponse::family_group_id(
   return _internal_family_group_id();
 }
 inline void CMsgClientLogonResponse::_internal_set_family_group_id(::PROTOBUF_NAMESPACE_ID::uint64 value) {
-  _has_bits_[0] |= 0x02000000u;
+  _has_bits_[0] |= 0x04000000u;
   family_group_id_ = value;
 }
 inline void CMsgClientLogonResponse::set_family_group_id(::PROTOBUF_NAMESPACE_ID::uint64 value) {
   _internal_set_family_group_id(value);
   // @@protoc_insertion_point(field_set:CMsgClientLogonResponse.family_group_id)
+}
+
+// optional int32 login_credential_type = 32;
+inline bool CMsgClientLogonResponse::_internal_has_login_credential_type() const {
+  bool value = (_has_bits_[0] & 0x01000000u) != 0;
+  return value;
+}
+inline bool CMsgClientLogonResponse::has_login_credential_type() const {
+  return _internal_has_login_credential_type();
+}
+inline void CMsgClientLogonResponse::clear_login_credential_type() {
+  login_credential_type_ = 0;
+  _has_bits_[0] &= ~0x01000000u;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 CMsgClientLogonResponse::_internal_login_credential_type() const {
+  return login_credential_type_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 CMsgClientLogonResponse::login_credential_type() const {
+  // @@protoc_insertion_point(field_get:CMsgClientLogonResponse.login_credential_type)
+  return _internal_login_credential_type();
+}
+inline void CMsgClientLogonResponse::_internal_set_login_credential_type(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _has_bits_[0] |= 0x01000000u;
+  login_credential_type_ = value;
+}
+inline void CMsgClientLogonResponse::set_login_credential_type(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_login_credential_type(value);
+  // @@protoc_insertion_point(field_set:CMsgClientLogonResponse.login_credential_type)
 }
 
 // -------------------------------------------------------------------
