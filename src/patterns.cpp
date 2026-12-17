@@ -160,9 +160,9 @@ namespace Patterns
 			SigFollowMode::PrologueUpwards,
 			std::vector<int16_t> { 0xA9, 0xAF, 0x7B, 0xFD }
 		#else
-			"48 89 E8 31 ED",
+			"08 44 24 ? E8",
 			SigFollowMode::PrologueUpwards,
-			std::vector<int16_t> { 0xD6, 0x89, 0x49, 0x56, 0x41, 0x57, 0x41 }
+			std::vector<int16_t> { 0x55, 0x41, 0x56, 0x41, 0x57, 0x41 }
 		#endif
 		};
 		Pattern_t GetSubscribedApps
@@ -182,14 +182,19 @@ namespace Patterns
 		{
 			"CUser::PostCallback",
 		#ifdef AARCH64
-			//2026-10-13 14:05:20.391 XREF Signature #1 @ 0x62d48c (sub_62D398): ? ? ? ? 74 6E 41 B9 60 82 41 B9
-			//2026-10-13 14:05:20.406 XREF Signature #2 @ 0x68590c (sub_685790): ? ? ? ? 21 0F 40 F9 94 06 00 11
-			//2026-10-13 14:05:20.406 XREF Signature #3 @ 0x604288 (sub_6040B8): ? ? ? ? ? ? ? ? C0 DE 70 D3 00 6C 1C 12
-			//2026-10-13 14:05:20.406 XREF Signature #4 @ 0x6a5d2c (sub_6A5CD0): ? ? ? ? 61 12 41 39 ? ? ? ? E0 B6 40 F9
-			//2026-10-13 14:05:20.406 XREF Signature #5 @ 0x6a753c (sub_6A72C8): ? ? ? ? ? ? ? ? 3F 03 00 71 24 E0 12 91
+			//? ? ? ? 74 6E 41 B9 60 82 41 B9
+			//? ? ? ? 21 0F 40 F9 94 06 00 11
+			//? ? ? ? ? ? ? ? C0 DE 70 D3 00 6C 1C 12
+			//? ? ? ? 61 12 41 39 ? ? ? ? E0 B6 40 F9
+			//? ? ? ? ? ? ? ? 3F 03 00 71 24 E0 12 91
 			"? ? ? ? ? ? ? ? C0 DE 70 D3 00 6C 1C 12",
 		#else
-			"E8 ? ? ? ? 4D 8B AE",
+			//E8 ? ? ? ? 41 39 9D ? ? ? ? 7E
+			//E8 ? ? ? ? ? ? ? ? ? ? ? ? 48 01 43
+			//E8 ? ? ? ? ? ? ? 0F 84 ? ? ? ? 41 C7 85
+			//E8 ? ? ? ? ? ? ? ? 74 ? ? ? ? 74 ? 80 BB
+			//E8 ? ? ? ? ? ? ? ? ? E9 ? ? ? ? 4C 89 6C 24
+			"E8 ? ? ? ? 41 39 9D ? ? ? ? 7E",
 		#endif
 			SigFollowMode::Relative
 		};
@@ -213,7 +218,7 @@ namespace Patterns
 			SigFollowMode::PrologueUpwards,
 			std::vector<int16_t> { 0xD2, 0x82, 0x20, 0x0C }
 		#else
-			"31 C0 41 80 78",
+			"49 89 46 ? 49 89 86",
 			SigFollowMode::PrologueUpwards,
 			std::vector<int16_t> { 0xE5, 0x89, 0x48, 0x55 }
 		#endif
@@ -259,9 +264,9 @@ namespace Patterns
 			SigFollowMode::PrologueUpwards,
 			std::vector<int16_t> { 0xD1, 0x0A, 0xC3, 0xFF }
 		#else
-			"4D 85 FF 88 44 24",
+			"08 44 24 ? 88 4C 24",
 			SigFollowMode::PrologueUpwards,
-			std::vector<int16_t> { 0xCF, 0x89, 0x4D, 0x57, 0x41 }
+			std::vector<int16_t> { 0x89, 0x49, 0x56, 0x41, 0x57, 0x41 }
 		#endif
 		};
 	}
