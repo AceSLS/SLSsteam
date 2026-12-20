@@ -396,7 +396,10 @@ void Apps::spawnGame(const GameId_t* gameId, std::string& cmd, std::string& cmdl
 void Apps::setLegacyCDKey(const AppId_t appId, const char* currentKey)
 {
 	const auto user = g_pSteamEngine->getUser();
-	if (user->isSubscribed(appId))
+	//Family shared apps count as subscribed, but their single license is also used by the
+	//sharing account. Give them a per-account key as well so games that check for key
+	//reuse don't kick us out when the original license is already in use.
+	if (user->isSubscribed(appId) && !user->isFamilyShared(appId))
 	{
 		return;
 	}

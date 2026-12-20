@@ -48,6 +48,7 @@ AppTokens:
 
 #Legacy CD keys required by some games
 #Unless explicitly specified SLSsteam will generate a random 4 * 4 key using A-Z + 0-9 seeded by your accountId + appId
+#This also applies to family shared games, whose single license may already be in use
 #If you want to delete injected CD keys delete cdk_[appId ^ 0xfffffff] from your localconfig.vdf
 CDKeys:
 
@@ -55,7 +56,9 @@ CDKeys:
 FakeOffline:
 
 #Change AppIds of games to enable networking features
-#Use 0 as a key to set for all unowned Apps
+#Use 0 as a key to set for all unowned and family shared Apps
+#Masking family shared AppIds this way avoids the license lock kick when the license
+#is already in use by someone else
 #Do not run multiple apps under the same AppId simultaneously! It's possible but
 #will most likely cause undefined behaviour
 #The last app you launched will be used as the real appId

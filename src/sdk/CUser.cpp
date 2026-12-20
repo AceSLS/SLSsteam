@@ -63,6 +63,17 @@ bool CUser::isSubscribed(const AppId_t appId)
 	return info.owns && !info.expired;
 }
 
+bool CUser::isFamilyShared(const AppId_t appId)
+{
+	AppOwnershipInfo_t info {};
+	if (!checkAppOwnership(appId, &info))
+	{
+		return false;
+	}
+
+	return info.borrowed;
+}
+
 void CUser::postCallback(const ECallbackType type, void* pCallback, const steamsize_t callbackSize)
 {
 	const static auto fn = reinterpret_cast<void(*)(void*, ECallbackType, void*, steamsize_t, uint32_t)>(Patterns::CUser::PostCallback.address);

@@ -16,9 +16,15 @@ AppId_t FakeAppIds::getFakeAppId(const AppId_t appId)
 	{
 		return fakeAppIds->at(appId);
 	}
-	else if (fakeAppIds->contains(0) && !g_pSteamEngine->getUser(0)->isSubscribed(appId))
+	else if (fakeAppIds->contains(0))
 	{
-		return fakeAppIds->at(0);
+		//Family shared apps are reported as owned, but their license is also used by the
+		//sharing account. Include them in the wildcard so the workaround actually applies.
+		const auto user = g_pSteamEngine->getUser(0);
+		if (!user->isSubscribed(appId) || user->isFamilyShared(appId))
+		{
+			return fakeAppIds->at(0);
+		}
 	}
 
 	return 0;
