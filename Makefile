@@ -109,7 +109,12 @@ clean-libs:
 		"tools/ticket-grabber/bin" \
 		"tools/ticket-grabber/obj" \
 		"tools/schema-grabber/bin" \
-		"tools/schema-grabber/obj"
+		"tools/schema-grabber/obj" \
+		\
+		"pkg/slssteam-local/pkg" \
+		"pkg/slssteam-local/src" \
+		"pkg/slssteam-local/PKGBUILD" \
+		"pkg/slssteam-local/SLSsteam.tar" \
 
 clean-tools:
 	-$(MAKE) -C tools/schema-grabber clean
