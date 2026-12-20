@@ -194,6 +194,7 @@ bool CConfig::loadSettings(const bool firstLoad, const bool silent)
 	depotBlacklist = getList<AppId_t>(rootNode, "DepotBlacklist");
 
 	fakeAppIds = getMap<AppId_t, AppId_t>(rootNode, "FakeAppIds");
+	familyShareFakeAppId = getSetting<AppId_t>(rootNode, "FamilyShareFakeAppId", 0);
 	manifestIds = getMap<AppId_t, uint64_t>(rootNode, "ManifestIds");
 	appTokens = getMap<AppId_t, uint64_t>(rootNode, "AppTokens");
 	cdKeys = getMap<AppId_t, std::string>(rootNode, "CDKeys", true);

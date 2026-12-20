@@ -58,6 +58,7 @@ public:
 	MTVariable<std::unordered_map<AppId_t, std::string>> cdKeys;
 	MTVariable<std::unordered_set<AppId_t>> fakeOffline;
 	MTVariable<std::unordered_map<AppId_t, AppId_t>> fakeAppIds;
+	MTVariable<AppId_t> familyShareFakeAppId;
 	MTVariable<std::unordered_map<AppId_t, uint64_t>> manifestIds;
 	MTVariable<std::unordered_set<AppId_t>> depotBlacklist;
 	MTVariable<FakeGame_t> idleStatus;

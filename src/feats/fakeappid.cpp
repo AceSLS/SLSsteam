@@ -16,12 +16,31 @@ AppId_t FakeAppIds::getFakeAppId(const AppId_t appId)
 	{
 		return fakeAppIds->at(appId);
 	}
-	else if (fakeAppIds->contains(0))
+	const bool hasWildcard = fakeAppIds->contains(0);
+	const AppId_t familyShareAppId = g_config.familyShareFakeAppId.copy();
+	if (!hasWildcard && !familyShareAppId)
 	{
-		//Family shared apps are reported as owned, but their license is also used by the
-		//sharing account. Include them in the wildcard so the workaround actually applies.
-		const auto user = g_pSteamEngine->getUser(0);
-		if (!user->isSubscribed(appId) || user->isFamilyShared(appId))
+		return 0;
+	}
+
+	//Family shared apps are reported as owned, but their license is also used by the
+	//sharing account. Mask them as well so the workaround actually applies. When both
+	//family members use the same FamilyShareFakeAppId they can also invite each other,
+	//since Steam matchmaking and networking see that AppId on both sides.
+	const auto user = g_pSteamEngine->getUser(0);
+	if (!user->isSubscribed(appId))
+	{
+		return hasWildcard ? fakeAppIds->at(0) : 0;
+	}
+
+	if (user->isFamilyShared(appId))
+	{
+		if (familyShareAppId)
+		{
+			return familyShareAppId;
+		}
+
+		if (hasWildcard)
 		{
 			return fakeAppIds->at(0);
 		}

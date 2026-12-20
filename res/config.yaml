@@ -64,6 +64,12 @@ FakeOffline:
 #The last app you launched will be used as the real appId
 FakeAppIds:
 
+#AppId to mask every family shared game with (0 disables this)
+#Both family members need the same value here so Steam matchmaking/networking use a
+#matching AppId on both sides and invites work while the shared license is in use
+#Explicit FakeAppIds entries take priority over this setting
+FamilyShareFakeAppId: 0
+
 #Override Depot manifest IDs
 #Use this to download older game versions or to lock a game to a specific version
 ManifestIds:
